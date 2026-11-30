@@ -26,7 +26,7 @@ test('N14 real two-hop current-template ingress and committed mutation is never 
   const api = http.createServer(async (req, res) => {
     const hash = createHash('sha256'); let bytes = 0;
     for await (const chunk of req) { bytes += chunk.length; hash.update(chunk); if (req.url.includes('observe-stream')) firstUploadChunk?.(); }
-    seen.push({ method: req.method, path: req.url, bytes, hash: hash.digest('hex'), authorization: req.headers.authorization === 'Bearer fixture-only', condition: req.headers['if-match'], offset: req.headers['upload-offset'], encoding: req.headers['content-encoding'] });
+    seen.push({ method: req.method, path: req.url, bytes, hash: hash.digest('hex'), authorization: req.headers.authorization === 'Bearer fixture-only', condition: req.headers['if-match'], offset: req.headers['upload-offset'], encoding: req.headers['content-encoding'], receipt: req.headers['x-update-receipt'], saved: req.headers['x-update-saved'], contentType: req.headers['content-type'] });
     if (req.url.includes('lost-ack')) { effects++; req.socket.destroy(); return; }
     if (req.url.includes('wait')) await new Promise(r => setTimeout(r, 150));
     const status = Number(new URL(req.url, 'http://fixture').searchParams.get('status') || 200);
@@ -49,9 +49,10 @@ test('N14 real two-hop current-template ingress and committed mutation is never 
       let config = template.replace('127.0.0.1:3000', upstream).replace('127.0.0.1:8080', `host.docker.internal:${web.address().port}`);
       if (name === front) config = config.replaceAll('proxy_pass http://saturn_api', 'proxy_pass https://saturn_api').replace('proxy_http_version 1.1;', 'proxy_http_version 1.1; proxy_ssl_server_name on; proxy_ssl_name drive.replace-me.example; proxy_ssl_verify on; proxy_ssl_trusted_certificate /etc/nginx/tls/saturn.crt;');
       writeFileSync(join(directory, `${name}.conf`), config);
-      docker('run', '-d', '--name', name, '--label', `network-validation=${network}`, '--network', network, '--add-host', `host.docker.internal:${manifest.hostAddress || 'host-gateway'}`, '-p', '127.0.0.1::443', '--mount', `type=bind,source=${directory},target=/etc/nginx/tls,readonly`, '--mount', `type=bind,source=${join(directory, `${name}.conf`)},target=/etc/nginx/conf.d/default.conf,readonly`, manifest.image);
+      docker('run', '-d', '--name', name, '--label', `network-validation=${network}`, '--memory', '256m', '--cpus', '1', '--pids-limit', '64', '--network', network, '--add-host', `host.docker.internal:${manifest.hostAddress || 'host-gateway'}`, '-p', '127.0.0.1::443', '--mount', `type=bind,source=${directory},target=/etc/nginx/tls,readonly`, '--mount', `type=bind,source=${join(directory, `${name}.conf`)},target=/etc/nginx/conf.d/default.conf,readonly`, manifest.image);
       containers.push(name);
     }
+    for (const name of containers) docker('exec', name, 'nginx', '-t');
     const port = Number(docker('port', front, '443/tcp').split(':').at(-1));
     const request = (path, method = 'GET', body = Buffer.alloc(0), extra = {}) => new Promise((resolveResponse, reject) => {
       const req = https.request({ host: '127.0.0.1', port, servername: 'drive.replace-me.example', ca, path, method, headers: { Host: 'drive.replace-me.example', Authorization: 'Bearer fixture-only', 'If-Match': '"expected"', 'Upload-Offset': '17', 'Content-Encoding': 'identity', 'Content-Length': body.length, ...extra }, timeout: 10000 }, res => {
@@ -95,6 +96,31 @@ test('N14 real two-hop current-template ingress and committed mutation is never 
     const before = seen.length;
     assert.equal((await request('/sync/v1/too-large', 'POST', Buffer.alloc(0), { 'Content-Length': 40 * 1024 * 1024 + 1 })).status, 413);
     assert.equal(seen.length, before, 'oversized body reached the API');
+
+    // The browser uploads its saved ZIP before the privileged updater starts.
+    // Match the size of the production 413 regression using synthetic bytes;
+    // no production backup, credentials or update receipt belong in this fixture.
+    const savedBackup = Buffer.alloc(37499816, 42);
+    for (const path of ['/api/v1/operator/updates/flow/install/saturn', '/api/v1/operator/updates/flow/jobs/fixture-job-01/rollback']) {
+      const response = await request(path, 'POST', savedBackup, { 'Content-Type': 'application/octet-stream', 'X-Update-Receipt': 'fixture-only', 'X-Update-Saved': '1' });
+      assert.equal(response.status, 200, `${path}: saved backup was blocked by the proxy`);
+      assert.equal(seen.at(-1).path, path);
+      assert.equal(seen.at(-1).bytes, savedBackup.length);
+      assert.equal(seen.at(-1).hash, createHash('sha256').update(savedBackup).digest('hex'));
+      assert.ok(seen.at(-1).authorization, 'owner authorization was not forwarded');
+      assert.equal(seen.at(-1).receipt, 'fixture-only');
+      assert.equal(seen.at(-1).saved, '1');
+      assert.equal(seen.at(-1).contentType, 'application/octet-stream');
+      const receivedBefore = seen.length;
+      assert.equal((await request(path, 'POST', Buffer.alloc(0), { 'Content-Length': 128 * 1024 * 1024 + 1 })).status, 413);
+      assert.equal(seen.length, receivedBefore, 'oversized update archive reached the API');
+    }
+    // Similar paths do not inherit the archive allowance, nor does ordinary API traffic.
+    for (const path of ['/api/v1/test', '/api/v1/operator/updates/flow/backup', '/api/v1/operator/updates/flow/install/other', '/api/v1/operator/updates/flow/install/saturn/extra', '/api/v1/operator/updates/flow/jobs/fixture-job-01/rollback/extra']) {
+      const receivedBefore = seen.length;
+      assert.equal((await request(path, 'POST', Buffer.alloc(0), { 'Content-Length': 16 * 1024 * 1024 + 1 })).status, 413, path);
+      assert.equal(seen.length, receivedBefore, 'ordinary oversized request reached the API');
+    }
     const lost = await request('/sync/v1/lost-ack', 'POST', Buffer.from('original'));
     assert.equal(lost.status, 502); assert.equal(effects, 1, 'proxy replayed a committed mutation');
     assert.equal((await request('/sync/v1/wait')).status, 200);
@@ -102,7 +128,11 @@ test('N14 real two-hop current-template ingress and committed mutation is never 
     assert.ok(version.includes(manifest.version), 'manifest version does not match pinned runtime');
     writeFileSync(join(directory, 'trace.json'), JSON.stringify({ image: manifest.image, version, templateSha256: createHash('sha256').update(template).digest('hex'), effects, seen }, null, 2));
   } finally {
-    for (const name of containers.reverse()) { try { writeFileSync(join(directory, `${name}.log`), docker('logs', name)); } catch {} try { docker('rm', '-f', name); } catch {} }
+    for (const name of containers.reverse()) {
+      try { docker('stop', '--time', '10', name); } catch {}
+      try { writeFileSync(join(directory, `${name}.log`), docker('logs', name)); } catch {}
+      try { docker('rm', name); } catch {}
+    }
     try { docker('network', 'rm', network); } catch {}
     api.closeAllConnections(); web.closeAllConnections(); await Promise.all([new Promise(r => api.close(r)), new Promise(r => web.close(r))]);
   }
