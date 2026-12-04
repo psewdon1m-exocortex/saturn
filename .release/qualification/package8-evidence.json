@@ -1,6 +1,6 @@
 {
   "schema": "saturn.reviewed-qualification-evidence.v1",
-  "at": "2026-11-28T13:47:39.806461+00:00",
+  "at": "2026-12-04T23:56:07.981Z",
   "scope": "Reviewed QA attestations derived from retained raw artifacts and current scoped tests. Retained artifacts remain privately addressable by their original SHA256; these public records are not fabricated raw Vitest reports or fresh historical executions.",
   "impactFamilies": [
     {
@@ -19,7 +19,7 @@
     },
     {
       "id": "archive-bounded-tree",
-      "review": "Only folder-archive traversal adds readFolderDescendants/readChildrenBatch and uses it in FileController. Existing repository mutation, root projection, registry/receipt recovery and Drop lease queries are unchanged. F17 accepted P7 archive/body readback plus current bounds test cover changed traversal. Final P8 current shipping download/ZIP canary remains required separately.",
+      "review": "Only folder-archive traversal adds readFolderDescendants/readChildrenBatch and uses it in FileController. Existing repository mutation, root projection, registry/receipt recovery and Drop lease queries are unchanged. F17 accepted P7 archive/body readback plus current bounds test cover changed traversal. Final P8 current shipping download/ZIP canary remains required separately. For 0.2.18, the dependency also adds the scoped read-only path resolver. Its existing mutation paths are unchanged; the new seven-file runtime execution and denial/readback proofs are bound separately in incremental-metadata-read.",
       "sourceFiles": [
         {
           "path": "apps/api/src/file.controller.ts",
@@ -27,15 +27,15 @@
         },
         {
           "path": "packages/file-core/src/file.service.ts",
-          "sha256": "f2e122302116a005b8cf7c4b25001db28717bc573e97e82cd4829a014959b3bb"
+          "sha256": "92c86d40d5d64b41dcbe3908c900283b3ddcbab7d2c394d886609d3556a76f32"
         },
         {
           "path": "packages/file-core/src/postgres-file.repository.ts",
-          "sha256": "0bc6c40725329ad8ebcc857364e86d1add16361f89e45968fe1e2efe542f28e7"
+          "sha256": "b9c906492d2904fcd3c3f26b9b6f47858c5d9e31f4c39ca1b78b7d27861b0888"
         },
         {
           "path": "packages/file-core/src/repository.ts",
-          "sha256": "630b0bf03875c135b3e29948b7efcc1304bad522521fcf56f312cf5b296dc4fa"
+          "sha256": "c1ee1a817de77cd9c7cece505518c76e44baae9f5a57feaf40a28d5e87663c7f"
         }
       ]
     },
@@ -134,6 +134,40 @@
         {
           "path": "packages/recovery/src/metadata-exporter.ts",
           "sha256": "d537b816c0c952224a07cae72226de02a6f1567d08f28b1c84015cda8b7d1997"
+        }
+      ]
+    },
+    {
+      "id": "incremental-metadata-read",
+      "review": "Additive read-only device-scoped path metadata resolution. Existing authentication, device binding, revocation, active root/parent scope, four-reader admission and bounded identity responses remain enforced; no writer enrollment, schema, storage/CAS or publication receipt change. Current validator/device unit tests, indexed PostgreSQL dump/restore and production-reader actual HTTPS100k composition exercise these exact inputs.",
+      "sourceFiles": [
+        {
+          "path": "apps/api/src/sync-metadata.controller.ts",
+          "sha256": "07bf000e058236c0dbc9101c2c7dcd37bc7fe368b2bd43213dea888f36f67f26"
+        },
+        {
+          "path": "packages/file-core/src/file.service.ts",
+          "sha256": "92c86d40d5d64b41dcbe3908c900283b3ddcbab7d2c394d886609d3556a76f32"
+        },
+        {
+          "path": "packages/file-core/src/postgres-file.repository.ts",
+          "sha256": "b9c906492d2904fcd3c3f26b9b6f47858c5d9e31f4c39ca1b78b7d27861b0888"
+        },
+        {
+          "path": "packages/file-core/src/repository.ts",
+          "sha256": "c1ee1a817de77cd9c7cece505518c76e44baae9f5a57feaf40a28d5e87663c7f"
+        },
+        {
+          "path": "packages/file-core/src/sync-metadata.ts",
+          "sha256": "d0ac4af1f58ed241ed7cf2d4f3040bd6acf82d6f9c926fa07ce8ca03276aa84d"
+        },
+        {
+          "path": "packages/sync/src/device.service.ts",
+          "sha256": "6a3f557b7b6621987c099983cdcf2b3a000fd40af9a219a9748e4cd7854ef24c"
+        },
+        {
+          "path": "packages/sync/src/sync-metadata.contract.ts",
+          "sha256": "1e86488c3a19f84fab146a31916b05c0ec8edad68d7c920924409facff2875c7"
         }
       ]
     }
@@ -2055,15 +2089,147 @@
       },
       "sourceImpactReviewed": true,
       "scope": "An actual historical passed assertion retained after current dependency/runtime impact review. This is not a current invocation PASS."
+    },
+    "a2a4ddd05b905e8ee7c1c8d3628806891ca7e76e422ac6e6a0059f75d23c0cbf": {
+      "caseId": "a2a4ddd05b905e8ee7c1c8d3628806891ca7e76e422ac6e6a0059f75d23c0cbf",
+      "currentTestSha256": "25f3f3060d3a4e8e34ead886ddf934abd929947de39058e06fe3bc46e49aa2db",
+      "kind": "CURRENT_SCOPED_ASSERTION",
+      "actualExit": 0,
+      "caseStatus": "passed",
+      "joined": true,
+      "currentInvocationPass": true,
+      "originalReportSha256": "0d032a43863199a6965584e2a72b489e9174b358c3ed40d6730a10ea564e8dab",
+      "executedSourceInputs": [
+        {
+          "path": "apps/api/src/sync-metadata.controller.ts",
+          "sha256": "07bf000e058236c0dbc9101c2c7dcd37bc7fe368b2bd43213dea888f36f67f26"
+        },
+        {
+          "path": "packages/file-core/src/file.service.ts",
+          "sha256": "92c86d40d5d64b41dcbe3908c900283b3ddcbab7d2c394d886609d3556a76f32"
+        },
+        {
+          "path": "packages/file-core/src/postgres-file.repository.ts",
+          "sha256": "b9c906492d2904fcd3c3f26b9b6f47858c5d9e31f4c39ca1b78b7d27861b0888"
+        },
+        {
+          "path": "packages/file-core/src/repository.ts",
+          "sha256": "c1ee1a817de77cd9c7cece505518c76e44baae9f5a57feaf40a28d5e87663c7f"
+        },
+        {
+          "path": "packages/file-core/src/sync-metadata.ts",
+          "sha256": "d0ac4af1f58ed241ed7cf2d4f3040bd6acf82d6f9c926fa07ce8ca03276aa84d"
+        },
+        {
+          "path": "packages/sync/src/device.service.ts",
+          "sha256": "6a3f557b7b6621987c099983cdcf2b3a000fd40af9a219a9748e4cd7854ef24c"
+        },
+        {
+          "path": "packages/sync/src/sync-metadata.contract.ts",
+          "sha256": "1e86488c3a19f84fab146a31916b05c0ec8edad68d7c920924409facff2875c7"
+        },
+        {
+          "path": "packages/file-core/src/sync-metadata-paths.test.ts",
+          "sha256": "04ec8a1ee427cda2400a87ff16efcac2ddd7c861bcdaf2e24495693b59007809"
+        },
+        {
+          "path": "packages/sync/src/device.service.test.ts",
+          "sha256": "9e9b6e7823f50f80a1dd7a1715b004b1c4069e6e88317c80b455a75bdd52ae9f"
+        },
+        {
+          "path": "apps/api/src/sync-metadata-paths.integration.test.ts",
+          "sha256": "f883c9ea39b49e29dd8705ef27f758ada3559eeefe456d24a5fbd6f05fe6274f"
+        },
+        {
+          "path": "apps/api/src/sync-metadata-native-client.integration.test.ts",
+          "sha256": "25f3f3060d3a4e8e34ead886ddf934abd929947de39058e06fe3bc46e49aa2db"
+        },
+        {
+          "path": "apps/api/vitest.config.ts",
+          "sha256": "beae34b24d2cd848f588bdb181ae0c5200e52a978aa1e7680fcb45e91e92470e"
+        },
+        {
+          "path": "apps/api/src/sync-metadata-limits.ts",
+          "sha256": "9a8c532de97ca01db72d5b25a8532294a155af5f086ab40b2758b27f76954c7d"
+        }
+      ],
+      "scope": "Actual current-source scoped execution; ordinary execution remains NOT_RUN. Exact report is tracked at .release/qualification/incremental-metadata/execution-report.json"
+    },
+    "3baf9604312ebbe7459f838691d826ae5577557859b535ab0bbcf378d8b3e957": {
+      "caseId": "3baf9604312ebbe7459f838691d826ae5577557859b535ab0bbcf378d8b3e957",
+      "currentTestSha256": "f883c9ea39b49e29dd8705ef27f758ada3559eeefe456d24a5fbd6f05fe6274f",
+      "kind": "CURRENT_SCOPED_ASSERTION",
+      "actualExit": 0,
+      "caseStatus": "passed",
+      "joined": true,
+      "currentInvocationPass": true,
+      "originalReportSha256": "0d032a43863199a6965584e2a72b489e9174b358c3ed40d6730a10ea564e8dab",
+      "executedSourceInputs": [
+        {
+          "path": "apps/api/src/sync-metadata.controller.ts",
+          "sha256": "07bf000e058236c0dbc9101c2c7dcd37bc7fe368b2bd43213dea888f36f67f26"
+        },
+        {
+          "path": "packages/file-core/src/file.service.ts",
+          "sha256": "92c86d40d5d64b41dcbe3908c900283b3ddcbab7d2c394d886609d3556a76f32"
+        },
+        {
+          "path": "packages/file-core/src/postgres-file.repository.ts",
+          "sha256": "b9c906492d2904fcd3c3f26b9b6f47858c5d9e31f4c39ca1b78b7d27861b0888"
+        },
+        {
+          "path": "packages/file-core/src/repository.ts",
+          "sha256": "c1ee1a817de77cd9c7cece505518c76e44baae9f5a57feaf40a28d5e87663c7f"
+        },
+        {
+          "path": "packages/file-core/src/sync-metadata.ts",
+          "sha256": "d0ac4af1f58ed241ed7cf2d4f3040bd6acf82d6f9c926fa07ce8ca03276aa84d"
+        },
+        {
+          "path": "packages/sync/src/device.service.ts",
+          "sha256": "6a3f557b7b6621987c099983cdcf2b3a000fd40af9a219a9748e4cd7854ef24c"
+        },
+        {
+          "path": "packages/sync/src/sync-metadata.contract.ts",
+          "sha256": "1e86488c3a19f84fab146a31916b05c0ec8edad68d7c920924409facff2875c7"
+        },
+        {
+          "path": "packages/file-core/src/sync-metadata-paths.test.ts",
+          "sha256": "04ec8a1ee427cda2400a87ff16efcac2ddd7c861bcdaf2e24495693b59007809"
+        },
+        {
+          "path": "packages/sync/src/device.service.test.ts",
+          "sha256": "9e9b6e7823f50f80a1dd7a1715b004b1c4069e6e88317c80b455a75bdd52ae9f"
+        },
+        {
+          "path": "apps/api/src/sync-metadata-paths.integration.test.ts",
+          "sha256": "f883c9ea39b49e29dd8705ef27f758ada3559eeefe456d24a5fbd6f05fe6274f"
+        },
+        {
+          "path": "apps/api/src/sync-metadata-native-client.integration.test.ts",
+          "sha256": "25f3f3060d3a4e8e34ead886ddf934abd929947de39058e06fe3bc46e49aa2db"
+        },
+        {
+          "path": "apps/api/vitest.config.ts",
+          "sha256": "beae34b24d2cd848f588bdb181ae0c5200e52a978aa1e7680fcb45e91e92470e"
+        },
+        {
+          "path": "apps/api/src/sync-metadata-limits.ts",
+          "sha256": "9a8c532de97ca01db72d5b25a8532294a155af5f086ab40b2758b27f76954c7d"
+        }
+      ],
+      "scope": "Actual current-source scoped execution; ordinary execution remains NOT_RUN. Exact report is tracked at .release/qualification/incremental-metadata/execution-report.json"
     }
   },
   "ordinaryReference": {
     "repository": "psewdon1m-exocortex/saturn",
-    "run": 46144290111,
-    "sourceCommit": "9438176b757a94a213b66d8a0769ce8774514e34",
-    "passed": 2063,
+    "run": 47437475355,
+    "sourceCommit": "c6a4535a867975368fb415bdff86e881d7659c87",
+    "passed": 2083,
     "failed": 0,
-    "notRun": 98,
+    "pending": 100,
+    "total": 2183,
+    "notRun": 100,
     "fullCiAccepted": false
   },
   "limitations": [
@@ -2073,5 +2239,121 @@
     "The receiver entry is not labeled PASS.",
     "The50files/s waiver is not performance PASS.",
     "Current artifact joint journey/complete readback/compatible rollback/normal drain and package8 handoff remain required; no production approval."
+  ],
+  "runtimeProofs": [
+    {
+      "schema": "saturn.runtime-scope-execution.v1",
+      "id": "incremental-metadata-20261204",
+      "startedAt": "2026-12-04T23:51:37.279Z",
+      "finishedAt": "2026-12-04T23:52:10.850Z",
+      "sourceRevision": "d2bc5fd09768907e968dd95a75ce651ead4d67f6",
+      "actualExit": 0,
+      "joined": true,
+      "executedSourceInputs": [
+        {
+          "path": "apps/api/src/sync-metadata.controller.ts",
+          "sha256": "07bf000e058236c0dbc9101c2c7dcd37bc7fe368b2bd43213dea888f36f67f26"
+        },
+        {
+          "path": "packages/file-core/src/file.service.ts",
+          "sha256": "92c86d40d5d64b41dcbe3908c900283b3ddcbab7d2c394d886609d3556a76f32"
+        },
+        {
+          "path": "packages/file-core/src/postgres-file.repository.ts",
+          "sha256": "b9c906492d2904fcd3c3f26b9b6f47858c5d9e31f4c39ca1b78b7d27861b0888"
+        },
+        {
+          "path": "packages/file-core/src/repository.ts",
+          "sha256": "c1ee1a817de77cd9c7cece505518c76e44baae9f5a57feaf40a28d5e87663c7f"
+        },
+        {
+          "path": "packages/file-core/src/sync-metadata.ts",
+          "sha256": "d0ac4af1f58ed241ed7cf2d4f3040bd6acf82d6f9c926fa07ce8ca03276aa84d"
+        },
+        {
+          "path": "packages/sync/src/device.service.ts",
+          "sha256": "6a3f557b7b6621987c099983cdcf2b3a000fd40af9a219a9748e4cd7854ef24c"
+        },
+        {
+          "path": "packages/sync/src/sync-metadata.contract.ts",
+          "sha256": "1e86488c3a19f84fab146a31916b05c0ec8edad68d7c920924409facff2875c7"
+        },
+        {
+          "path": "packages/file-core/src/sync-metadata-paths.test.ts",
+          "sha256": "04ec8a1ee427cda2400a87ff16efcac2ddd7c861bcdaf2e24495693b59007809"
+        },
+        {
+          "path": "packages/sync/src/device.service.test.ts",
+          "sha256": "9e9b6e7823f50f80a1dd7a1715b004b1c4069e6e88317c80b455a75bdd52ae9f"
+        },
+        {
+          "path": "apps/api/src/sync-metadata-paths.integration.test.ts",
+          "sha256": "f883c9ea39b49e29dd8705ef27f758ada3559eeefe456d24a5fbd6f05fe6274f"
+        },
+        {
+          "path": "apps/api/src/sync-metadata-native-client.integration.test.ts",
+          "sha256": "25f3f3060d3a4e8e34ead886ddf934abd929947de39058e06fe3bc46e49aa2db"
+        },
+        {
+          "path": "apps/api/vitest.config.ts",
+          "sha256": "beae34b24d2cd848f588bdb181ae0c5200e52a978aa1e7680fcb45e91e92470e"
+        },
+        {
+          "path": "apps/api/src/sync-metadata-limits.ts",
+          "sha256": "9a8c532de97ca01db72d5b25a8532294a155af5f086ab40b2758b27f76954c7d"
+        }
+      ],
+      "reports": [
+        {
+          "path": ".release/qualification/incremental-metadata/execution-report.json",
+          "sha256": "0d032a43863199a6965584e2a72b489e9174b358c3ed40d6730a10ea564e8dab",
+          "assertions": [
+            "production Windows metadata reader verifies physical100k through actual HTTPS, Nest and PostgreSQL",
+            "resolves 100k scoped paths over HTTP with bounded batches and a restored PostgreSQL checkpoint",
+            "rejects an invalid scoped metadata path \"\"",
+            "rejects an invalid scoped metadata path \"/outside\"",
+            "rejects an invalid scoped metadata path \"outside/\"",
+            "rejects an invalid scoped metadata path \"../peer/file\"",
+            "rejects an invalid scoped metadata path \"a/../peer\"",
+            "rejects an invalid scoped metadata path \"a/./file\"",
+            "rejects an invalid scoped metadata path \"a//file\"",
+            "rejects an invalid scoped metadata path \"a\\\\file\"",
+            "rejects an invalid scoped metadata path \"a\\u0000file\"",
+            "rejects an invalid scoped metadata path \"a\\nfile\"",
+            "rejects an invalid scoped metadata path \"afile\"",
+            "rejects an invalid scoped metadata path \"a/%2fpeer\"",
+            "rejects an invalid scoped metadata path \"a/%2efile\"",
+            "rejects an invalid scoped metadata path \"a/%5Cpeer\"",
+            "rejects an invalid scoped metadata path \"a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/file\"",
+            "rejects an invalid scoped metadata path \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"",
+            "accepts bounded decoded Unicode names, preserves duplicate ordinals and enforces the batch bound",
+            "DeviceService keeps windows_sync path metadata inside its live assigned root and preserves result ordinals",
+            "DeviceService keeps pluto path metadata inside its live assigned root and preserves result ordinals",
+            "DeviceService bounds concurrent path metadata reads and releases credits after completion and failure",
+            "DeviceService resolves windows_sync paths in a wide folder without enumerating siblings",
+            "DeviceService resolves pluto paths in a wide folder without enumerating siblings",
+            "DeviceService enrolls Pluto once into its named folder, isolates peers, caps versions and preserves files on revoke",
+            "DeviceService normalizes one decoded logical path and rejects traversal variants",
+            "DeviceService discloses a 256-bit token once, stores only HMAC and supports revoke",
+            "DeviceService exchanges a Windows setup code once and records heartbeat presence",
+            "DeviceService reports windows_sync online using Saturn time, independently of registration and copying",
+            "DeviceService reports pluto online using Saturn time, independently of registration and copying",
+            "DeviceService does not report an expired credential online even when its heartbeat is recent",
+            "DeviceService isolates two Windows connections, including every DAV mutation and their root folders",
+            "DeviceService fails closed for legacy Windows credentials and rejects unsafe folder names",
+            "DeviceService contains DAV enumeration to stable scoped roots",
+            "DeviceService coalesces fragmented DAV bodies without changing bytes or acknowledged offsets",
+            "DeviceService abandons an oversized fragmented body before committing a resource",
+            "DeviceService reports an authoritative payload limit for pluto without creating a partial upload",
+            "DeviceService reports an authoritative payload limit for windows_sync without creating a partial upload",
+            "DeviceService keeps the current resource and records a conflict copy for stale If-Match"
+          ]
+        }
+      ],
+      "limits": [
+        "This is scoped actual runtime execution, not ordinary full-CI PASS or production deployment acceptance.",
+        "The two conditional ordinary assertions remain NOT_RUN in ordinary accounting."
+      ]
+    }
   ]
 }

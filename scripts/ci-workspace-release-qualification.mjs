@@ -33,7 +33,9 @@ export function requireReleaseQualification(report,manifest,evidence,inputs){
   assert(/^[a-f0-9]{40}$/.test(inputs.revision),'Missing current source revision');
   const accounting=report.quality?.accounting;
   same(report.quality?.accepted,true);same(accounting?.ordinaryAccepted,true);same(accounting.collectionErrors,[]);
-  same(manifest.schema,'saturn.release-qualification.v1');same(manifest.runtimeBaseline,baseline);
+  assert(['saturn.release-qualification.v1','saturn.release-qualification.v2'].includes(manifest.schema),'Unknown qualification schema');
+  const reviewedRuntime=manifest.schema==='saturn.release-qualification.v2';
+  same(manifest.runtimeBaseline,baseline);
   same(manifest.version,inputs.version);same(manifest.ordinaryCasesAtReview,accounting.counts.total);
   assert(inputs.files.includes(manifestPath)&&inputs.files.includes(evidencePath),'Reviewed qualification must be tracked');
   same(manifest,JSON.parse(inputs.bytes(manifestPath)));
@@ -58,11 +60,46 @@ export function requireReleaseQualification(report,manifest,evidence,inputs){
   }
   const product=tracked.filter(runtimeInput);assert(product.length>0);
   same(manifest.runtimeInputs.map(r=>r.path).sort(),product);
+  const runtimeProofs=new Map(),runtimeReviews=new Map();
+  if(reviewedRuntime){
+    assert(Array.isArray(evidence.runtimeProofs)&&evidence.runtimeProofs.length>0,'Missing current runtime executions');
+    for(const proof of evidence.runtimeProofs){
+      assert(typeof proof.id==='string'&&proof.id.length>0&&!runtimeProofs.has(proof.id),'Duplicate runtime execution');
+      same(proof.schema,'saturn.runtime-scope-execution.v1');same(proof.actualExit,0);same(proof.joined,true);
+      assert(Array.isArray(proof.executedSourceInputs)&&proof.executedSourceInputs.length>0,'Missing executed source inputs');
+      const names=new Set();
+      for(const input of proof.executedSourceInputs){assert(!names.has(input.path),'Duplicate execution input');names.add(input.path);same(bound.get(input.path)?.sha256,input.sha256);}
+      assert(Array.isArray(proof.reports)&&proof.reports.length>0,'Missing raw execution reports');
+      for(const report of proof.reports){
+        assert(safe(report.path)&&bound.has(report.path),'Raw execution report must be tracked');same(bound.get(report.path).sha256,report.sha256);
+        const raw=JSON.parse(inputs.bytes(report.path));same(raw.success,true);same(raw.numFailedTests,0);same(raw.numPendingTests,0);
+        const assertions=raw.testResults.flatMap(suite=>suite.assertionResults);
+        same(raw.numPassedTests,assertions.length);same(raw.numTotalTests,assertions.length);
+        for(const suite of raw.testResults)assert(proof.executedSourceInputs.some(input=>suite.name.replaceAll('\\','/')===input.path||suite.name.replaceAll('\\','/').endsWith('/'+input.path)),'Missing executed test source binding');
+        assert(report.assertions.length>0&&report.assertions.every(name=>assertions.some(row=>row.fullName===name&&row.status==='passed')),'Missing actually passed runtime assertion');
+        assert(assertions.every(row=>row.status==='passed'),'Runtime report contains a non-PASS assertion');
+      }
+      runtimeProofs.set(proof.id,proof);
+    }
+    assert(Array.isArray(manifest.runtimeChangeReviews),'Missing runtime change reviews');
+    for(const review of manifest.runtimeChangeReviews){
+      assert(product.includes(review.path)&&!runtimeReviews.has(review.path),'Unknown or duplicate runtime change');
+      assert(typeof review.review==='string'&&review.review.length>=40,'Missing runtime impact analysis');
+      assert(review.proofs.length>0&&new Set(review.proofs).size===review.proofs.length,'Missing or duplicate runtime proof');
+      for(const id of review.proofs){const proof=runtimeProofs.get(id);assert(proof,'Unknown runtime proof');assert(proof.executedSourceInputs.some(input=>input.path===review.path),'Runtime change was not an executed input');}
+      runtimeReviews.set(review.path,review);
+    }
+  }
+  let changedRuntime=0;
   for(const row of manifest.runtimeInputs){
     const actual=inputs.bytes(row.path),old=inputs.baselineBytes(row.path);
     same(digest(old),row.baselineSha256);same(digest(actual),row.currentSha256);
-    same(canonical(actual),canonical(old));
+    if(canonical(actual).equals(canonical(old))){assert(!runtimeReviews.has(row.path),'Unchanged runtime incorrectly labeled changed');continue;}
+    assert(reviewedRuntime,'Functional runtime change requires a new source-bound qualification');
+    const review=runtimeReviews.get(row.path);assert(review,'Unreviewed functional runtime change: '+row.path);
+    same(review.baselineSha256,row.baselineSha256);same(review.currentSha256,row.currentSha256);changedRuntime++;
   }
+  same(runtimeReviews.size,changedRuntime);
   const unique=new Set(),pending=[];let passed=0;
   for(const row of accounting.cases){
     assert(safe(row.file)&&Number.isSafeInteger(row.occurrence)&&row.occurrence>=0);
@@ -117,7 +154,7 @@ export function requireReleaseQualification(report,manifest,evidence,inputs){
   return {schema:'saturn.release-qualification-result.v1',sourceRevision:inputs.revision,version:inputs.version,
     status:'QUALIFIED_WITH_EXPLICIT_RETAINED_CREDIT_AND_OWNER_DISPOSITIONS',releaseQualified:true,
     ordinaryCounts:accounting.counts,ordinaryFullCiAccepted:report.fullCiAccepted,ordinaryFullQualificationAccepted:accounting.fullQualificationAccepted,
-    ordinaryNOTRUNPromotedToPASS:0,dispositionCounts:counts,dispositions,readyToDeploy:false,
+    ordinaryNOTRUNPromotedToPASS:0,reviewedRuntimeChanges:changedRuntime,dispositionCounts:counts,dispositions,readyToDeploy:false,
     scope:'Source-bound release eligibility. Raw execution accounting is unchanged. Current-artifact package8 integration and production deployment approval remain separate required gates.'};
 }
 

@@ -1,5 +1,7 @@
 # Execution accounting and release qualification
 
+The following retained table records Saturn 0.2.17. The 0.2.18 update follows below.
+
 Ordinary CI keeps every assertion and its actual execution status. In the
 current Linux workspace run, 2063 assertions pass and 98 are NOT_RUN. Neither
 ordinary success nor the reviewed qualification below changes NOT_RUN into
@@ -47,3 +49,38 @@ claim that package8 is accepted or production is ready. Final signed-artifact
 installation/discovery, the current joint user journey, complete claimed
 data/identity/history readback, compatible rollback, normal drain, cleanup,
 the release handoff and direct deployment approval remain separate gates.
+
+## Saturn 0.2.18 source-bound runtime update
+
+Ordinary CI accounting and release eligibility are separate. A conditional test
+without its required inputs stays `NOT_RUN`, with `pass: false`. Retained evidence,
+current scoped execution and the owner's exact performance waiver have explicit
+dispositions; none changes the original execution report.
+
+Version 1 required every runtime input to equal the accepted baseline, apart from
+trailing line endings. That remains its rule. Version 2 additionally requires an
+exact review for **every** functionally changed runtime file: baseline and current
+SHA256, impact analysis and a named current execution. Unreviewed changes fail.
+An execution binds current runtime and test bytes, successful joined process
+exit, and tracked raw test reports containing the actually passed assertions.
+Changed source, unsuccessful reports, missing test inputs and duplicate or unknown
+reviews fail closed. The verifier never supplies a generic skip or PASS fallback.
+
+Saturn 0.2.18 adds a read-only device-scoped metadata resolver in seven runtime
+files. Its current qualification executes 37 scoped unit assertions and two
+isolated integrations: an indexed 100k PostgreSQL catalog with dump/restore, and
+the production Windows reader over actual HTTPS against 100k physical files.
+The two conditional integrations still remain `NOT_RUN` in ordinary CI; their
+release disposition is `CURRENT_SCOPED_ASSERTION`, backed by the raw report and
+the exact executed source inputs. Previous retained credit is reviewed against
+the additive read-only change; it is not represented as fresh historical testing.
+
+The release workflow must separately pass full current-source CI, PostgreSQL and
+pinned Settings consumers, build and sign immutable assets, verify the published
+signatures and digests, and complete the current-artifact install/readback/drain
+checks. Qualification alone returns `readyToDeploy: false`.
+
+Deploy Saturn before enabling Neptune's new client optimizations. Existing
+clients retain their former protocol; unsupported metadata resolution falls back
+conservatively. The server bundle continues to pin its separately qualified
+Linux helper; the Windows desktop release is independently versioned and tested.

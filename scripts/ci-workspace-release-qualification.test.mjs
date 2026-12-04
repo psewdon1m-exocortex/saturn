@@ -84,3 +84,49 @@ test('historical scoped predicates retain limitations and cannot absorb another 
   f.proof.numericExitInferred=true;f.refresh();assert.throws(f.run);
   const other=fixture('apps/api/src/small-batch-registry.integration.test.ts','a different predicate');other.manifest.cases[0].disposition='RETAINED_SCOPED_PREDICATES';Object.assign(other.proof,f.proof,{numericExitInferred:false});other.refresh();assert.throws(other.run);
 });
+
+function changedRuntimeFixture(){
+  const f=fixture(),report='.release/qualification/unit-runtime-report.json';
+  f.data.set(f.runtime,Buffer.from('export const answer=43;\n'));
+  f.evidence.impactFamilies[0].sourceFiles[0].sha256=hash(f.data.get(f.runtime));
+  f.manifest.schema='saturn.release-qualification.v2';
+  const raw={success:true,numTotalTests:1,numPassedTests:1,numFailedTests:0,numPendingTests:0,
+    testResults:[{name:f.file,assertionResults:[{fullName:'unit runtime change proof',status:'passed'}]}]};
+  f.data.set(report,json(raw));
+  const proof={schema:'saturn.runtime-scope-execution.v1',id:'unit-execution',actualExit:0,joined:true,
+    executedSourceInputs:[{path:f.runtime,sha256:hash(f.data.get(f.runtime))},{path:f.file,sha256:f.c.sourceSha256}],
+    reports:[{path:report,sha256:hash(f.data.get(report)),assertions:['unit runtime change proof']}]};
+  const review={path:f.runtime,baselineSha256:hash(f.historical.get(f.runtime)),currentSha256:hash(f.data.get(f.runtime)),
+    review:'Unit-only fixture: changed constant explicitly exercised by a source-bound assertion.',proofs:[proof.id]};
+  f.evidence.runtimeProofs=[proof];f.manifest.runtimeChangeReviews=[review];f.refresh();
+  return {...f,raw,proof,review,reportFile:report};
+}
+test('v2 explicitly qualifies changed runtime while preserving retained NOT_RUN accounting',()=>{
+  const f=changedRuntimeFixture(),before=JSON.stringify(f.report),result=f.run();
+  assert.equal(result.reviewedRuntimeChanges,1);assert.equal(result.ordinaryNOTRUNPromotedToPASS,0);
+  assert.equal(result.readyToDeploy,false);assert.equal(JSON.stringify(f.report),before);
+});
+test('v2 rejects absent, stale, duplicate and unrelated runtime change reviews',()=>{
+  for(const mutate of [f=>f.manifest.runtimeChangeReviews=[],f=>f.review.baselineSha256='0'.repeat(64),
+    f=>f.review.currentSha256='0'.repeat(64),f=>f.manifest.runtimeChangeReviews.push(f.review),
+    f=>f.review.path='packages/unknown/src/index.ts',f=>f.review.review='reviewed',f=>f.review.proofs=['missing'],
+    f=>f.proof.executedSourceInputs=f.proof.executedSourceInputs.filter(row=>row.path!==f.runtime),
+    f=>f.evidence.runtimeProofs.push(f.proof)]){
+    const f=changedRuntimeFixture();mutate(f);f.refresh();assert.throws(f.run);
+  }
+});
+test('v2 requires actual joined successful raw assertions on the exact current test source',()=>{
+  for(const mutate of [f=>f.proof.joined=false,f=>f.proof.actualExit=1,f=>f.proof.reports=[],
+    f=>f.proof.reports[0].sha256='0'.repeat(64),f=>f.proof.reports[0].assertions=['not executed'],
+    f=>f.proof.executedSourceInputs=f.proof.executedSourceInputs.filter(row=>row.path!==f.file),
+    f=>f.proof.executedSourceInputs[0].sha256='0'.repeat(64),
+    f=>{f.raw.success=false;f.data.set(f.reportFile,json(f.raw));f.proof.reports[0].sha256=hash(f.data.get(f.reportFile));}]){
+    const f=changedRuntimeFixture();mutate(f);f.refresh();assert.throws(f.run);
+  }
+});
+test('v2 cannot silently absorb an additional functional runtime change',()=>{
+  const f=changedRuntimeFixture(),other='packages/other/src/index.ts';f.data.set(other,Buffer.from('new runtime'));
+  f.historical.set(other,Buffer.from('old runtime'));f.refresh();
+  f.manifest.runtimeInputs.push({path:other,baselineSha256:hash(f.historical.get(other)),currentSha256:hash(f.data.get(other))});f.data.set(qa,json(f.manifest));
+  assert.throws(f.run);
+});
