@@ -1,5 +1,5 @@
 import { Readable } from "node:stream";
-import { OUTDOOR_CONNECTIONS_RESOURCE_ID, type FileService, type Resource } from "@saturn/file-core";
+import { OUTDOOR_CONNECTIONS_RESOURCE_ID, type FileService, type Resource, type ScopedSyncPathMetadata, type ScopedSyncPathMetadataRequest } from "@saturn/file-core";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { DeviceService, DeviceServiceError, normalizeDavPath, resourceEtag } from "./device.service.js";
 import { MASTERMIND_RESOURCE_ID, VOLT_RESOURCE_ID, SYNC_RESOURCE_ID, type DeviceEnrollmentRecord, type DeviceRecord, type DeviceRepository, type DeviceRights, type SyncConflict } from "./types.js";
@@ -76,6 +76,12 @@ function folder(id: string, parentId: string | undefined, name: string): Resourc
 }
 
 class MemoryFiles {
+  metadataResolver?: (request: ScopedSyncPathMetadataRequest) => Promise<ScopedSyncPathMetadata>;
+  get supportsSyncMetadataResolve() { return this.metadataResolver !== undefined; }
+  async readScopedSyncPathMetadata(request: ScopedSyncPathMetadataRequest) {
+    if (this.metadataResolver === undefined) throw new Error('Metadata resolver not configured');
+    return this.metadataResolver(request);
+  }
   resources = new Map<string, Resource>([
     [OUTDOOR_CONNECTIONS_RESOURCE_ID, folder(OUTDOOR_CONNECTIONS_RESOURCE_ID, "root", "# sync outdoor connections")],
     [MASTERMIND_RESOURCE_ID, folder(MASTERMIND_RESOURCE_ID, "root", "# mastermind")],
@@ -129,6 +135,50 @@ describe("DeviceService", () => {
 
   afterEach(() => {
     vi.useRealTimers();
+  });
+
+  it.each(['windows_sync', 'pluto'] as const)('keeps %s path metadata inside its live assigned root and preserves result ordinals', async kind => {
+    const enrollment = kind === 'pluto' ? await service.createPlutoEnrollment('Assigned', now) : await service.createWindowsEnrollment('Assigned', now);
+    const redeemed = kind === 'pluto' ? await service.redeemPlutoEnrollment(enrollment.code, 'test', now) : await service.redeemWindowsEnrollment(enrollment.code, 'test', now);
+    const context = await service.authenticateSyncMetadata(`Bearer ${redeemed.token}`, now);
+    const rootId = context.device.syncRootId;
+    if (rootId === undefined) throw new Error('Missing assigned root');
+    const paths = ['project/file', 'missing', 'project/file'];
+    const resolver = vi.fn(async (request: ScopedSyncPathMetadataRequest): Promise<ScopedSyncPathMetadata> => ({ rootActive: true, results: request.paths.map(path => ({ path })) }));
+    files.metadataResolver = resolver;
+    expect((await service.syncMetadataCapabilities(context, rootId)).features).toMatchObject({batchResolve:true,newSyncEngine:false,conditionalVersions:false});
+    expect(await service.syncMetadataResolve(context, rootId, paths)).toEqual({rootId,results:paths.map(path=>({path,status:'not_found'}))});
+    expect(resolver).toHaveBeenCalledExactlyOnceWith({rootId,rootParentId:kind==='pluto'?OUTDOOR_CONNECTIONS_RESOURCE_ID:SYNC_RESOURCE_ID,paths});
+    await expect(service.syncMetadataResolve(context, crypto.randomUUID(), paths)).rejects.toMatchObject({code:'not_found'});
+    await expect(service.syncMetadataResolve(context, rootId, ['../peer/file'])).rejects.toMatchObject({code:'invalid_body'});
+    await service.revokeDevice(context.device.id, now);
+    await expect(service.syncMetadataResolve(context, rootId, paths)).rejects.toMatchObject({code:'unauthorized'});
+    expect(resolver).toHaveBeenCalledTimes(1);
+  });
+
+  it('bounds concurrent path metadata reads and releases credits after completion and failure', async () => {
+    const enrollment = await service.createWindowsEnrollment('Assigned', now);
+    const redeemed = await service.redeemWindowsEnrollment(enrollment.code, 'test', now);
+    const context = await service.authenticateSyncMetadata(`Bearer ${redeemed.token}`, now);
+    const rootId = context.device.syncRootId;
+    if (rootId === undefined) throw new Error('Missing assigned root');
+    let entered = 0;
+    let allEntered = () => {};
+    const barrier = new Promise<void>(resolve => { allEntered = resolve; });
+    const releases: (() => void)[] = [];
+    files.metadataResolver = request => new Promise(resolve => {
+      releases.push(() => resolve({rootActive:true,results:request.paths.map(path=>({path}))}));
+      if (++entered === 4) allEntered();
+    });
+    const pending = Array.from({length:4},()=>service.syncMetadataResolve(context,rootId,['file']));
+    await barrier;
+    await expect(service.syncMetadataResolve(context,rootId,['file'])).rejects.toMatchObject({code:'rate_limited'});
+    for (const release of releases) release();
+    await Promise.all(pending);
+    files.metadataResolver = async () => { throw new Error('bounded read failed'); };
+    await expect(service.syncMetadataResolve(context,rootId,['file'])).rejects.toThrow('bounded read failed');
+    files.metadataResolver = async request => ({rootActive:true,results:request.paths.map(path=>({path}))});
+    await expect(service.syncMetadataResolve(context,rootId,['file'])).resolves.toEqual({rootId,results:[{path:'file',status:'not_found'}]});
   });
 
   it.each(["windows_sync", "pluto"] as const)("resolves %s paths in a wide folder without enumerating siblings", async kind => {

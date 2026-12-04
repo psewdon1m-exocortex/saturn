@@ -2,7 +2,8 @@ import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 import { Readable } from "node:stream";
 import type { AuditSink } from "@saturn/audit";
 import { ROOT_RESOURCE_ID, OUTDOOR_CONNECTIONS_RESOURCE_ID, UploadPreconditionError, SYNC_METADATA_MAX_ITEMS, SYNC_METADATA_MAX_BYTES, SYNC_METADATA_MAX_ANCESTOR_HOPS, validSyncMetadataIds, type FileService, type Resource } from "@saturn/file-core";
-import type { SyncMetadataBatchResponse } from "./sync-metadata.contract.js";
+import type { SyncMetadataBatchResponse, SyncMetadataResolveResponse } from "./sync-metadata.contract.js";
+import { validSyncMetadataPaths } from '@saturn/file-core';
 import { sameUploadPublicationRequest, type UploadPublicationRequest } from "@saturn/file-core";
 import {logicalResourcePath, readerMetadata, readerRange} from "./resource-reader.js";
 import { v7 as uuidv7 } from "uuid";
@@ -302,7 +303,7 @@ export class DeviceService {
       protocol: "saturn-sync-metadata/1", rootId, nameCodec: "legacy",
       features: {
         metadataBatch: this.input.files.supportsSyncMetadataBatch, stableNodeIds: true, snapshot: false,
-        deltaFeed: false, batchResolve: false, batchDirectories: false, smallFileBatches: false,
+        deltaFeed: false, batchResolve: this.input.files.supportsSyncMetadataResolve, batchDirectories: false, smallFileBatches: false,
         conditionalVersions: false, newSyncEngine: false, compressedMetadata: false, immutableUploadReceipt: false,
       },
       limits: { metadataItems: SYNC_METADATA_MAX_ITEMS, metadataUncompressedBytes: String(SYNC_METADATA_MAX_BYTES),
@@ -323,6 +324,23 @@ export class DeviceService {
     }) };
     if (Buffer.byteLength(JSON.stringify(response), "utf8") > SYNC_METADATA_MAX_BYTES) throw new DeviceServiceError("limit");
     return response;
+  }
+
+  async syncMetadataResolve(context: DeviceContext, rootId: string, paths: readonly string[]): Promise<SyncMetadataResolveResponse> {
+    if (!validSyncMetadataPaths(paths)) throw new DeviceServiceError('invalid_body');
+    const rootParentId = await this.#syncMetadataBinding(context, rootId);
+    if (!this.input.files.supportsSyncMetadataResolve) throw new DeviceServiceError('forbidden');
+    if (this.#activeMetadataBatches >= 4) throw new DeviceServiceError('rate_limited');
+    this.#activeMetadataBatches++;
+    try {
+      const batch = await this.input.files.readScopedSyncPathMetadata({ rootId, rootParentId, paths });
+      if (!batch.rootActive) throw new DeviceServiceError('not_found');
+      const response: SyncMetadataResolveResponse = { rootId, results: batch.results.map(result =>
+        result.metadata === undefined ? { path: result.path, status: 'not_found' }
+          : { path: result.path, status: 'found', metadata: result.metadata }) };
+      if (Buffer.byteLength(JSON.stringify(response), 'utf8') > SYNC_METADATA_MAX_BYTES) throw new DeviceServiceError('limit');
+      return response;
+    } finally { this.#activeMetadataBatches--; }
   }
 
   async #readSyncMetadata(rootId: string, rootParentId: string, nodeIds: readonly string[]) {

@@ -4,7 +4,7 @@ import { assertBrowserNamespaceCatalogPermit } from "./browser-upload-namespace-
 import type { FileOperation, FileVersion, Resource, ResourceStatus, ResourceType, RetentionClass, SecurityClassification, UploadSession, UploadStatus } from "./models.js";
 import { ROOT_RESOURCE_ID } from "./models.js";
 import { VERSION_RETENTION } from "./retention.js";
-import { SYNC_METADATA_MAX_ANCESTOR_HOPS, validSyncMetadataIds, type ScopedSyncMetadata, type ScopedSyncMetadataRequest } from "./sync-metadata.js";
+import { SYNC_METADATA_MAX_ANCESTOR_HOPS, validSyncMetadataIds, validSyncMetadataPaths, type ScopedSyncMetadata, type ScopedSyncMetadataRequest, type ScopedSyncPathMetadata, type ScopedSyncPathMetadataRequest } from "./sync-metadata.js";
 import { uploadIntentHash, uploadPublicationIntentSchema, uploadPublicationReceiptSchema, type UploadPublicationIntent } from "./upload-publication.js";
 import type { UploadPublicationAuthorization } from "./upload-publication.js";
 import type { CatalogCommitCoordinator, CatalogCommitContext, CatalogCommitSql, PreparedCatalogUpload } from "./catalog-commit.js";
@@ -261,6 +261,54 @@ export class PostgresFileRepository implements FileRepository {
             ? `"sha256-${row.sha256}"` : `"resource-${row.id}-${String(row.updated_at.getTime())}"`,
         })),
       };
+    });
+  }
+
+  readScopedSyncPathMetadata(request: ScopedSyncPathMetadataRequest): Promise<ScopedSyncPathMetadata> {
+    if (!validSyncMetadataPaths(request.paths) || !validSyncMetadataIds([request.rootId, request.rootParentId]))
+      throw new Error("Sync metadata paths are invalid");
+    return this.#database.withSql(async sql => {
+      // All path components and the live assigned-root witness share one MVCC
+      // statement. Indexed sibling lookups avoid walking unrelated subtrees.
+      const rows = await sql<{
+        ordinal: number; root_active: boolean; id: string | null; parent_id: string | null;
+        name: string | null; type: 'file' | 'folder' | null; size_bytes: string | null;
+        sha256: string | null; updated_at: Date | null;
+      }[]>`
+        WITH RECURSIVE allowed_root AS (
+          SELECT id FROM resources WHERE id=${request.rootId}::uuid
+            AND parent_id=${request.rootParentId}::uuid AND type='folder' AND status='active'
+        ), requested AS (
+          SELECT (ordinality-1)::int AS ordinal, string_to_array(value,'/') AS parts
+          FROM jsonb_array_elements_text(${sql.json([...request.paths])}::jsonb) WITH ORDINALITY
+        ), walk(ordinal,depth,id,type) AS (
+          SELECT i.ordinal,0,r.id,'folder'::text FROM requested i CROSS JOIN allowed_root r
+          UNION ALL
+          SELECT w.ordinal,w.depth+1,c.id,c.type FROM walk w
+          JOIN requested i ON i.ordinal=w.ordinal
+          JOIN resources c ON c.parent_id=w.id AND lower(c.name)=lower(i.parts[w.depth+1])
+            AND c.name=i.parts[w.depth+1] AND c.status='active'
+          WHERE w.type='folder' AND w.depth<cardinality(i.parts) AND w.depth<${SYNC_METADATA_MAX_ANCESTOR_HOPS}
+        )
+        SELECT i.ordinal,EXISTS(SELECT 1 FROM allowed_root) AS root_active,r.id,r.parent_id,
+          CASE WHEN octet_length(r.name)<=1020 THEN r.name ELSE NULL END AS name,
+          r.type,r.size_bytes::text,r.sha256,r.updated_at
+        FROM requested i LEFT JOIN walk w ON w.ordinal=i.ordinal AND w.depth=cardinality(i.parts)
+        LEFT JOIN resources r ON r.id=w.id ORDER BY i.ordinal
+      `;
+      if (rows.length !== request.paths.length) throw new Error('limit');
+      return { rootActive: rows.some(row => row.root_active), results: rows.map(row => {
+        const relativePath = request.paths[row.ordinal];
+        if (relativePath === undefined) throw new Error('limit');
+        if (row.id === null) return { path: relativePath };
+        if (row.name === null || row.type === null || row.size_bytes === null || row.updated_at === null) throw new Error('limit');
+        return { path: relativePath, metadata: {
+          nodeId: row.id, parentId: row.parent_id, name: row.name, type: row.type, sizeBytes: row.size_bytes,
+          sha256: row.type === 'file' ? row.sha256 : null,
+          legacyETag: row.type === 'file' && row.sha256 !== null
+            ? `"sha256-${row.sha256}"` : `"resource-${row.id}-${String(row.updated_at.getTime())}"`,
+        } };
+      }) };
     });
   }
 
