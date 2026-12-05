@@ -1,10 +1,10 @@
 {
-  "schema": "saturn.release-qualification.v1",
-  "at": "2026-11-28T13:47:39.806461+00:00",
-  "version": "0.2.17",
+  "schema": "saturn.release-qualification.v2",
+  "at": "2026-12-05T00:40:38.010Z",
+  "version": "0.2.18",
   "runtimeBaseline": "f17f7ef31e9a8a4aa4402b76fbc2c16764aa5340",
-  "ordinaryCasesAtReview": 2161,
-  "pendingAtReview": 98,
+  "ordinaryCasesAtReview": 2184,
+  "pendingAtReview": 101,
   "sourceFiles": [
     {
       "path": ".dockerignore",
@@ -75,6 +75,21 @@
       "path": ".release/neptune.version",
       "bytes": 7,
       "sha256": "a93167bc7b1e6cf2ffcbba0f51fea8122c7e61252cefe1f5152bee90beacd8b4"
+    },
+    {
+      "path": ".release/qualification/incremental-metadata/execution-report.json",
+      "bytes": 13606,
+      "sha256": "0d032a43863199a6965584e2a72b489e9174b358c3ed40d6730a10ea564e8dab"
+    },
+    {
+      "path": ".release/qualification/incremental-metadata/ingress-execution-report02.json",
+      "bytes": 1031,
+      "sha256": "ad48a25fb9941ea740f6dee9df8c7e7319a587ec69da29dc23a7247b7753181b"
+    },
+    {
+      "path": ".release/qualification/incremental-metadata/ingress-execution-report03.json",
+      "bytes": 1031,
+      "sha256": "ced6088318fad7fc40da325c4e28e19ce1d7837a89e6a8f0b5acc1d87cfc806b"
     },
     {
       "path": ".release/updater.sha256",
@@ -1277,9 +1292,19 @@
       "sha256": "9a8c532de97ca01db72d5b25a8532294a155af5f086ab40b2758b27f76954c7d"
     },
     {
+      "path": "apps/api/src/sync-metadata-native-client.integration.test.ts",
+      "bytes": 9909,
+      "sha256": "25f3f3060d3a4e8e34ead886ddf934abd929947de39058e06fe3bc46e49aa2db"
+    },
+    {
+      "path": "apps/api/src/sync-metadata-paths.integration.test.ts",
+      "bytes": 13838,
+      "sha256": "f883c9ea39b49e29dd8705ef27f758ada3559eeefe456d24a5fbd6f05fe6274f"
+    },
+    {
       "path": "apps/api/src/sync-metadata.controller.ts",
-      "bytes": 1544,
-      "sha256": "05c3c900dc3aac7fb36f177dcb586cf61644827290cc65009d6e133f6b957fa2"
+      "bytes": 2170,
+      "sha256": "07bf000e058236c0dbc9101c2c7dcd37bc7fe368b2bd43213dea888f36f67f26"
     },
     {
       "path": "apps/api/src/sync-metadata.integration.test.ts",
@@ -1410,6 +1435,11 @@
       "path": "apps/api/src/update-backup.ts",
       "bytes": 2652,
       "sha256": "2597425e71da836398a90bffcf642d48682aab1b9d9960e02edb23662f40117e"
+    },
+    {
+      "path": "apps/api/src/update-ingress-release.integration.test.ts",
+      "bytes": 1786,
+      "sha256": "c7b783eabee57b69c88553a2cdb6781fa356536de89744fbed7a65744602235b"
     },
     {
       "path": "apps/api/src/updater.controller.test.ts",
@@ -2207,6 +2237,11 @@
       "sha256": "6a3df367fbd8380b815e969703c4f649100553e6668cab4cacf92aba854be3ef"
     },
     {
+      "path": "docs/implementation/INCREMENTAL_SYNC_METADATA.md",
+      "bytes": 1993,
+      "sha256": "96d0d9467b443a9363ccbeef822e6b443fd4ba629ad8a49b6af8901456a130cb"
+    },
+    {
       "path": "docs/implementation/NEPTUNE_WINDOWS_SATURN_PLUTO_ACCEPTANCE_MATRIX.md",
       "bytes": 136747,
       "sha256": "7eff3352374b8c79502619b8944e7c1f4cc03b33d2ff5cf701f1c250263e9d19"
@@ -2283,8 +2318,8 @@
     },
     {
       "path": "docs/implementation/RELEASE_QUALIFICATION.md",
-      "bytes": 3471,
-      "sha256": "f4b349a8f0921099ed7294903857155e109b4192145ace355cfcc95415e7eb50"
+      "bytes": 6471,
+      "sha256": "c4e7dad61e4a66eabf3630f20779a51f63585b8edf656dd64b9cc8df5c37c823"
     },
     {
       "path": "docs/implementation/RELEASE_QUALIFICATION_2026_10.md",
@@ -2563,18 +2598,18 @@
     },
     {
       "path": "infra/production/network-chain.integration.test.mjs",
-      "bytes": 9613,
-      "sha256": "49bb3493c70667c00627963d20bd5874045d31c5c7888feef4d9a877e7292128"
+      "bytes": 11966,
+      "sha256": "592ecf328bc9323677473d5e470a6cc7b16035a0842cdd24e3233e9800dbae9d"
     },
     {
       "path": "infra/production/nginx-ingress.test.mjs",
-      "bytes": 9399,
-      "sha256": "a215ae016561e8a6b6aa6b5bf29bf908150f4ba6eb8e76432d21f9c8b748a274"
+      "bytes": 10403,
+      "sha256": "2ba0e8618edad8cc32ea9b4dfc118f25eeed374a6318b0675d39396072b23604"
     },
     {
       "path": "infra/production/nginx.saturn.conf.example",
-      "bytes": 6756,
-      "sha256": "e61e94e33fc29ef897e974bfcc2b36b4dac9e96b4335420e9519758b4597b2f5"
+      "bytes": 7498,
+      "sha256": "f80c311d5692f5c26ab506cad6fb5a17d9fc0d6b72f7679987c2ad2af430ced6"
     },
     {
       "path": "infra/production/static-server.mjs",
@@ -2594,7 +2629,7 @@
     {
       "path": "package.json",
       "bytes": 3404,
-      "sha256": "e1096e433917eca086e08ba2e67b4c5d0dd3c831a94ade257184633d2c736847"
+      "sha256": "a0f5e9a144168c19ffc6228124554e22a67089b86d0f6ec513dd4eb9c8aaf8a1"
     },
     {
       "path": "packages/archive/package.json",
@@ -4663,8 +4698,8 @@
     },
     {
       "path": "packages/file-core/src/file.service.ts",
-      "bytes": 95276,
-      "sha256": "f2e122302116a005b8cf7c4b25001db28717bc573e97e82cd4829a014959b3bb"
+      "bytes": 95965,
+      "sha256": "92c86d40d5d64b41dcbe3908c900283b3ddcbab7d2c394d886609d3556a76f32"
     },
     {
       "path": "packages/file-core/src/index.ts",
@@ -4688,13 +4723,13 @@
     },
     {
       "path": "packages/file-core/src/postgres-file.repository.ts",
-      "bytes": 62644,
-      "sha256": "0bc6c40725329ad8ebcc857364e86d1add16361f89e45968fe1e2efe542f28e7"
+      "bytes": 65750,
+      "sha256": "b9c906492d2904fcd3c3f26b9b6f47858c5d9e31f4c39ca1b78b7d27861b0888"
     },
     {
       "path": "packages/file-core/src/repository.ts",
-      "bytes": 8041,
-      "sha256": "630b0bf03875c135b3e29948b7efcc1304bad522521fcf56f312cf5b296dc4fa"
+      "bytes": 8200,
+      "sha256": "c1ee1a817de77cd9c7cece505518c76e44baae9f5a57feaf40a28d5e87663c7f"
     },
     {
       "path": "packages/file-core/src/required-value.ts",
@@ -4742,9 +4777,14 @@
       "sha256": "6a1c96b7dbf4d13b1d46273d135e29b3ae715c5b2a1f7986edde28e6b9c7239e"
     },
     {
+      "path": "packages/file-core/src/sync-metadata-paths.test.ts",
+      "bytes": 932,
+      "sha256": "04ec8a1ee427cda2400a87ff16efcac2ddd7c861bcdaf2e24495693b59007809"
+    },
+    {
       "path": "packages/file-core/src/sync-metadata.ts",
-      "bytes": 1071,
-      "sha256": "cfeb2452b0608ad4aa2bffefd1a993fe34e2499337cf08869fe3c90cd1ad1c8f"
+      "bytes": 2155,
+      "sha256": "d0ac4af1f58ed241ed7cf2d4f3040bd6acf82d6f9c926fa07ce8ca03276aa84d"
     },
     {
       "path": "packages/file-core/src/upload-publication.test.ts",
@@ -5453,13 +5493,13 @@
     },
     {
       "path": "packages/sync/src/device.service.test.ts",
-      "bytes": 28296,
-      "sha256": "8e4c65e3dd10b266fb3c960c620a77918a84399e87b96aa4d9ef4be2b96ed921"
+      "bytes": 32310,
+      "sha256": "9e9b6e7823f50f80a1dd7a1715b004b1c4069e6e88317c80b455a75bdd52ae9f"
     },
     {
       "path": "packages/sync/src/device.service.ts",
-      "bytes": 48801,
-      "sha256": "8750c890dd8f5858c33a18b55976731de5d8d6a80fad49ab306befeec3efc219"
+      "bytes": 50100,
+      "sha256": "6a3f557b7b6621987c099983cdcf2b3a000fd40af9a219a9748e4cd7854ef24c"
     },
     {
       "path": "packages/sync/src/guarded-backend-command.test.ts",
@@ -5538,8 +5578,8 @@
     },
     {
       "path": "packages/sync/src/sync-metadata.contract.ts",
-      "bytes": 456,
-      "sha256": "e10e6ad6cba75acb7ef861e7d111517907b80f2e1a7a973da5b69088c1cba577"
+      "bytes": 798,
+      "sha256": "1e86488c3a19f84fab146a31916b05c0ec8edad68d7c920924409facff2875c7"
     },
     {
       "path": "packages/sync/src/sync-metadata.test.ts",
@@ -5618,13 +5658,13 @@
     },
     {
       "path": "scripts/ci-workspace-release-qualification.mjs",
-      "bytes": 12085,
-      "sha256": "685d06171772394af1edd19fa1da2a384f6ff31f4dda793ff7b9ea833c15b41d"
+      "bytes": 15611,
+      "sha256": "c2ab38630154f7db8a5eb4e704b4fee263829c9794f6ab236e925fc028371a1d"
     },
     {
       "path": "scripts/ci-workspace-release-qualification.test.mjs",
-      "bytes": 9761,
-      "sha256": "7a49a498410daf0609740904cdff550acd1a024325614107dc431536da8954f9"
+      "bytes": 13180,
+      "sha256": "6c98ae2f17fdce22475b0636085c5239ea811b3c4c98ad8686a5cef5e3c14f26"
     },
     {
       "path": "scripts/create-release-key.mjs",
@@ -6516,7 +6556,7 @@
     {
       "path": "apps/api/src/sync-metadata.controller.ts",
       "baselineSha256": "05c3c900dc3aac7fb36f177dcb586cf61644827290cc65009d6e133f6b957fa2",
-      "currentSha256": "05c3c900dc3aac7fb36f177dcb586cf61644827290cc65009d6e133f6b957fa2"
+      "currentSha256": "07bf000e058236c0dbc9101c2c7dcd37bc7fe368b2bd43213dea888f36f67f26"
     },
     {
       "path": "apps/api/src/sync-small-batch-executor.ts",
@@ -6567,6 +6607,11 @@
       "path": "apps/api/src/webdav.ts",
       "baselineSha256": "33dd97f2defbf1dad6130b50f3d2bc97402e09a160da810550d8bab492065b91",
       "currentSha256": "33dd97f2defbf1dad6130b50f3d2bc97402e09a160da810550d8bab492065b91"
+    },
+    {
+      "path": "apps/web/src/ServiceLogsPanel.tsx",
+      "baselineSha256": "7df9650019b142954aad956c44c6f17f5165ad02ffd936543bd1efa793ecbe73",
+      "currentSha256": "7df9650019b142954aad956c44c6f17f5165ad02ffd936543bd1efa793ecbe73"
     },
     {
       "path": "apps/web/src/agent-initialize.d.ts",
@@ -6682,11 +6727,6 @@
       "path": "apps/web/src/service-logs.js",
       "baselineSha256": "a187c9871cc0b383b7c9503605310296144b13e4c96440e8c71295e9bc7b3274",
       "currentSha256": "a187c9871cc0b383b7c9503605310296144b13e4c96440e8c71295e9bc7b3274"
-    },
-    {
-      "path": "apps/web/src/ServiceLogsPanel.tsx",
-      "baselineSha256": "7df9650019b142954aad956c44c6f17f5165ad02ffd936543bd1efa793ecbe73",
-      "currentSha256": "7df9650019b142954aad956c44c6f17f5165ad02ffd936543bd1efa793ecbe73"
     },
     {
       "path": "apps/web/src/storage-analysis-panel.tsx",
@@ -6884,6 +6924,16 @@
       "currentSha256": "c3d63b104113c35476533f3c9161109df3ea574e59fc59f0d70e798bc9ad60a5"
     },
     {
+      "path": "infra/production/Dockerfile",
+      "baselineSha256": "d871c26c8549aa7ac03a489666f07b792a556978ce0442ddd5ec793d263d4e73",
+      "currentSha256": "4ebf88b0acc8de9107ddd7bf834e4f1a2fa4dbe6546b43b4fb2f4d94d162e2b7"
+    },
+    {
+      "path": "infra/production/SYNC_PROXY_CONTRACT.md",
+      "baselineSha256": "b689172fee461d5accac83c7e769a45e4bd7a053ddf27b9d77c39cc7ac262e1a",
+      "currentSha256": "b689172fee461d5accac83c7e769a45e4bd7a053ddf27b9d77c39cc7ac262e1a"
+    },
+    {
       "path": "infra/production/bootstrap.sh",
       "baselineSha256": "80f29d6549f1f95520319db6015021f5487506b424556d942e8dbb0129740c90",
       "currentSha256": "80f29d6549f1f95520319db6015021f5487506b424556d942e8dbb0129740c90"
@@ -6892,11 +6942,6 @@
       "path": "infra/production/bot-policy.yaml",
       "baselineSha256": "0a1990ccc65bdba628b65780d24b366a9f288e56e8cb63a2e4312ac313db8fde",
       "currentSha256": "0a1990ccc65bdba628b65780d24b366a9f288e56e8cb63a2e4312ac313db8fde"
-    },
-    {
-      "path": "infra/production/Dockerfile",
-      "baselineSha256": "d871c26c8549aa7ac03a489666f07b792a556978ce0442ddd5ec793d263d4e73",
-      "currentSha256": "4ebf88b0acc8de9107ddd7bf834e4f1a2fa4dbe6546b43b4fb2f4d94d162e2b7"
     },
     {
       "path": "infra/production/dotenv-config.py",
@@ -6921,17 +6966,17 @@
     {
       "path": "infra/production/network-chain.integration.test.mjs",
       "baselineSha256": "49bb3493c70667c00627963d20bd5874045d31c5c7888feef4d9a877e7292128",
-      "currentSha256": "49bb3493c70667c00627963d20bd5874045d31c5c7888feef4d9a877e7292128"
+      "currentSha256": "592ecf328bc9323677473d5e470a6cc7b16035a0842cdd24e3233e9800dbae9d"
     },
     {
       "path": "infra/production/nginx-ingress.test.mjs",
       "baselineSha256": "a215ae016561e8a6b6aa6b5bf29bf908150f4ba6eb8e76432d21f9c8b748a274",
-      "currentSha256": "a215ae016561e8a6b6aa6b5bf29bf908150f4ba6eb8e76432d21f9c8b748a274"
+      "currentSha256": "2ba0e8618edad8cc32ea9b4dfc118f25eeed374a6318b0675d39396072b23604"
     },
     {
       "path": "infra/production/nginx.saturn.conf.example",
       "baselineSha256": "e61e94e33fc29ef897e974bfcc2b36b4dac9e96b4335420e9519758b4597b2f5",
-      "currentSha256": "e61e94e33fc29ef897e974bfcc2b36b4dac9e96b4335420e9519758b4597b2f5"
+      "currentSha256": "f80c311d5692f5c26ab506cad6fb5a17d9fc0d6b72f7679987c2ad2af430ced6"
     },
     {
       "path": "infra/production/static-server.mjs",
@@ -6942,11 +6987,6 @@
       "path": "infra/production/static-server.test.mjs",
       "baselineSha256": "3da0c5e2d65dc36adb7d46020bda4cca9b1aeecbc06b74bb5d8e0f5249dfcdf2",
       "currentSha256": "3da0c5e2d65dc36adb7d46020bda4cca9b1aeecbc06b74bb5d8e0f5249dfcdf2"
-    },
-    {
-      "path": "infra/production/SYNC_PROXY_CONTRACT.md",
-      "baselineSha256": "b689172fee461d5accac83c7e769a45e4bd7a053ddf27b9d77c39cc7ac262e1a",
-      "currentSha256": "b689172fee461d5accac83c7e769a45e4bd7a053ddf27b9d77c39cc7ac262e1a"
     },
     {
       "path": "infra/production/upload-worker-csp.test.mjs",
@@ -8601,7 +8641,7 @@
     {
       "path": "packages/file-core/src/file.service.ts",
       "baselineSha256": "f2e122302116a005b8cf7c4b25001db28717bc573e97e82cd4829a014959b3bb",
-      "currentSha256": "f2e122302116a005b8cf7c4b25001db28717bc573e97e82cd4829a014959b3bb"
+      "currentSha256": "92c86d40d5d64b41dcbe3908c900283b3ddcbab7d2c394d886609d3556a76f32"
     },
     {
       "path": "packages/file-core/src/index.ts",
@@ -8621,12 +8661,12 @@
     {
       "path": "packages/file-core/src/postgres-file.repository.ts",
       "baselineSha256": "0bc6c40725329ad8ebcc857364e86d1add16361f89e45968fe1e2efe542f28e7",
-      "currentSha256": "0bc6c40725329ad8ebcc857364e86d1add16361f89e45968fe1e2efe542f28e7"
+      "currentSha256": "b9c906492d2904fcd3c3f26b9b6f47858c5d9e31f4c39ca1b78b7d27861b0888"
     },
     {
       "path": "packages/file-core/src/repository.ts",
       "baselineSha256": "630b0bf03875c135b3e29948b7efcc1304bad522521fcf56f312cf5b296dc4fa",
-      "currentSha256": "630b0bf03875c135b3e29948b7efcc1304bad522521fcf56f312cf5b296dc4fa"
+      "currentSha256": "c1ee1a817de77cd9c7cece505518c76e44baae9f5a57feaf40a28d5e87663c7f"
     },
     {
       "path": "packages/file-core/src/required-value.ts",
@@ -8661,7 +8701,7 @@
     {
       "path": "packages/file-core/src/sync-metadata.ts",
       "baselineSha256": "cfeb2452b0608ad4aa2bffefd1a993fe34e2499337cf08869fe3c90cd1ad1c8f",
-      "currentSha256": "cfeb2452b0608ad4aa2bffefd1a993fe34e2499337cf08869fe3c90cd1ad1c8f"
+      "currentSha256": "d0ac4af1f58ed241ed7cf2d4f3040bd6acf82d6f9c926fa07ce8ca03276aa84d"
     },
     {
       "path": "packages/file-core/src/upload-publication.ts",
@@ -8996,7 +9036,7 @@
     {
       "path": "packages/sync/src/device.service.ts",
       "baselineSha256": "8750c890dd8f5858c33a18b55976731de5d8d6a80fad49ab306befeec3efc219",
-      "currentSha256": "8750c890dd8f5858c33a18b55976731de5d8d6a80fad49ab306befeec3efc219"
+      "currentSha256": "6a3f557b7b6621987c099983cdcf2b3a000fd40af9a219a9748e4cd7854ef24c"
     },
     {
       "path": "packages/sync/src/guarded-backend-command.ts",
@@ -9046,7 +9086,7 @@
     {
       "path": "packages/sync/src/sync-metadata.contract.ts",
       "baselineSha256": "e10e6ad6cba75acb7ef861e7d111517907b80f2e1a7a973da5b69088c1cba577",
-      "currentSha256": "e10e6ad6cba75acb7ef861e7d111517907b80f2e1a7a973da5b69088c1cba577"
+      "currentSha256": "1e86488c3a19f84fab146a31916b05c0ec8edad68d7c920924409facff2875c7"
     },
     {
       "path": "packages/sync/src/sync-snapshot-maintenance.ts",
@@ -9081,8 +9121,8 @@
   ],
   "evidence": {
     "path": ".release/qualification/package8-evidence.json",
-    "bytes": 114884,
-    "sha256": "5f1f8227b7f911fc58e74a783fd56c7b2bbcfd3f09f77690312b5608bbc79bca"
+    "bytes": 134690,
+    "sha256": "13167c8e887bf0692e34cca2566465f76194c1839a6300f1df4953283566fee6"
   },
   "cases": [
     {
@@ -9100,7 +9140,9 @@
           "pending-read-retry",
           "worker-fairness",
           "owner-engine-fence",
-          "historical-retention-and-registry-predicates"
+          "historical-retention-and-registry-predicates",
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9119,7 +9161,9 @@
           "pending-read-retry",
           "worker-fairness",
           "owner-engine-fence",
-          "historical-retention-and-registry-predicates"
+          "historical-retention-and-registry-predicates",
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9138,7 +9182,9 @@
           "pending-read-retry",
           "worker-fairness",
           "owner-engine-fence",
-          "historical-retention-and-registry-predicates"
+          "historical-retention-and-registry-predicates",
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9157,7 +9203,9 @@
           "pending-read-retry",
           "worker-fairness",
           "owner-engine-fence",
-          "historical-retention-and-registry-predicates"
+          "historical-retention-and-registry-predicates",
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9176,7 +9224,9 @@
           "pending-read-retry",
           "worker-fairness",
           "owner-engine-fence",
-          "historical-retention-and-registry-predicates"
+          "historical-retention-and-registry-predicates",
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9195,7 +9245,9 @@
           "pending-read-retry",
           "worker-fairness",
           "owner-engine-fence",
-          "historical-retention-and-registry-predicates"
+          "historical-retention-and-registry-predicates",
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9214,7 +9266,9 @@
           "pending-read-retry",
           "worker-fairness",
           "owner-engine-fence",
-          "historical-retention-and-registry-predicates"
+          "historical-retention-and-registry-predicates",
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9233,7 +9287,9 @@
           "pending-read-retry",
           "worker-fairness",
           "owner-engine-fence",
-          "historical-retention-and-registry-predicates"
+          "historical-retention-and-registry-predicates",
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9252,7 +9308,9 @@
           "pending-read-retry",
           "worker-fairness",
           "owner-engine-fence",
-          "historical-retention-and-registry-predicates"
+          "historical-retention-and-registry-predicates",
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9271,7 +9329,9 @@
           "pending-read-retry",
           "worker-fairness",
           "owner-engine-fence",
-          "historical-retention-and-registry-predicates"
+          "historical-retention-and-registry-predicates",
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9285,7 +9345,9 @@
       "impactReview": {
         "status": "REVIEWED",
         "families": [
-          "windows-held-handles"
+          "windows-held-handles",
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9299,7 +9361,9 @@
       "impactReview": {
         "status": "REVIEWED",
         "families": [
-          "windows-held-handles"
+          "windows-held-handles",
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9313,7 +9377,9 @@
       "impactReview": {
         "status": "REVIEWED",
         "families": [
-          "windows-held-handles"
+          "windows-held-handles",
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9327,7 +9393,9 @@
       "impactReview": {
         "status": "REVIEWED",
         "families": [
-          "windows-held-handles"
+          "windows-held-handles",
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9341,7 +9409,9 @@
       "impactReview": {
         "status": "REVIEWED",
         "families": [
-          "windows-held-handles"
+          "windows-held-handles",
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9355,7 +9425,9 @@
       "impactReview": {
         "status": "REVIEWED",
         "families": [
-          "windows-held-handles"
+          "windows-held-handles",
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9369,7 +9441,9 @@
       "impactReview": {
         "status": "REVIEWED",
         "families": [
-          "windows-held-handles"
+          "windows-held-handles",
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9383,7 +9457,9 @@
       "impactReview": {
         "status": "REVIEWED",
         "families": [
-          "windows-held-handles"
+          "windows-held-handles",
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9397,7 +9473,9 @@
       "impactReview": {
         "status": "REVIEWED",
         "families": [
-          "windows-held-handles"
+          "windows-held-handles",
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9411,7 +9489,9 @@
       "impactReview": {
         "status": "REVIEWED",
         "families": [
-          "windows-held-handles"
+          "windows-held-handles",
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9430,7 +9510,9 @@
           "pending-read-retry",
           "worker-fairness",
           "owner-engine-fence",
-          "historical-retention-and-registry-predicates"
+          "historical-retention-and-registry-predicates",
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9449,7 +9531,9 @@
           "pending-read-retry",
           "worker-fairness",
           "owner-engine-fence",
-          "historical-retention-and-registry-predicates"
+          "historical-retention-and-registry-predicates",
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9468,7 +9552,9 @@
           "pending-read-retry",
           "worker-fairness",
           "owner-engine-fence",
-          "historical-retention-and-registry-predicates"
+          "historical-retention-and-registry-predicates",
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9487,7 +9573,9 @@
           "pending-read-retry",
           "worker-fairness",
           "owner-engine-fence",
-          "historical-retention-and-registry-predicates"
+          "historical-retention-and-registry-predicates",
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9506,7 +9594,9 @@
           "pending-read-retry",
           "worker-fairness",
           "owner-engine-fence",
-          "historical-retention-and-registry-predicates"
+          "historical-retention-and-registry-predicates",
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9525,7 +9615,9 @@
           "pending-read-retry",
           "worker-fairness",
           "owner-engine-fence",
-          "historical-retention-and-registry-predicates"
+          "historical-retention-and-registry-predicates",
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9544,7 +9636,9 @@
           "pending-read-retry",
           "worker-fairness",
           "owner-engine-fence",
-          "historical-retention-and-registry-predicates"
+          "historical-retention-and-registry-predicates",
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9563,7 +9657,9 @@
           "pending-read-retry",
           "worker-fairness",
           "owner-engine-fence",
-          "historical-retention-and-registry-predicates"
+          "historical-retention-and-registry-predicates",
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9582,7 +9678,9 @@
           "pending-read-retry",
           "worker-fairness",
           "owner-engine-fence",
-          "historical-retention-and-registry-predicates"
+          "historical-retention-and-registry-predicates",
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9601,7 +9699,9 @@
           "pending-read-retry",
           "worker-fairness",
           "owner-engine-fence",
-          "historical-retention-and-registry-predicates"
+          "historical-retention-and-registry-predicates",
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9620,7 +9720,9 @@
           "pending-read-retry",
           "worker-fairness",
           "owner-engine-fence",
-          "historical-retention-and-registry-predicates"
+          "historical-retention-and-registry-predicates",
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9635,7 +9737,9 @@
         "status": "REVIEWED",
         "families": [
           "owner-engine-fence",
-          "database-legacy-guard"
+          "database-legacy-guard",
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9650,7 +9754,9 @@
         "status": "REVIEWED",
         "families": [
           "owner-engine-fence",
-          "database-legacy-guard"
+          "database-legacy-guard",
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9665,7 +9771,9 @@
         "status": "REVIEWED",
         "families": [
           "owner-engine-fence",
-          "database-legacy-guard"
+          "database-legacy-guard",
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9680,7 +9788,9 @@
         "status": "REVIEWED",
         "families": [
           "owner-engine-fence",
-          "database-legacy-guard"
+          "database-legacy-guard",
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9695,7 +9805,9 @@
         "status": "REVIEWED",
         "families": [
           "owner-engine-fence",
-          "database-legacy-guard"
+          "database-legacy-guard",
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9710,7 +9822,9 @@
         "status": "REVIEWED",
         "families": [
           "owner-engine-fence",
-          "database-legacy-guard"
+          "database-legacy-guard",
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9725,7 +9839,9 @@
         "status": "REVIEWED",
         "families": [
           "owner-engine-fence",
-          "database-legacy-guard"
+          "database-legacy-guard",
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9740,7 +9856,9 @@
         "status": "REVIEWED",
         "families": [
           "owner-engine-fence",
-          "database-legacy-guard"
+          "database-legacy-guard",
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9759,7 +9877,9 @@
           "pending-read-retry",
           "worker-fairness",
           "owner-engine-fence",
-          "historical-retention-and-registry-predicates"
+          "historical-retention-and-registry-predicates",
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9778,7 +9898,9 @@
           "pending-read-retry",
           "worker-fairness",
           "owner-engine-fence",
-          "historical-retention-and-registry-predicates"
+          "historical-retention-and-registry-predicates",
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9797,7 +9919,9 @@
           "pending-read-retry",
           "worker-fairness",
           "owner-engine-fence",
-          "historical-retention-and-registry-predicates"
+          "historical-retention-and-registry-predicates",
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9816,7 +9940,9 @@
           "pending-read-retry",
           "worker-fairness",
           "owner-engine-fence",
-          "historical-retention-and-registry-predicates"
+          "historical-retention-and-registry-predicates",
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9835,7 +9961,9 @@
           "pending-read-retry",
           "worker-fairness",
           "owner-engine-fence",
-          "historical-retention-and-registry-predicates"
+          "historical-retention-and-registry-predicates",
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9854,7 +9982,9 @@
           "pending-read-retry",
           "worker-fairness",
           "owner-engine-fence",
-          "historical-retention-and-registry-predicates"
+          "historical-retention-and-registry-predicates",
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9873,7 +10003,9 @@
           "pending-read-retry",
           "worker-fairness",
           "owner-engine-fence",
-          "historical-retention-and-registry-predicates"
+          "historical-retention-and-registry-predicates",
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9892,7 +10024,9 @@
           "pending-read-retry",
           "worker-fairness",
           "owner-engine-fence",
-          "historical-retention-and-registry-predicates"
+          "historical-retention-and-registry-predicates",
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9911,7 +10045,9 @@
           "pending-read-retry",
           "worker-fairness",
           "owner-engine-fence",
-          "historical-retention-and-registry-predicates"
+          "historical-retention-and-registry-predicates",
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9930,7 +10066,9 @@
           "pending-read-retry",
           "worker-fairness",
           "owner-engine-fence",
-          "historical-retention-and-registry-predicates"
+          "historical-retention-and-registry-predicates",
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9949,7 +10087,9 @@
           "pending-read-retry",
           "worker-fairness",
           "owner-engine-fence",
-          "historical-retention-and-registry-predicates"
+          "historical-retention-and-registry-predicates",
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9968,7 +10108,9 @@
           "pending-read-retry",
           "worker-fairness",
           "owner-engine-fence",
-          "historical-retention-and-registry-predicates"
+          "historical-retention-and-registry-predicates",
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9987,7 +10129,9 @@
           "pending-read-retry",
           "worker-fairness",
           "owner-engine-fence",
-          "historical-retention-and-registry-predicates"
+          "historical-retention-and-registry-predicates",
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -10006,7 +10150,9 @@
           "pending-read-retry",
           "worker-fairness",
           "owner-engine-fence",
-          "historical-retention-and-registry-predicates"
+          "historical-retention-and-registry-predicates",
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -10025,7 +10171,9 @@
           "pending-read-retry",
           "worker-fairness",
           "owner-engine-fence",
-          "historical-retention-and-registry-predicates"
+          "historical-retention-and-registry-predicates",
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -10044,7 +10192,9 @@
           "pending-read-retry",
           "worker-fairness",
           "owner-engine-fence",
-          "historical-retention-and-registry-predicates"
+          "historical-retention-and-registry-predicates",
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -10063,7 +10213,9 @@
           "pending-read-retry",
           "worker-fairness",
           "owner-engine-fence",
-          "historical-retention-and-registry-predicates"
+          "historical-retention-and-registry-predicates",
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -10082,7 +10234,9 @@
           "pending-read-retry",
           "worker-fairness",
           "owner-engine-fence",
-          "historical-retention-and-registry-predicates"
+          "historical-retention-and-registry-predicates",
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -10101,7 +10255,9 @@
           "pending-read-retry",
           "worker-fairness",
           "owner-engine-fence",
-          "historical-retention-and-registry-predicates"
+          "historical-retention-and-registry-predicates",
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -10120,7 +10276,9 @@
           "pending-read-retry",
           "worker-fairness",
           "owner-engine-fence",
-          "historical-retention-and-registry-predicates"
+          "historical-retention-and-registry-predicates",
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -10139,7 +10297,9 @@
           "pending-read-retry",
           "worker-fairness",
           "owner-engine-fence",
-          "historical-retention-and-registry-predicates"
+          "historical-retention-and-registry-predicates",
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -10158,7 +10318,9 @@
           "pending-read-retry",
           "worker-fairness",
           "owner-engine-fence",
-          "historical-retention-and-registry-predicates"
+          "historical-retention-and-registry-predicates",
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -10177,7 +10339,9 @@
           "pending-read-retry",
           "worker-fairness",
           "owner-engine-fence",
-          "historical-retention-and-registry-predicates"
+          "historical-retention-and-registry-predicates",
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -10196,7 +10360,9 @@
           "pending-read-retry",
           "worker-fairness",
           "owner-engine-fence",
-          "historical-retention-and-registry-predicates"
+          "historical-retention-and-registry-predicates",
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -10215,7 +10381,9 @@
           "pending-read-retry",
           "worker-fairness",
           "owner-engine-fence",
-          "historical-retention-and-registry-predicates"
+          "historical-retention-and-registry-predicates",
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -10234,7 +10402,9 @@
           "pending-read-retry",
           "worker-fairness",
           "owner-engine-fence",
-          "historical-retention-and-registry-predicates"
+          "historical-retention-and-registry-predicates",
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -10253,7 +10423,9 @@
           "pending-read-retry",
           "worker-fairness",
           "owner-engine-fence",
-          "historical-retention-and-registry-predicates"
+          "historical-retention-and-registry-predicates",
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -10272,7 +10444,9 @@
           "pending-read-retry",
           "worker-fairness",
           "owner-engine-fence",
-          "historical-retention-and-registry-predicates"
+          "historical-retention-and-registry-predicates",
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -10291,7 +10465,9 @@
           "pending-read-retry",
           "worker-fairness",
           "owner-engine-fence",
-          "historical-retention-and-registry-predicates"
+          "historical-retention-and-registry-predicates",
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -10310,7 +10486,9 @@
           "pending-read-retry",
           "worker-fairness",
           "owner-engine-fence",
-          "historical-retention-and-registry-predicates"
+          "historical-retention-and-registry-predicates",
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -10329,7 +10507,9 @@
           "pending-read-retry",
           "worker-fairness",
           "owner-engine-fence",
-          "historical-retention-and-registry-predicates"
+          "historical-retention-and-registry-predicates",
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -10348,7 +10528,9 @@
           "pending-read-retry",
           "worker-fairness",
           "owner-engine-fence",
-          "historical-retention-and-registry-predicates"
+          "historical-retention-and-registry-predicates",
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -10367,7 +10549,9 @@
           "pending-read-retry",
           "worker-fairness",
           "owner-engine-fence",
-          "historical-retention-and-registry-predicates"
+          "historical-retention-and-registry-predicates",
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -10386,7 +10570,9 @@
           "pending-read-retry",
           "worker-fairness",
           "owner-engine-fence",
-          "historical-retention-and-registry-predicates"
+          "historical-retention-and-registry-predicates",
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -10405,7 +10591,9 @@
           "pending-read-retry",
           "worker-fairness",
           "owner-engine-fence",
-          "historical-retention-and-registry-predicates"
+          "historical-retention-and-registry-predicates",
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -10424,7 +10612,9 @@
           "pending-read-retry",
           "worker-fairness",
           "owner-engine-fence",
-          "historical-retention-and-registry-predicates"
+          "historical-retention-and-registry-predicates",
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -10443,7 +10633,9 @@
           "pending-read-retry",
           "worker-fairness",
           "owner-engine-fence",
-          "historical-retention-and-registry-predicates"
+          "historical-retention-and-registry-predicates",
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -10462,7 +10654,9 @@
           "pending-read-retry",
           "worker-fairness",
           "owner-engine-fence",
-          "historical-retention-and-registry-predicates"
+          "historical-retention-and-registry-predicates",
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -10481,7 +10675,9 @@
           "pending-read-retry",
           "worker-fairness",
           "owner-engine-fence",
-          "historical-retention-and-registry-predicates"
+          "historical-retention-and-registry-predicates",
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -10500,7 +10696,9 @@
           "pending-read-retry",
           "worker-fairness",
           "owner-engine-fence",
-          "historical-retention-and-registry-predicates"
+          "historical-retention-and-registry-predicates",
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -10519,7 +10717,9 @@
           "pending-read-retry",
           "worker-fairness",
           "owner-engine-fence",
-          "historical-retention-and-registry-predicates"
+          "historical-retention-and-registry-predicates",
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -10538,7 +10738,9 @@
           "pending-read-retry",
           "worker-fairness",
           "owner-engine-fence",
-          "historical-retention-and-registry-predicates"
+          "historical-retention-and-registry-predicates",
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -10557,7 +10759,9 @@
           "pending-read-retry",
           "worker-fairness",
           "owner-engine-fence",
-          "historical-retention-and-registry-predicates"
+          "historical-retention-and-registry-predicates",
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -10576,7 +10780,9 @@
           "pending-read-retry",
           "worker-fairness",
           "owner-engine-fence",
-          "historical-retention-and-registry-predicates"
+          "historical-retention-and-registry-predicates",
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -10595,7 +10801,9 @@
           "pending-read-retry",
           "worker-fairness",
           "owner-engine-fence",
-          "historical-retention-and-registry-predicates"
+          "historical-retention-and-registry-predicates",
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -10614,7 +10822,9 @@
           "pending-read-retry",
           "worker-fairness",
           "owner-engine-fence",
-          "historical-retention-and-registry-predicates"
+          "historical-retention-and-registry-predicates",
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -10633,7 +10843,9 @@
           "pending-read-retry",
           "worker-fairness",
           "owner-engine-fence",
-          "historical-retention-and-registry-predicates"
+          "historical-retention-and-registry-predicates",
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -10652,7 +10864,9 @@
           "pending-read-retry",
           "worker-fairness",
           "owner-engine-fence",
-          "historical-retention-and-registry-predicates"
+          "historical-retention-and-registry-predicates",
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -10671,7 +10885,9 @@
           "pending-read-retry",
           "worker-fairness",
           "owner-engine-fence",
-          "historical-retention-and-registry-predicates"
+          "historical-retention-and-registry-predicates",
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -10690,7 +10906,9 @@
           "pending-read-retry",
           "worker-fairness",
           "owner-engine-fence",
-          "historical-retention-and-registry-predicates"
+          "historical-retention-and-registry-predicates",
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -10709,7 +10927,9 @@
           "pending-read-retry",
           "worker-fairness",
           "owner-engine-fence",
-          "historical-retention-and-registry-predicates"
+          "historical-retention-and-registry-predicates",
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -10728,7 +10948,9 @@
           "pending-read-retry",
           "worker-fairness",
           "owner-engine-fence",
-          "historical-retention-and-registry-predicates"
+          "historical-retention-and-registry-predicates",
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -10747,7 +10969,37 @@
           "pending-read-retry",
           "worker-fairness",
           "owner-engine-fence",
-          "historical-retention-and-registry-predicates"
+          "historical-retention-and-registry-predicates",
+          "incremental-metadata-read",
+          "update-backup-ingress"
+        ]
+      }
+    },
+    {
+      "id": "a2a4ddd05b905e8ee7c1c8d3628806891ca7e76e422ac6e6a0059f75d23c0cbf",
+      "file": "apps/api/src/sync-metadata-native-client.integration.test.ts",
+      "name": "production Windows metadata reader verifies physical100k through actual HTTPS, Nest and PostgreSQL",
+      "occurrence": 0,
+      "sourceSha256": "25f3f3060d3a4e8e34ead886ddf934abd929947de39058e06fe3bc46e49aa2db",
+      "disposition": "CURRENT_SCOPED_ASSERTION",
+      "impactReview": {
+        "status": "REVIEWED",
+        "families": [
+          "incremental-metadata-read"
+        ]
+      }
+    },
+    {
+      "id": "3baf9604312ebbe7459f838691d826ae5577557859b535ab0bbcf378d8b3e957",
+      "file": "apps/api/src/sync-metadata-paths.integration.test.ts",
+      "name": "resolves 100k scoped paths over HTTP with bounded batches and a restored PostgreSQL checkpoint",
+      "occurrence": 0,
+      "sourceSha256": "f883c9ea39b49e29dd8705ef27f758ada3559eeefe456d24a5fbd6f05fe6274f",
+      "disposition": "CURRENT_SCOPED_ASSERTION",
+      "impactReview": {
+        "status": "REVIEWED",
+        "families": [
+          "incremental-metadata-read"
         ]
       }
     },
@@ -10766,7 +11018,9 @@
           "pending-read-retry",
           "worker-fairness",
           "owner-engine-fence",
-          "historical-retention-and-registry-predicates"
+          "historical-retention-and-registry-predicates",
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -10785,7 +11039,9 @@
           "pending-read-retry",
           "worker-fairness",
           "owner-engine-fence",
-          "historical-retention-and-registry-predicates"
+          "historical-retention-and-registry-predicates",
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -10804,7 +11060,9 @@
           "pending-read-retry",
           "worker-fairness",
           "owner-engine-fence",
-          "historical-retention-and-registry-predicates"
+          "historical-retention-and-registry-predicates",
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -10823,7 +11081,9 @@
           "pending-read-retry",
           "worker-fairness",
           "owner-engine-fence",
-          "historical-retention-and-registry-predicates"
+          "historical-retention-and-registry-predicates",
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -10842,7 +11102,9 @@
           "pending-read-retry",
           "worker-fairness",
           "owner-engine-fence",
-          "historical-retention-and-registry-predicates"
+          "historical-retention-and-registry-predicates",
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -10861,10 +11123,118 @@
           "pending-read-retry",
           "worker-fairness",
           "owner-engine-fence",
-          "historical-retention-and-registry-predicates"
+          "historical-retention-and-registry-predicates",
+          "incremental-metadata-read",
+          "update-backup-ingress"
+        ]
+      }
+    },
+    {
+      "id": "bab7405a8adb3277d56a0269100d5e4a2b292a381e9c8cef2fa3dfdd882addae",
+      "file": "apps/api/src/update-ingress-release.integration.test.ts",
+      "name": "qualifies saved update archives through actual two-hop Nginx with bounded routes and no replay",
+      "occurrence": 0,
+      "sourceSha256": "c7b783eabee57b69c88553a2cdb6781fa356536de89744fbed7a65744602235b",
+      "disposition": "CURRENT_SCOPED_ASSERTION",
+      "impactReview": {
+        "status": "REVIEWED",
+        "families": [
+          "update-backup-ingress"
         ]
       }
     }
   ],
-  "reviewScope": "Current runtime equivalence to accepted F17, exact source/test/evidence bindings, explicit retained/current/provider/owner dispositions. This does not rewrite raw CI statuses or accept package8/production."
+  "reviewScope": "Current runtime equivalence to accepted F17, exact source/test/evidence bindings, explicit retained/current/provider/owner dispositions. This does not rewrite raw CI statuses or accept package8/production.",
+  "runtimeChangeReviews": [
+    {
+      "path": "apps/api/src/sync-metadata.controller.ts",
+      "baselineSha256": "05c3c900dc3aac7fb36f177dcb586cf61644827290cc65009d6e133f6b957fa2",
+      "currentSha256": "07bf000e058236c0dbc9101c2c7dcd37bc7fe368b2bd43213dea888f36f67f26",
+      "review": "Additive read-only device-scoped path metadata resolution. Existing authentication, device binding, revocation, active root/parent scope, four-reader admission and bounded identity responses remain enforced; no writer enrollment, schema, storage/CAS or publication receipt change. Current validator/device unit tests, indexed PostgreSQL dump/restore and production-reader actual HTTPS100k composition exercise these exact inputs.",
+      "proofs": [
+        "incremental-metadata-20261204"
+      ]
+    },
+    {
+      "path": "infra/production/network-chain.integration.test.mjs",
+      "baselineSha256": "49bb3493c70667c00627963d20bd5874045d31c5c7888feef4d9a877e7292128",
+      "currentSha256": "592ecf328bc9323677473d5e470a6cc7b16035a0842cdd24e3233e9800dbae9d",
+      "review": "Restore the previously tested saved-backup update ingress fix from6ba54ac. Only exact Saturn install and bounded job rollback paths receive128MiB allowance, with ordinary16MiB and guarded40MiB routes unchanged. Actual two-hop pinned Nginx passes37,499,816 synthetic bytes/auth/receipt/SHA, rejects oversized/adjacent routes and observes lost-ACK committed mutation once. Two infra test drivers are conservatively included by runtimeInput; no storage/schema/credential changes.",
+      "proofs": [
+        "update-ingress-20261204"
+      ]
+    },
+    {
+      "path": "infra/production/nginx-ingress.test.mjs",
+      "baselineSha256": "a215ae016561e8a6b6aa6b5bf29bf908150f4ba6eb8e76432d21f9c8b748a274",
+      "currentSha256": "2ba0e8618edad8cc32ea9b4dfc118f25eeed374a6318b0675d39396072b23604",
+      "review": "Restore the previously tested saved-backup update ingress fix from6ba54ac. Only exact Saturn install and bounded job rollback paths receive128MiB allowance, with ordinary16MiB and guarded40MiB routes unchanged. Actual two-hop pinned Nginx passes37,499,816 synthetic bytes/auth/receipt/SHA, rejects oversized/adjacent routes and observes lost-ACK committed mutation once. Two infra test drivers are conservatively included by runtimeInput; no storage/schema/credential changes.",
+      "proofs": [
+        "update-ingress-20261204"
+      ]
+    },
+    {
+      "path": "infra/production/nginx.saturn.conf.example",
+      "baselineSha256": "e61e94e33fc29ef897e974bfcc2b36b4dac9e96b4335420e9519758b4597b2f5",
+      "currentSha256": "f80c311d5692f5c26ab506cad6fb5a17d9fc0d6b72f7679987c2ad2af430ced6",
+      "review": "Restore the previously tested saved-backup update ingress fix from6ba54ac. Only exact Saturn install and bounded job rollback paths receive128MiB allowance, with ordinary16MiB and guarded40MiB routes unchanged. Actual two-hop pinned Nginx passes37,499,816 synthetic bytes/auth/receipt/SHA, rejects oversized/adjacent routes and observes lost-ACK committed mutation once. Two infra test drivers are conservatively included by runtimeInput; no storage/schema/credential changes.",
+      "proofs": [
+        "update-ingress-20261204"
+      ]
+    },
+    {
+      "path": "packages/file-core/src/file.service.ts",
+      "baselineSha256": "f2e122302116a005b8cf7c4b25001db28717bc573e97e82cd4829a014959b3bb",
+      "currentSha256": "92c86d40d5d64b41dcbe3908c900283b3ddcbab7d2c394d886609d3556a76f32",
+      "review": "Additive read-only device-scoped path metadata resolution. Existing authentication, device binding, revocation, active root/parent scope, four-reader admission and bounded identity responses remain enforced; no writer enrollment, schema, storage/CAS or publication receipt change. Current validator/device unit tests, indexed PostgreSQL dump/restore and production-reader actual HTTPS100k composition exercise these exact inputs.",
+      "proofs": [
+        "incremental-metadata-20261204"
+      ]
+    },
+    {
+      "path": "packages/file-core/src/postgres-file.repository.ts",
+      "baselineSha256": "0bc6c40725329ad8ebcc857364e86d1add16361f89e45968fe1e2efe542f28e7",
+      "currentSha256": "b9c906492d2904fcd3c3f26b9b6f47858c5d9e31f4c39ca1b78b7d27861b0888",
+      "review": "Additive read-only device-scoped path metadata resolution. Existing authentication, device binding, revocation, active root/parent scope, four-reader admission and bounded identity responses remain enforced; no writer enrollment, schema, storage/CAS or publication receipt change. Current validator/device unit tests, indexed PostgreSQL dump/restore and production-reader actual HTTPS100k composition exercise these exact inputs.",
+      "proofs": [
+        "incremental-metadata-20261204"
+      ]
+    },
+    {
+      "path": "packages/file-core/src/repository.ts",
+      "baselineSha256": "630b0bf03875c135b3e29948b7efcc1304bad522521fcf56f312cf5b296dc4fa",
+      "currentSha256": "c1ee1a817de77cd9c7cece505518c76e44baae9f5a57feaf40a28d5e87663c7f",
+      "review": "Additive read-only device-scoped path metadata resolution. Existing authentication, device binding, revocation, active root/parent scope, four-reader admission and bounded identity responses remain enforced; no writer enrollment, schema, storage/CAS or publication receipt change. Current validator/device unit tests, indexed PostgreSQL dump/restore and production-reader actual HTTPS100k composition exercise these exact inputs.",
+      "proofs": [
+        "incremental-metadata-20261204"
+      ]
+    },
+    {
+      "path": "packages/file-core/src/sync-metadata.ts",
+      "baselineSha256": "cfeb2452b0608ad4aa2bffefd1a993fe34e2499337cf08869fe3c90cd1ad1c8f",
+      "currentSha256": "d0ac4af1f58ed241ed7cf2d4f3040bd6acf82d6f9c926fa07ce8ca03276aa84d",
+      "review": "Additive read-only device-scoped path metadata resolution. Existing authentication, device binding, revocation, active root/parent scope, four-reader admission and bounded identity responses remain enforced; no writer enrollment, schema, storage/CAS or publication receipt change. Current validator/device unit tests, indexed PostgreSQL dump/restore and production-reader actual HTTPS100k composition exercise these exact inputs.",
+      "proofs": [
+        "incremental-metadata-20261204"
+      ]
+    },
+    {
+      "path": "packages/sync/src/device.service.ts",
+      "baselineSha256": "8750c890dd8f5858c33a18b55976731de5d8d6a80fad49ab306befeec3efc219",
+      "currentSha256": "6a3f557b7b6621987c099983cdcf2b3a000fd40af9a219a9748e4cd7854ef24c",
+      "review": "Additive read-only device-scoped path metadata resolution. Existing authentication, device binding, revocation, active root/parent scope, four-reader admission and bounded identity responses remain enforced; no writer enrollment, schema, storage/CAS or publication receipt change. Current validator/device unit tests, indexed PostgreSQL dump/restore and production-reader actual HTTPS100k composition exercise these exact inputs.",
+      "proofs": [
+        "incremental-metadata-20261204"
+      ]
+    },
+    {
+      "path": "packages/sync/src/sync-metadata.contract.ts",
+      "baselineSha256": "e10e6ad6cba75acb7ef861e7d111517907b80f2e1a7a973da5b69088c1cba577",
+      "currentSha256": "1e86488c3a19f84fab146a31916b05c0ec8edad68d7c920924409facff2875c7",
+      "review": "Additive read-only device-scoped path metadata resolution. Existing authentication, device binding, revocation, active root/parent scope, four-reader admission and bounded identity responses remain enforced; no writer enrollment, schema, storage/CAS or publication receipt change. Current validator/device unit tests, indexed PostgreSQL dump/restore and production-reader actual HTTPS100k composition exercise these exact inputs.",
+      "proofs": [
+        "incremental-metadata-20261204"
+      ]
+    }
+  ]
 }

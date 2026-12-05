@@ -1,5 +1,5 @@
 import type { FileOperation, FileVersion, Resource, SecurityClassification, UploadSession, UploadStatus } from "./models.js";
-import type { ScopedSyncMetadata, ScopedSyncMetadataRequest } from "./sync-metadata.js";
+import type { ScopedSyncMetadata, ScopedSyncMetadataRequest, ScopedSyncPathMetadata, ScopedSyncPathMetadataRequest } from "./sync-metadata.js";
 import type { UploadPublicationAuthorization, UploadPublicationIntent, UploadPublicationReceipt } from "./upload-publication.js";
 import type { PreparedCatalogUpload, VerifiedCatalogUpload } from "./catalog-commit.js";
 
@@ -55,6 +55,7 @@ export interface UploadLimits {
 export interface FileRepository {
   /** Optional for legacy adapters; never emulate this with per-node tree reads. */
   readScopedSyncMetadata?(request: ScopedSyncMetadataRequest): Promise<ScopedSyncMetadata>;
+  readScopedSyncPathMetadata?(request: ScopedSyncPathMetadataRequest): Promise<ScopedSyncPathMetadata>;
   getResource(id: string): Promise<Resource | undefined>;
   getResourceAtPath(storagePath: string): Promise<Resource | undefined>;
   getChild(parentId: string, name: string): Promise<Resource | undefined>;

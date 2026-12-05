@@ -7,7 +7,7 @@ import { ensureStorageDirectory, joinStoragePath, normalizeStorageName, SATURN_B
 import type { CopiedResourceRecord, FileRepository, UploadLimits } from "./repository.js";
 import { detectContentType } from "./content-type.js";
 import { VERSION_RETENTION } from "./retention.js";
-import { validSyncMetadataIds, type ScopedSyncMetadata, type ScopedSyncMetadataRequest } from "./sync-metadata.js";
+import { validSyncMetadataIds, validSyncMetadataPaths, type ScopedSyncMetadata, type ScopedSyncMetadataRequest, type ScopedSyncPathMetadata, type ScopedSyncPathMetadataRequest } from "./sync-metadata.js";
 import { uploadIntentHash, uploadPublicationIntentSchema, type UploadPublicationAuthorization } from "./upload-publication.js";
 import type { CatalogFolderLifecycle } from "./catalog-folder-commit.js";
 import type { CatalogMutationGuard } from "./catalog-guard-admission.js";
@@ -247,6 +247,14 @@ export class FileService {
   }
 
   get supportsSyncMetadataBatch(): boolean { return this.#repository.readScopedSyncMetadata !== undefined; }
+  get supportsSyncMetadataResolve(): boolean { return this.#repository.readScopedSyncPathMetadata !== undefined; }
+
+  async readScopedSyncPathMetadata(request: ScopedSyncPathMetadataRequest): Promise<ScopedSyncPathMetadata> {
+    if (!validSyncMetadataPaths(request.paths) || !validSyncMetadataIds([request.rootId, request.rootParentId]))
+      throw new Error("Sync metadata paths are invalid");
+    if (this.#repository.readScopedSyncPathMetadata === undefined) throw new Error("Sync metadata path resolution is not supported");
+    return this.#repository.readScopedSyncPathMetadata(request);
+  }
 
   async readScopedSyncMetadata(request: ScopedSyncMetadataRequest): Promise<ScopedSyncMetadata> {
     if (!validSyncMetadataIds(request.nodeIds) || !validSyncMetadataIds([request.rootId, request.rootParentId])) {

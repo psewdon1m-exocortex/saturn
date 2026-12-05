@@ -11,3 +11,10 @@ export interface SyncMetadataBatchResponse {
   readonly rootId: string;
   readonly results: readonly SyncMetadataResult[];
 }
+
+/** An unavailable scoped observation is not an ABSENT/version precondition. */
+export interface SyncMetadataResolveResponse {
+  readonly rootId: string;
+  readonly results: readonly ({ readonly path: string; readonly status: 'found'; readonly metadata: SyncMetadataNode }
+    | { readonly path: string; readonly status: 'not_found' })[];
+}

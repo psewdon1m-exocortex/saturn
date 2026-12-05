@@ -36,6 +36,20 @@ test("owner UI and API use the public-authenticated ingress profile", () => {
   assert.match(ownerUi, /proxy_pass http:\/\/saturn_web;/);
 });
 
+test("only saved-backup install and rollback accept the 128 MiB update archive", () => {
+  const install = locationBody(/location = \/api\/v1\/operator\/updates\/flow\/install\/saturn \{([\s\S]*?)\n    \}/);
+  const rollback = locationBody(/location ~ "\^\/api\/v1\/operator\/updates\/flow\/jobs\/\[A-Za-z0-9-\]\{1,128\}\/rollback\$" \{([\s\S]*?)\n    \}/);
+  for (const body of [install, rollback]) {
+    for (const directive of ["client_max_body_size 128m", "proxy_pass http://saturn_api", "proxy_request_buffering off", "proxy_buffering off", "proxy_next_upstream off"])
+      assert.ok(body.includes(`${directive};`), directive);
+    assert.doesNotMatch(body, /\b(?:allow|deny|return|rewrite|proxy_set_header)\b/);
+  }
+  const ordinaryApi = locationBody(/location \/api\/ \{([\s\S]*?)\n    \}/);
+  assert.doesNotMatch(ordinaryApi, /client_max_body_size/);
+  assert.match(config, /^    client_max_body_size 16m;$/m);
+  assert.equal((config.match(/client_max_body_size 128m;/g) ?? []).length, 2);
+});
+
 test("public appearance exposes only the explicit accent endpoint", () => {
   const appearance = locationBody(/location = \/api\/v1\/auth\/public-appearance \{([\s\S]*?)\n    \}/);
   assert.match(appearance, /proxy_pass http:\/\/saturn_api;/);

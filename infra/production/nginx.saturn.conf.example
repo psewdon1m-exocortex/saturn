@@ -133,6 +133,24 @@ server {
         proxy_buffering off;
     }
 
+    # Protocol 2 sends the saved backup ZIP back to the API before installation
+    # or rollback. Match update-backup.ts's compressed-archive limit; the other
+    # API routes retain the server's 16 MiB limit and all Saturn auth checks.
+    location = /api/v1/operator/updates/flow/install/saturn {
+        client_max_body_size 128m;
+        proxy_pass http://saturn_api;
+        proxy_request_buffering off;
+        proxy_buffering off;
+        proxy_next_upstream off;
+    }
+    location ~ "^/api/v1/operator/updates/flow/jobs/[A-Za-z0-9-]{1,128}/rollback$" {
+        client_max_body_size 128m;
+        proxy_pass http://saturn_api;
+        proxy_request_buffering off;
+        proxy_buffering off;
+        proxy_next_upstream off;
+    }
+
     # Public-authenticated owner API. Saturn enforces Access Key, session, CSRF,
     # reauthentication and authorization checks behind this route.
     location /api/ {
