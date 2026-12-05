@@ -1,6 +1,6 @@
 {
   "schema": "saturn.release-qualification.v2",
-  "at": "2026-12-05T00:21:37.861Z",
+  "at": "2026-12-05T00:40:38.010Z",
   "version": "0.2.18",
   "runtimeBaseline": "f17f7ef31e9a8a4aa4402b76fbc2c16764aa5340",
   "ordinaryCasesAtReview": 2184,
@@ -85,6 +85,11 @@
       "path": ".release/qualification/incremental-metadata/ingress-execution-report02.json",
       "bytes": 1031,
       "sha256": "ad48a25fb9941ea740f6dee9df8c7e7319a587ec69da29dc23a7247b7753181b"
+    },
+    {
+      "path": ".release/qualification/incremental-metadata/ingress-execution-report03.json",
+      "bytes": 1031,
+      "sha256": "ced6088318fad7fc40da325c4e28e19ce1d7837a89e6a8f0b5acc1d87cfc806b"
     },
     {
       "path": ".release/updater.sha256",
@@ -1433,8 +1438,8 @@
     },
     {
       "path": "apps/api/src/update-ingress-release.integration.test.ts",
-      "bytes": 1640,
-      "sha256": "98ea5d3612df206abe7233e9b44465d74ef6742591951efccabc8f76581873ce"
+      "bytes": 1786,
+      "sha256": "c7b783eabee57b69c88553a2cdb6781fa356536de89744fbed7a65744602235b"
     },
     {
       "path": "apps/api/src/updater.controller.test.ts",
@@ -5653,13 +5658,13 @@
     },
     {
       "path": "scripts/ci-workspace-release-qualification.mjs",
-      "bytes": 15564,
-      "sha256": "894380f72312e7a35b9c9a5774e9796e33aa62c3f8ded967f951eabc0bcdfdca"
+      "bytes": 15611,
+      "sha256": "c2ab38630154f7db8a5eb4e704b4fee263829c9794f6ab236e925fc028371a1d"
     },
     {
       "path": "scripts/ci-workspace-release-qualification.test.mjs",
-      "bytes": 13151,
-      "sha256": "e0eb8916fd66ca19c523744a8e9cbfe0b87e3b1843aacffec7db4fe551c7a0b8"
+      "bytes": 13180,
+      "sha256": "6c98ae2f17fdce22475b0636085c5239ea811b3c4c98ad8686a5cef5e3c14f26"
     },
     {
       "path": "scripts/create-release-key.mjs",
@@ -9116,8 +9121,8 @@
   ],
   "evidence": {
     "path": ".release/qualification/package8-evidence.json",
-    "bytes": 134561,
-    "sha256": "045a83a62e6d25a5e951c621335e31f938ef8d236fa2bd536522cc1d9658114a"
+    "bytes": 134690,
+    "sha256": "13167c8e887bf0692e34cca2566465f76194c1839a6300f1df4953283566fee6"
   },
   "cases": [
     {
@@ -11129,7 +11134,7 @@
       "file": "apps/api/src/update-ingress-release.integration.test.ts",
       "name": "qualifies saved update archives through actual two-hop Nginx with bounded routes and no replay",
       "occurrence": 0,
-      "sourceSha256": "98ea5d3612df206abe7233e9b44465d74ef6742591951efccabc8f76581873ce",
+      "sourceSha256": "c7b783eabee57b69c88553a2cdb6781fa356536de89744fbed7a65744602235b",
       "disposition": "CURRENT_SCOPED_ASSERTION",
       "impactReview": {
         "status": "REVIEWED",

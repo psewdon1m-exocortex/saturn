@@ -1,6 +1,6 @@
 {
   "schema": "saturn.reviewed-qualification-evidence.v1",
-  "at": "2026-12-05T00:21:37.861Z",
+  "at": "2026-12-05T00:40:38.010Z",
   "scope": "Reviewed QA attestations derived from retained raw artifacts and current scoped tests. Retained artifacts remain privately addressable by their original SHA256; these public records are not fabricated raw Vitest reports or fresh historical executions.",
   "impactFamilies": [
     {
@@ -2115,7 +2115,8 @@
       "actualExit": 0,
       "caseStatus": "passed",
       "joined": true,
-      "currentInvocationPass": true,
+      "currentInvocationPass": false,
+      "currentScopedExecutionPass": true,
       "originalReportSha256": "0d032a43863199a6965584e2a72b489e9174b358c3ed40d6730a10ea564e8dab",
       "executedSourceInputs": [
         {
@@ -2180,7 +2181,8 @@
       "actualExit": 0,
       "caseStatus": "passed",
       "joined": true,
-      "currentInvocationPass": true,
+      "currentInvocationPass": false,
+      "currentScopedExecutionPass": true,
       "originalReportSha256": "0d032a43863199a6965584e2a72b489e9174b358c3ed40d6730a10ea564e8dab",
       "executedSourceInputs": [
         {
@@ -2240,13 +2242,14 @@
     },
     "bab7405a8adb3277d56a0269100d5e4a2b292a381e9c8cef2fa3dfdd882addae": {
       "caseId": "bab7405a8adb3277d56a0269100d5e4a2b292a381e9c8cef2fa3dfdd882addae",
-      "currentTestSha256": "98ea5d3612df206abe7233e9b44465d74ef6742591951efccabc8f76581873ce",
+      "currentTestSha256": "c7b783eabee57b69c88553a2cdb6781fa356536de89744fbed7a65744602235b",
       "kind": "CURRENT_SCOPED_ASSERTION",
       "actualExit": 0,
       "caseStatus": "passed",
       "joined": true,
-      "currentInvocationPass": true,
-      "originalReportSha256": "ad48a25fb9941ea740f6dee9df8c7e7319a587ec69da29dc23a7247b7753181b",
+      "currentInvocationPass": false,
+      "currentScopedExecutionPass": true,
+      "originalReportSha256": "ced6088318fad7fc40da325c4e28e19ce1d7837a89e6a8f0b5acc1d87cfc806b",
       "executedSourceInputs": [
         {
           "path": "infra/production/nginx.saturn.conf.example",
@@ -2262,10 +2265,10 @@
         },
         {
           "path": "apps/api/src/update-ingress-release.integration.test.ts",
-          "sha256": "98ea5d3612df206abe7233e9b44465d74ef6742591951efccabc8f76581873ce"
+          "sha256": "c7b783eabee57b69c88553a2cdb6781fa356536de89744fbed7a65744602235b"
         }
       ],
-      "scope": "Actual current-source scoped execution; ordinary execution remains NOT_RUN. Exact report is tracked at .release/qualification/incremental-metadata/ingress-execution-report02.json"
+      "scope": "Actual current-source scoped execution; ordinary execution remains NOT_RUN. Exact report is tracked at .release/qualification/incremental-metadata/ingress-execution-report03.json"
     }
   },
   "ordinaryReference": {
@@ -2412,11 +2415,11 @@
     {
       "schema": "saturn.runtime-scope-execution.v1",
       "id": "update-ingress-20261204",
-      "startedAt": "2026-12-05T00:20:50.622Z",
-      "finishedAt": "2026-12-05T00:20:56.706Z",
+      "startedAt": "2026-12-05T00:40:01.637Z",
+      "finishedAt": "2026-12-05T00:40:07.649Z",
       "actualExit": 0,
       "joined": true,
-      "sourceRevision": "1aa67358a1d7581dc5c4fc91283b704c4ec2751d",
+      "sourceRevision": "14be4b1ee0a2320b991247e553bffdd524b1f6e3",
       "executedSourceInputs": [
         {
           "path": "infra/production/nginx.saturn.conf.example",
@@ -2432,13 +2435,13 @@
         },
         {
           "path": "apps/api/src/update-ingress-release.integration.test.ts",
-          "sha256": "98ea5d3612df206abe7233e9b44465d74ef6742591951efccabc8f76581873ce"
+          "sha256": "c7b783eabee57b69c88553a2cdb6781fa356536de89744fbed7a65744602235b"
         }
       ],
       "reports": [
         {
-          "path": ".release/qualification/incremental-metadata/ingress-execution-report02.json",
-          "sha256": "ad48a25fb9941ea740f6dee9df8c7e7319a587ec69da29dc23a7247b7753181b",
+          "path": ".release/qualification/incremental-metadata/ingress-execution-report03.json",
+          "sha256": "ced6088318fad7fc40da325c4e28e19ce1d7837a89e6a8f0b5acc1d87cfc806b",
           "assertions": [
             "qualifies saved update archives through actual two-hop Nginx with bounded routes and no replay"
           ]

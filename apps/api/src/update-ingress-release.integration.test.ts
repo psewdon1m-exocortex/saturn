@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import { expect, it } from 'vitest';
 import { z } from 'zod';
 
@@ -13,7 +14,8 @@ it.skipIf(!manifest)('qualifies saved update archives through actual two-hop Ngi
   const env = { ...process.env, NETWORK_CHAIN_FIXTURE: manifest,
     PATH: [input.dockerDirectory, process.env.PATH].filter(Boolean).join(path.delimiter) };
   const child = spawnSync(process.execPath, ['--test', '--test-reporter=tap',
-    'infra/production/nginx-ingress.test.mjs', 'infra/production/network-chain.integration.test.mjs'],
+    fileURLToPath(new URL('../../../infra/production/nginx-ingress.test.mjs', import.meta.url)),
+    fileURLToPath(new URL('../../../infra/production/network-chain.integration.test.mjs', import.meta.url))],
   { env, encoding: 'utf8', timeout: 150_000, maxBuffer: 4 * 1024 * 1024, windowsHide: true });
   expect(child.error, child.stderr).toBeUndefined();
   fs.writeFileSync(path.join(input.directory, 'current-source-node-tests.tap'), child.stdout);

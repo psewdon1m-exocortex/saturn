@@ -37,7 +37,7 @@ test('reviewed retained credit leaves raw pending statuses and full CI flags unc
 });
 test('current scoped credit requires actual successful joined execution and exact executed inputs',()=>{
   const f=fixture();f.manifest.cases[0].disposition='CURRENT_SCOPED_ASSERTION';Object.assign(f.proof,{kind:'CURRENT_SCOPED_ASSERTION',actualExit:0,caseStatus:'passed',joined:true,executedSourceInputs:[{path:f.file,sha256:f.c.sourceSha256}]});f.refresh();assert(f.run().releaseQualified);
-  for(const change of [{actualExit:1},{caseStatus:'failed'},{joined:false},{executedSourceInputs:[]}]){
+  for(const change of [{actualExit:1},{caseStatus:'failed'},{joined:false},{executedSourceInputs:[]},{currentInvocationPass:true}]){
     const before=structuredClone(f.proof);Object.assign(f.proof,change);f.refresh();assert.throws(f.run);Object.assign(f.proof,before);
   }
 });

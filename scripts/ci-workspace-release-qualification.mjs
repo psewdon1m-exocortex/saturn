@@ -122,6 +122,7 @@ export function requireReleaseQualification(report,manifest,evidence,inputs){
     same(proof.caseId,current.id);same(proof.currentTestSha256,current.sourceSha256);
     if(row.disposition==='CURRENT_SCOPED_ASSERTION'){
       same(proof.kind,'CURRENT_SCOPED_ASSERTION');same(proof.actualExit,0);same(proof.caseStatus,'passed');same(proof.joined,true);
+      same(proof.currentInvocationPass,false);
       assert(/^[a-f0-9]{64}$/.test(proof.originalReportSha256));
       assert(Array.isArray(proof.executedSourceInputs)&&proof.executedSourceInputs.length>0);
       assert(proof.executedSourceInputs.some(input=>input.path===current.file),'Missing exact executed test source');
