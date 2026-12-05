@@ -67,12 +67,21 @@ Changed source, unsuccessful reports, missing test inputs and duplicate or unkno
 reviews fail closed. The verifier never supplies a generic skip or PASS fallback.
 
 Saturn 0.2.18 adds a read-only device-scoped metadata resolver in seven runtime
-files. Its current qualification executes 37 scoped unit assertions and two
+files. It also includes the saved-backup HTTP413 ingress correction previously
+held in6ba54ac: one Nginx template and two qualification drivers. The conservative
+runtime-input classifier therefore requires ten explicit change reviews.
+Current qualification executes 37 scoped unit assertions and two
 isolated integrations: an indexed 100k PostgreSQL catalog with dump/restore, and
 the production Windows reader over actual HTTPS against 100k physical files.
-The two conditional integrations still remain `NOT_RUN` in ordinary CI; their
+A third current integration executes eleven actual Node/Nginx assertions on two
+pinned proxy hops:37,499,816 saved-backup bytes, exact auth/receipt/body SHA,
+128MiB update limits,16MiB ordinary limits, and no committed mutation replay.
+The three conditional integrations still remain `NOT_RUN` in ordinary CI; their
 release disposition is `CURRENT_SCOPED_ASSERTION`, backed by the raw report and
-the exact executed source inputs. Previous retained credit is reviewed against
+the exact executed source inputs. Execution records retain the Git base observed
+at execution and bind every tested worktree input by SHA; they do not claim that
+a later qualification-metadata commit already existed during the execution.
+Previous retained credit is reviewed against
 the additive read-only change; it is not represented as fresh historical testing.
 
 The release workflow must separately pass full current-source CI, PostgreSQL and

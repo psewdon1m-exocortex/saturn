@@ -1,6 +1,6 @@
 {
   "schema": "saturn.reviewed-qualification-evidence.v1",
-  "at": "2026-12-04T23:56:07.981Z",
+  "at": "2026-12-05T00:21:37.861Z",
   "scope": "Reviewed QA attestations derived from retained raw artifacts and current scoped tests. Retained artifacts remain privately addressable by their original SHA256; these public records are not fabricated raw Vitest reports or fresh historical executions.",
   "impactFamilies": [
     {
@@ -19,7 +19,7 @@
     },
     {
       "id": "archive-bounded-tree",
-      "review": "Only folder-archive traversal adds readFolderDescendants/readChildrenBatch and uses it in FileController. Existing repository mutation, root projection, registry/receipt recovery and Drop lease queries are unchanged. F17 accepted P7 archive/body readback plus current bounds test cover changed traversal. Final P8 current shipping download/ZIP canary remains required separately. For 0.2.18, the dependency also adds the scoped read-only path resolver. Its existing mutation paths are unchanged; the new seven-file runtime execution and denial/readback proofs are bound separately in incremental-metadata-read.",
+      "review": "Only folder-archive traversal adds readFolderDescendants/readChildrenBatch and uses it in FileController. Existing repository mutation, root projection, registry/receipt recovery and Drop lease queries are unchanged. F17 accepted P7 archive/body readback plus current bounds test cover changed traversal. Final P8 current shipping download/ZIP canary remains required separately. For0.2.18, this dependency was also reviewed against the additive read-only resolver and the narrowly scoped saved-backup ingress allowance. Existing storage mutation semantics are unchanged; current executions are separately bound in incremental-metadata-read and update-backup-ingress.",
       "sourceFiles": [
         {
           "path": "apps/api/src/file.controller.ts",
@@ -168,6 +168,24 @@
         {
           "path": "packages/sync/src/sync-metadata.contract.ts",
           "sha256": "1e86488c3a19f84fab146a31916b05c0ec8edad68d7c920924409facff2875c7"
+        }
+      ]
+    },
+    {
+      "id": "update-backup-ingress",
+      "review": "Restore the previously tested saved-backup update ingress fix from6ba54ac. Only exact Saturn install and bounded job rollback paths receive128MiB allowance, with ordinary16MiB and guarded40MiB routes unchanged. Actual two-hop pinned Nginx passes37,499,816 synthetic bytes/auth/receipt/SHA, rejects oversized/adjacent routes and observes lost-ACK committed mutation once. Two infra test drivers are conservatively included by runtimeInput; no storage/schema/credential changes.",
+      "sourceFiles": [
+        {
+          "path": "infra/production/network-chain.integration.test.mjs",
+          "sha256": "592ecf328bc9323677473d5e470a6cc7b16035a0842cdd24e3233e9800dbae9d"
+        },
+        {
+          "path": "infra/production/nginx-ingress.test.mjs",
+          "sha256": "2ba0e8618edad8cc32ea9b4dfc118f25eeed374a6318b0675d39396072b23604"
+        },
+        {
+          "path": "infra/production/nginx.saturn.conf.example",
+          "sha256": "f80c311d5692f5c26ab506cad6fb5a17d9fc0d6b72f7679987c2ad2af430ced6"
         }
       ]
     }
@@ -2219,6 +2237,35 @@
         }
       ],
       "scope": "Actual current-source scoped execution; ordinary execution remains NOT_RUN. Exact report is tracked at .release/qualification/incremental-metadata/execution-report.json"
+    },
+    "bab7405a8adb3277d56a0269100d5e4a2b292a381e9c8cef2fa3dfdd882addae": {
+      "caseId": "bab7405a8adb3277d56a0269100d5e4a2b292a381e9c8cef2fa3dfdd882addae",
+      "currentTestSha256": "98ea5d3612df206abe7233e9b44465d74ef6742591951efccabc8f76581873ce",
+      "kind": "CURRENT_SCOPED_ASSERTION",
+      "actualExit": 0,
+      "caseStatus": "passed",
+      "joined": true,
+      "currentInvocationPass": true,
+      "originalReportSha256": "ad48a25fb9941ea740f6dee9df8c7e7319a587ec69da29dc23a7247b7753181b",
+      "executedSourceInputs": [
+        {
+          "path": "infra/production/nginx.saturn.conf.example",
+          "sha256": "f80c311d5692f5c26ab506cad6fb5a17d9fc0d6b72f7679987c2ad2af430ced6"
+        },
+        {
+          "path": "infra/production/nginx-ingress.test.mjs",
+          "sha256": "2ba0e8618edad8cc32ea9b4dfc118f25eeed374a6318b0675d39396072b23604"
+        },
+        {
+          "path": "infra/production/network-chain.integration.test.mjs",
+          "sha256": "592ecf328bc9323677473d5e470a6cc7b16035a0842cdd24e3233e9800dbae9d"
+        },
+        {
+          "path": "apps/api/src/update-ingress-release.integration.test.ts",
+          "sha256": "98ea5d3612df206abe7233e9b44465d74ef6742591951efccabc8f76581873ce"
+        }
+      ],
+      "scope": "Actual current-source scoped execution; ordinary execution remains NOT_RUN. Exact report is tracked at .release/qualification/incremental-metadata/ingress-execution-report02.json"
     }
   },
   "ordinaryReference": {
@@ -2230,7 +2277,14 @@
     "pending": 100,
     "total": 2183,
     "notRun": 100,
-    "fullCiAccepted": false
+    "fullCiAccepted": false,
+    "candidateExpectedCounts": {
+      "passed": 2083,
+      "failed": 0,
+      "pending": 101,
+      "total": 2184
+    },
+    "candidateCountsAwaitNewFullCI": true
   },
   "limitations": [
     "Ordinary NOT_RUN is unchanged.",
@@ -2354,6 +2408,43 @@
         "This is scoped actual runtime execution, not ordinary full-CI PASS or production deployment acceptance.",
         "The two conditional ordinary assertions remain NOT_RUN in ordinary accounting."
       ]
+    },
+    {
+      "schema": "saturn.runtime-scope-execution.v1",
+      "id": "update-ingress-20261204",
+      "startedAt": "2026-12-05T00:20:50.622Z",
+      "finishedAt": "2026-12-05T00:20:56.706Z",
+      "actualExit": 0,
+      "joined": true,
+      "sourceRevision": "1aa67358a1d7581dc5c4fc91283b704c4ec2751d",
+      "executedSourceInputs": [
+        {
+          "path": "infra/production/nginx.saturn.conf.example",
+          "sha256": "f80c311d5692f5c26ab506cad6fb5a17d9fc0d6b72f7679987c2ad2af430ced6"
+        },
+        {
+          "path": "infra/production/nginx-ingress.test.mjs",
+          "sha256": "2ba0e8618edad8cc32ea9b4dfc118f25eeed374a6318b0675d39396072b23604"
+        },
+        {
+          "path": "infra/production/network-chain.integration.test.mjs",
+          "sha256": "592ecf328bc9323677473d5e470a6cc7b16035a0842cdd24e3233e9800dbae9d"
+        },
+        {
+          "path": "apps/api/src/update-ingress-release.integration.test.ts",
+          "sha256": "98ea5d3612df206abe7233e9b44465d74ef6742591951efccabc8f76581873ce"
+        }
+      ],
+      "reports": [
+        {
+          "path": ".release/qualification/incremental-metadata/ingress-execution-report02.json",
+          "sha256": "ad48a25fb9941ea740f6dee9df8c7e7319a587ec69da29dc23a7247b7753181b",
+          "assertions": [
+            "qualifies saved update archives through actual two-hop Nginx with bounded routes and no replay"
+          ]
+        }
+      ],
+      "scope": "Actual synthetic37,499,816-byte saved backup crosses two pinned Nginx1.29.4 hops.128MiB+1 rejected for install/rollback,16MiB+1 rejected for adjacent/ordinary routes; actual method/auth/receipt/body SHA retained; committed lost-ACK mutation observed once. Own bounded containers stop normally. No production data/configuration used."
     }
   ]
 }

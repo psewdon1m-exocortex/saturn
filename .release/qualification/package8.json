@@ -1,10 +1,10 @@
 {
   "schema": "saturn.release-qualification.v2",
-  "at": "2026-12-04T23:56:07.981Z",
+  "at": "2026-12-05T00:21:37.861Z",
   "version": "0.2.18",
   "runtimeBaseline": "f17f7ef31e9a8a4aa4402b76fbc2c16764aa5340",
-  "ordinaryCasesAtReview": 2183,
-  "pendingAtReview": 100,
+  "ordinaryCasesAtReview": 2184,
+  "pendingAtReview": 101,
   "sourceFiles": [
     {
       "path": ".dockerignore",
@@ -80,6 +80,11 @@
       "path": ".release/qualification/incremental-metadata/execution-report.json",
       "bytes": 13606,
       "sha256": "0d032a43863199a6965584e2a72b489e9174b358c3ed40d6730a10ea564e8dab"
+    },
+    {
+      "path": ".release/qualification/incremental-metadata/ingress-execution-report02.json",
+      "bytes": 1031,
+      "sha256": "ad48a25fb9941ea740f6dee9df8c7e7319a587ec69da29dc23a7247b7753181b"
     },
     {
       "path": ".release/updater.sha256",
@@ -1427,6 +1432,11 @@
       "sha256": "2597425e71da836398a90bffcf642d48682aab1b9d9960e02edb23662f40117e"
     },
     {
+      "path": "apps/api/src/update-ingress-release.integration.test.ts",
+      "bytes": 1640,
+      "sha256": "98ea5d3612df206abe7233e9b44465d74ef6742591951efccabc8f76581873ce"
+    },
+    {
       "path": "apps/api/src/updater.controller.test.ts",
       "bytes": 901,
       "sha256": "5fe42b10d6bcd460f4e472488cadb3b0e7559dfb1472c45e6e3c05e40652604c"
@@ -2303,8 +2313,8 @@
     },
     {
       "path": "docs/implementation/RELEASE_QUALIFICATION.md",
-      "bytes": 5805,
-      "sha256": "6e35a6c660d233dc3cdd426899e42abd68dc5f04a621d41883b8040cca822fa2"
+      "bytes": 6471,
+      "sha256": "c4e7dad61e4a66eabf3630f20779a51f63585b8edf656dd64b9cc8df5c37c823"
     },
     {
       "path": "docs/implementation/RELEASE_QUALIFICATION_2026_10.md",
@@ -2583,18 +2593,18 @@
     },
     {
       "path": "infra/production/network-chain.integration.test.mjs",
-      "bytes": 9613,
-      "sha256": "49bb3493c70667c00627963d20bd5874045d31c5c7888feef4d9a877e7292128"
+      "bytes": 11966,
+      "sha256": "592ecf328bc9323677473d5e470a6cc7b16035a0842cdd24e3233e9800dbae9d"
     },
     {
       "path": "infra/production/nginx-ingress.test.mjs",
-      "bytes": 9399,
-      "sha256": "a215ae016561e8a6b6aa6b5bf29bf908150f4ba6eb8e76432d21f9c8b748a274"
+      "bytes": 10403,
+      "sha256": "2ba0e8618edad8cc32ea9b4dfc118f25eeed374a6318b0675d39396072b23604"
     },
     {
       "path": "infra/production/nginx.saturn.conf.example",
-      "bytes": 6756,
-      "sha256": "e61e94e33fc29ef897e974bfcc2b36b4dac9e96b4335420e9519758b4597b2f5"
+      "bytes": 7498,
+      "sha256": "f80c311d5692f5c26ab506cad6fb5a17d9fc0d6b72f7679987c2ad2af430ced6"
     },
     {
       "path": "infra/production/static-server.mjs",
@@ -6951,17 +6961,17 @@
     {
       "path": "infra/production/network-chain.integration.test.mjs",
       "baselineSha256": "49bb3493c70667c00627963d20bd5874045d31c5c7888feef4d9a877e7292128",
-      "currentSha256": "49bb3493c70667c00627963d20bd5874045d31c5c7888feef4d9a877e7292128"
+      "currentSha256": "592ecf328bc9323677473d5e470a6cc7b16035a0842cdd24e3233e9800dbae9d"
     },
     {
       "path": "infra/production/nginx-ingress.test.mjs",
       "baselineSha256": "a215ae016561e8a6b6aa6b5bf29bf908150f4ba6eb8e76432d21f9c8b748a274",
-      "currentSha256": "a215ae016561e8a6b6aa6b5bf29bf908150f4ba6eb8e76432d21f9c8b748a274"
+      "currentSha256": "2ba0e8618edad8cc32ea9b4dfc118f25eeed374a6318b0675d39396072b23604"
     },
     {
       "path": "infra/production/nginx.saturn.conf.example",
       "baselineSha256": "e61e94e33fc29ef897e974bfcc2b36b4dac9e96b4335420e9519758b4597b2f5",
-      "currentSha256": "e61e94e33fc29ef897e974bfcc2b36b4dac9e96b4335420e9519758b4597b2f5"
+      "currentSha256": "f80c311d5692f5c26ab506cad6fb5a17d9fc0d6b72f7679987c2ad2af430ced6"
     },
     {
       "path": "infra/production/static-server.mjs",
@@ -9106,8 +9116,8 @@
   ],
   "evidence": {
     "path": ".release/qualification/package8-evidence.json",
-    "bytes": 129995,
-    "sha256": "8fa9724c3d1856783eedd157f2af4d35d7ac616def8fe4f2007c0ce65d413fcc"
+    "bytes": 134561,
+    "sha256": "045a83a62e6d25a5e951c621335e31f938ef8d236fa2bd536522cc1d9658114a"
   },
   "cases": [
     {
@@ -9126,7 +9136,8 @@
           "worker-fairness",
           "owner-engine-fence",
           "historical-retention-and-registry-predicates",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9146,7 +9157,8 @@
           "worker-fairness",
           "owner-engine-fence",
           "historical-retention-and-registry-predicates",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9166,7 +9178,8 @@
           "worker-fairness",
           "owner-engine-fence",
           "historical-retention-and-registry-predicates",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9186,7 +9199,8 @@
           "worker-fairness",
           "owner-engine-fence",
           "historical-retention-and-registry-predicates",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9206,7 +9220,8 @@
           "worker-fairness",
           "owner-engine-fence",
           "historical-retention-and-registry-predicates",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9226,7 +9241,8 @@
           "worker-fairness",
           "owner-engine-fence",
           "historical-retention-and-registry-predicates",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9246,7 +9262,8 @@
           "worker-fairness",
           "owner-engine-fence",
           "historical-retention-and-registry-predicates",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9266,7 +9283,8 @@
           "worker-fairness",
           "owner-engine-fence",
           "historical-retention-and-registry-predicates",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9286,7 +9304,8 @@
           "worker-fairness",
           "owner-engine-fence",
           "historical-retention-and-registry-predicates",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9306,7 +9325,8 @@
           "worker-fairness",
           "owner-engine-fence",
           "historical-retention-and-registry-predicates",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9321,7 +9341,8 @@
         "status": "REVIEWED",
         "families": [
           "windows-held-handles",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9336,7 +9357,8 @@
         "status": "REVIEWED",
         "families": [
           "windows-held-handles",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9351,7 +9373,8 @@
         "status": "REVIEWED",
         "families": [
           "windows-held-handles",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9366,7 +9389,8 @@
         "status": "REVIEWED",
         "families": [
           "windows-held-handles",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9381,7 +9405,8 @@
         "status": "REVIEWED",
         "families": [
           "windows-held-handles",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9396,7 +9421,8 @@
         "status": "REVIEWED",
         "families": [
           "windows-held-handles",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9411,7 +9437,8 @@
         "status": "REVIEWED",
         "families": [
           "windows-held-handles",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9426,7 +9453,8 @@
         "status": "REVIEWED",
         "families": [
           "windows-held-handles",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9441,7 +9469,8 @@
         "status": "REVIEWED",
         "families": [
           "windows-held-handles",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9456,7 +9485,8 @@
         "status": "REVIEWED",
         "families": [
           "windows-held-handles",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9476,7 +9506,8 @@
           "worker-fairness",
           "owner-engine-fence",
           "historical-retention-and-registry-predicates",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9496,7 +9527,8 @@
           "worker-fairness",
           "owner-engine-fence",
           "historical-retention-and-registry-predicates",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9516,7 +9548,8 @@
           "worker-fairness",
           "owner-engine-fence",
           "historical-retention-and-registry-predicates",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9536,7 +9569,8 @@
           "worker-fairness",
           "owner-engine-fence",
           "historical-retention-and-registry-predicates",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9556,7 +9590,8 @@
           "worker-fairness",
           "owner-engine-fence",
           "historical-retention-and-registry-predicates",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9576,7 +9611,8 @@
           "worker-fairness",
           "owner-engine-fence",
           "historical-retention-and-registry-predicates",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9596,7 +9632,8 @@
           "worker-fairness",
           "owner-engine-fence",
           "historical-retention-and-registry-predicates",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9616,7 +9653,8 @@
           "worker-fairness",
           "owner-engine-fence",
           "historical-retention-and-registry-predicates",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9636,7 +9674,8 @@
           "worker-fairness",
           "owner-engine-fence",
           "historical-retention-and-registry-predicates",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9656,7 +9695,8 @@
           "worker-fairness",
           "owner-engine-fence",
           "historical-retention-and-registry-predicates",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9676,7 +9716,8 @@
           "worker-fairness",
           "owner-engine-fence",
           "historical-retention-and-registry-predicates",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9692,7 +9733,8 @@
         "families": [
           "owner-engine-fence",
           "database-legacy-guard",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9708,7 +9750,8 @@
         "families": [
           "owner-engine-fence",
           "database-legacy-guard",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9724,7 +9767,8 @@
         "families": [
           "owner-engine-fence",
           "database-legacy-guard",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9740,7 +9784,8 @@
         "families": [
           "owner-engine-fence",
           "database-legacy-guard",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9756,7 +9801,8 @@
         "families": [
           "owner-engine-fence",
           "database-legacy-guard",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9772,7 +9818,8 @@
         "families": [
           "owner-engine-fence",
           "database-legacy-guard",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9788,7 +9835,8 @@
         "families": [
           "owner-engine-fence",
           "database-legacy-guard",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9804,7 +9852,8 @@
         "families": [
           "owner-engine-fence",
           "database-legacy-guard",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9824,7 +9873,8 @@
           "worker-fairness",
           "owner-engine-fence",
           "historical-retention-and-registry-predicates",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9844,7 +9894,8 @@
           "worker-fairness",
           "owner-engine-fence",
           "historical-retention-and-registry-predicates",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9864,7 +9915,8 @@
           "worker-fairness",
           "owner-engine-fence",
           "historical-retention-and-registry-predicates",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9884,7 +9936,8 @@
           "worker-fairness",
           "owner-engine-fence",
           "historical-retention-and-registry-predicates",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9904,7 +9957,8 @@
           "worker-fairness",
           "owner-engine-fence",
           "historical-retention-and-registry-predicates",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9924,7 +9978,8 @@
           "worker-fairness",
           "owner-engine-fence",
           "historical-retention-and-registry-predicates",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9944,7 +9999,8 @@
           "worker-fairness",
           "owner-engine-fence",
           "historical-retention-and-registry-predicates",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9964,7 +10020,8 @@
           "worker-fairness",
           "owner-engine-fence",
           "historical-retention-and-registry-predicates",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -9984,7 +10041,8 @@
           "worker-fairness",
           "owner-engine-fence",
           "historical-retention-and-registry-predicates",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -10004,7 +10062,8 @@
           "worker-fairness",
           "owner-engine-fence",
           "historical-retention-and-registry-predicates",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -10024,7 +10083,8 @@
           "worker-fairness",
           "owner-engine-fence",
           "historical-retention-and-registry-predicates",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -10044,7 +10104,8 @@
           "worker-fairness",
           "owner-engine-fence",
           "historical-retention-and-registry-predicates",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -10064,7 +10125,8 @@
           "worker-fairness",
           "owner-engine-fence",
           "historical-retention-and-registry-predicates",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -10084,7 +10146,8 @@
           "worker-fairness",
           "owner-engine-fence",
           "historical-retention-and-registry-predicates",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -10104,7 +10167,8 @@
           "worker-fairness",
           "owner-engine-fence",
           "historical-retention-and-registry-predicates",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -10124,7 +10188,8 @@
           "worker-fairness",
           "owner-engine-fence",
           "historical-retention-and-registry-predicates",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -10144,7 +10209,8 @@
           "worker-fairness",
           "owner-engine-fence",
           "historical-retention-and-registry-predicates",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -10164,7 +10230,8 @@
           "worker-fairness",
           "owner-engine-fence",
           "historical-retention-and-registry-predicates",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -10184,7 +10251,8 @@
           "worker-fairness",
           "owner-engine-fence",
           "historical-retention-and-registry-predicates",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -10204,7 +10272,8 @@
           "worker-fairness",
           "owner-engine-fence",
           "historical-retention-and-registry-predicates",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -10224,7 +10293,8 @@
           "worker-fairness",
           "owner-engine-fence",
           "historical-retention-and-registry-predicates",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -10244,7 +10314,8 @@
           "worker-fairness",
           "owner-engine-fence",
           "historical-retention-and-registry-predicates",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -10264,7 +10335,8 @@
           "worker-fairness",
           "owner-engine-fence",
           "historical-retention-and-registry-predicates",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -10284,7 +10356,8 @@
           "worker-fairness",
           "owner-engine-fence",
           "historical-retention-and-registry-predicates",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -10304,7 +10377,8 @@
           "worker-fairness",
           "owner-engine-fence",
           "historical-retention-and-registry-predicates",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -10324,7 +10398,8 @@
           "worker-fairness",
           "owner-engine-fence",
           "historical-retention-and-registry-predicates",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -10344,7 +10419,8 @@
           "worker-fairness",
           "owner-engine-fence",
           "historical-retention-and-registry-predicates",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -10364,7 +10440,8 @@
           "worker-fairness",
           "owner-engine-fence",
           "historical-retention-and-registry-predicates",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -10384,7 +10461,8 @@
           "worker-fairness",
           "owner-engine-fence",
           "historical-retention-and-registry-predicates",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -10404,7 +10482,8 @@
           "worker-fairness",
           "owner-engine-fence",
           "historical-retention-and-registry-predicates",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -10424,7 +10503,8 @@
           "worker-fairness",
           "owner-engine-fence",
           "historical-retention-and-registry-predicates",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -10444,7 +10524,8 @@
           "worker-fairness",
           "owner-engine-fence",
           "historical-retention-and-registry-predicates",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -10464,7 +10545,8 @@
           "worker-fairness",
           "owner-engine-fence",
           "historical-retention-and-registry-predicates",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -10484,7 +10566,8 @@
           "worker-fairness",
           "owner-engine-fence",
           "historical-retention-and-registry-predicates",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -10504,7 +10587,8 @@
           "worker-fairness",
           "owner-engine-fence",
           "historical-retention-and-registry-predicates",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -10524,7 +10608,8 @@
           "worker-fairness",
           "owner-engine-fence",
           "historical-retention-and-registry-predicates",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -10544,7 +10629,8 @@
           "worker-fairness",
           "owner-engine-fence",
           "historical-retention-and-registry-predicates",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -10564,7 +10650,8 @@
           "worker-fairness",
           "owner-engine-fence",
           "historical-retention-and-registry-predicates",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -10584,7 +10671,8 @@
           "worker-fairness",
           "owner-engine-fence",
           "historical-retention-and-registry-predicates",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -10604,7 +10692,8 @@
           "worker-fairness",
           "owner-engine-fence",
           "historical-retention-and-registry-predicates",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -10624,7 +10713,8 @@
           "worker-fairness",
           "owner-engine-fence",
           "historical-retention-and-registry-predicates",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -10644,7 +10734,8 @@
           "worker-fairness",
           "owner-engine-fence",
           "historical-retention-and-registry-predicates",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -10664,7 +10755,8 @@
           "worker-fairness",
           "owner-engine-fence",
           "historical-retention-and-registry-predicates",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -10684,7 +10776,8 @@
           "worker-fairness",
           "owner-engine-fence",
           "historical-retention-and-registry-predicates",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -10704,7 +10797,8 @@
           "worker-fairness",
           "owner-engine-fence",
           "historical-retention-and-registry-predicates",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -10724,7 +10818,8 @@
           "worker-fairness",
           "owner-engine-fence",
           "historical-retention-and-registry-predicates",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -10744,7 +10839,8 @@
           "worker-fairness",
           "owner-engine-fence",
           "historical-retention-and-registry-predicates",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -10764,7 +10860,8 @@
           "worker-fairness",
           "owner-engine-fence",
           "historical-retention-and-registry-predicates",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -10784,7 +10881,8 @@
           "worker-fairness",
           "owner-engine-fence",
           "historical-retention-and-registry-predicates",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -10804,7 +10902,8 @@
           "worker-fairness",
           "owner-engine-fence",
           "historical-retention-and-registry-predicates",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -10824,7 +10923,8 @@
           "worker-fairness",
           "owner-engine-fence",
           "historical-retention-and-registry-predicates",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -10844,7 +10944,8 @@
           "worker-fairness",
           "owner-engine-fence",
           "historical-retention-and-registry-predicates",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -10864,7 +10965,8 @@
           "worker-fairness",
           "owner-engine-fence",
           "historical-retention-and-registry-predicates",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -10912,7 +11014,8 @@
           "worker-fairness",
           "owner-engine-fence",
           "historical-retention-and-registry-predicates",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -10932,7 +11035,8 @@
           "worker-fairness",
           "owner-engine-fence",
           "historical-retention-and-registry-predicates",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -10952,7 +11056,8 @@
           "worker-fairness",
           "owner-engine-fence",
           "historical-retention-and-registry-predicates",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -10972,7 +11077,8 @@
           "worker-fairness",
           "owner-engine-fence",
           "historical-retention-and-registry-predicates",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -10992,7 +11098,8 @@
           "worker-fairness",
           "owner-engine-fence",
           "historical-retention-and-registry-predicates",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
         ]
       }
     },
@@ -11012,7 +11119,22 @@
           "worker-fairness",
           "owner-engine-fence",
           "historical-retention-and-registry-predicates",
-          "incremental-metadata-read"
+          "incremental-metadata-read",
+          "update-backup-ingress"
+        ]
+      }
+    },
+    {
+      "id": "bab7405a8adb3277d56a0269100d5e4a2b292a381e9c8cef2fa3dfdd882addae",
+      "file": "apps/api/src/update-ingress-release.integration.test.ts",
+      "name": "qualifies saved update archives through actual two-hop Nginx with bounded routes and no replay",
+      "occurrence": 0,
+      "sourceSha256": "98ea5d3612df206abe7233e9b44465d74ef6742591951efccabc8f76581873ce",
+      "disposition": "CURRENT_SCOPED_ASSERTION",
+      "impactReview": {
+        "status": "REVIEWED",
+        "families": [
+          "update-backup-ingress"
         ]
       }
     }
@@ -11026,6 +11148,33 @@
       "review": "Additive read-only device-scoped path metadata resolution. Existing authentication, device binding, revocation, active root/parent scope, four-reader admission and bounded identity responses remain enforced; no writer enrollment, schema, storage/CAS or publication receipt change. Current validator/device unit tests, indexed PostgreSQL dump/restore and production-reader actual HTTPS100k composition exercise these exact inputs.",
       "proofs": [
         "incremental-metadata-20261204"
+      ]
+    },
+    {
+      "path": "infra/production/network-chain.integration.test.mjs",
+      "baselineSha256": "49bb3493c70667c00627963d20bd5874045d31c5c7888feef4d9a877e7292128",
+      "currentSha256": "592ecf328bc9323677473d5e470a6cc7b16035a0842cdd24e3233e9800dbae9d",
+      "review": "Restore the previously tested saved-backup update ingress fix from6ba54ac. Only exact Saturn install and bounded job rollback paths receive128MiB allowance, with ordinary16MiB and guarded40MiB routes unchanged. Actual two-hop pinned Nginx passes37,499,816 synthetic bytes/auth/receipt/SHA, rejects oversized/adjacent routes and observes lost-ACK committed mutation once. Two infra test drivers are conservatively included by runtimeInput; no storage/schema/credential changes.",
+      "proofs": [
+        "update-ingress-20261204"
+      ]
+    },
+    {
+      "path": "infra/production/nginx-ingress.test.mjs",
+      "baselineSha256": "a215ae016561e8a6b6aa6b5bf29bf908150f4ba6eb8e76432d21f9c8b748a274",
+      "currentSha256": "2ba0e8618edad8cc32ea9b4dfc118f25eeed374a6318b0675d39396072b23604",
+      "review": "Restore the previously tested saved-backup update ingress fix from6ba54ac. Only exact Saturn install and bounded job rollback paths receive128MiB allowance, with ordinary16MiB and guarded40MiB routes unchanged. Actual two-hop pinned Nginx passes37,499,816 synthetic bytes/auth/receipt/SHA, rejects oversized/adjacent routes and observes lost-ACK committed mutation once. Two infra test drivers are conservatively included by runtimeInput; no storage/schema/credential changes.",
+      "proofs": [
+        "update-ingress-20261204"
+      ]
+    },
+    {
+      "path": "infra/production/nginx.saturn.conf.example",
+      "baselineSha256": "e61e94e33fc29ef897e974bfcc2b36b4dac9e96b4335420e9519758b4597b2f5",
+      "currentSha256": "f80c311d5692f5c26ab506cad6fb5a17d9fc0d6b72f7679987c2ad2af430ced6",
+      "review": "Restore the previously tested saved-backup update ingress fix from6ba54ac. Only exact Saturn install and bounded job rollback paths receive128MiB allowance, with ordinary16MiB and guarded40MiB routes unchanged. Actual two-hop pinned Nginx passes37,499,816 synthetic bytes/auth/receipt/SHA, rejects oversized/adjacent routes and observes lost-ACK committed mutation once. Two infra test drivers are conservatively included by runtimeInput; no storage/schema/credential changes.",
+      "proofs": [
+        "update-ingress-20261204"
       ]
     },
     {
