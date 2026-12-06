@@ -1,3 +1,4 @@
+import { syncBindingValueEqual } from "../../../packages/contracts/src/sync-protocol.js";
 import type { FastifyPluginAsync, FastifyReply, FastifyRequest } from "fastify";
 import { z } from "zod";
 import { randomUUID } from "node:crypto";
@@ -14,7 +15,7 @@ import type { CatalogStreamUpload } from "../../../packages/file-core/src/catalo
 
 const bindingKeys = ["protocol", "descriptor_schema", "server_identity", "root_id", "server_epoch", "policy_version", "binding_version"] as const;
 const bindingSchema = z.object({
-  protocol: z.literal("neptune-sync/1"), descriptor_schema: z.literal("saturn.current-namespace.v1"),
+  protocol: z.enum(["neptune-sync/1", "hyperion-sync/1"]), descriptor_schema: z.literal("saturn.current-namespace.v1"),
   server_identity: z.string(), root_id: z.string(), server_epoch: z.string(), policy_version: z.string(), binding_version: z.string(),
 }).strict();
 const uuid = z.string().regex(/^[a-f\d]{8}-[a-f\d]{4}-[a-f\d]{4}-[a-f\d]{4}-[a-f\d]{12}$/);
@@ -69,7 +70,7 @@ function assertBinding(actual: SyncRootBinding, expected: SyncRootBinding): void
   // Use the shared validator as well as exact equality. A syntactically valid
   // object alone is never enrollment or a current namespace authority.
   validateSyncSnapshotReady({ ...expected, snapshot_id: randomUUID(), state: "READY", cut_seq: "0", entries_cursor: "validation", changes_cursor: "validation", lease_seconds: 1, absolute_lifetime_seconds: 1 });
-  if (bindingKeys.some(key => expected[key] !== actual[key])) throw new GuardedSyncHttpRequestError("binding_mismatch");
+  if (bindingKeys.some(key => !syncBindingValueEqual(key, expected[key], actual[key]))) throw new GuardedSyncHttpRequestError("binding_mismatch");
 }
 
 /** Explicit, inactive application adapter; not registered by the normal API

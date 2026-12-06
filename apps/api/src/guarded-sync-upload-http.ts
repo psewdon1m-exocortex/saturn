@@ -1,3 +1,4 @@
+import { syncBindingValueEqual } from "../../../packages/contracts/src/sync-protocol.js";
 import type { FastifyPluginAsync, FastifyReply } from "fastify";
 import { z } from "zod";
 import { randomUUID } from "node:crypto";
@@ -12,7 +13,7 @@ export const GUARDED_UPLOAD_CHUNK_BYTES = 8 * 1024 * 1024;
 export const GUARDED_UPLOAD_FRAME_TYPE = "application/vnd.saturn.sync-upload.v1";
 const uuid = z.string().regex(/^[a-f\d]{8}-[a-f\d]{4}-[a-f\d]{4}-[a-f\d]{4}-[a-f\d]{12}$/);
 const bindingKeys = ["protocol", "descriptor_schema", "server_identity", "root_id", "server_epoch", "policy_version", "binding_version"] as const;
-const bindingSchema = z.object({ protocol: z.literal("neptune-sync/1"), descriptor_schema: z.literal("saturn.current-namespace.v1"),
+const bindingSchema = z.object({ protocol: z.enum(["neptune-sync/1", "hyperion-sync/1"]), descriptor_schema: z.literal("saturn.current-namespace.v1"),
   server_identity: z.string(), root_id: uuid, server_epoch: uuid, policy_version: z.string(), binding_version: uuid }).strict();
 const baseBody = z.object({ binding: bindingSchema, input: z.unknown(), upload_id: uuid }).strict();
 const prepareBody = baseBody.extend({ upload_id: uuid.optional() }).strict();
@@ -70,7 +71,7 @@ export const guardedSyncUploadHttp: FastifyPluginAsync<GuardedSyncUploadHttpOpti
     const root = await options.root(rootId);
     if (!root) throw new GuardedUploadHttpError("root_unavailable");
     validateSyncSnapshotReady({ ...binding, snapshot_id: randomUUID(), state: "READY", cut_seq: "0", entries_cursor: "validation", changes_cursor: "validation", lease_seconds: 1, absolute_lifetime_seconds: 1 });
-    if (bindingKeys.some(key => binding[key] !== root.binding[key])) throw new GuardedUploadHttpError("binding_mismatch");
+    if (bindingKeys.some(key => !syncBindingValueEqual(key, binding[key], root.binding[key]))) throw new GuardedUploadHttpError("binding_mismatch");
     const proof = await root.authority.device(authorization, rootId), input = modernInput(inputValue, rootId);
     const prepared = await root.files.prepareCatalogUpload(input, proof, uploadId);
     return { root, proof, prepared };

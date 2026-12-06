@@ -34,11 +34,11 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           fetch-depth: 0
-      - name: Check out the published Kernel 0.4.0 contract
+      - name: Check out the Kernel 0.4.1 transition contract
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           repository: psewdon1m-exocortex/kernel
-          ref: 3dff6a49d4be5b6ef1996079eb37293f4e4a01cc
+          ref: 6f2e83d326c7e8effec1673999f86ab8e4eaad3b
           path: .kernel-contract
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
@@ -62,7 +62,7 @@ jobs:
           trap 'rm -rf -- .kernel-contract' EXIT
           npm ci --prefix .kernel-contract
           python3 scripts/known-problems-gate.py --record kernel-register-contract \
-            --command bash -lc 'cd .kernel-contract && node --test tests/wyvern-machine-enrollment.test.js'
+            --command bash -lc 'cd .kernel-contract && node --test tests/wyvern-machine-enrollment.test.js tests/outdoor-tokens.test.js tests/hyperion-outdoor-transition.test.js'
       - name: Download and verify pinned Updater
         env:
           GH_TOKEN: ${{ secrets.RELEASE_READ_TOKEN || secrets.GITHUB_TOKEN }}

@@ -9,6 +9,15 @@ const parse = (value: unknown) => readSmallBatchManifest(encodeSyncJson(value), 
 const first = (input: ReturnType<typeof manifest>) => { const row = input.items[0]; if (!row) throw Error("Missing fixture item"); return row; };
 
 describe("bounded small-file request manifest", () => {
+  it("accepts only the published wire alias and preserves its exact input bytes", () => {
+    const value = { ...manifest(), protocol: "hyperion-sync/1" };
+    const bytes = new TextEncoder().encode(JSON.stringify(value, null, 2));
+    const before = bytes.slice();
+    expect(readSmallBatchManifest(bytes, binding).protocol).toBe("hyperion-sync/1");
+    expect(bytes).toEqual(before);
+    expect(() => parse({ ...value, protocol: "other-sync/1" })).toThrow("invalid_contract");
+    expect(() => parse({ ...value, root_id: "foreign" })).toThrow("binding_mismatch");
+  });
   it("preserves exact generations, conditions, Unicode names and immutable declarations", () => {
     const input = manifest(); first(input).name = "документ-😀.txt";
     const result = parse(input);

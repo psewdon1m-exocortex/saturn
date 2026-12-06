@@ -4,6 +4,7 @@ import { Readable } from "node:stream";
 import { pipeline } from "node:stream/promises";
 import type { FastifyInstance, FastifyRequest } from "fastify";
 import { parseSyncJson } from "../../../packages/contracts/src/sync-protocol.js";
+import { mergeVary } from "./guarded-sync-wire-name.js";
 
 class MetadataHttpError extends Error { constructor(readonly code: string) { super(code); } }
 let inflating = 0;
@@ -22,7 +23,7 @@ export function guardedMetadataParser(app: FastifyInstance, maximumBytes: number
     const bytes=Buffer.isBuffer(payload)?payload:Buffer.from(payload);
     if(bytes.length<=16384||bytes.length>4*1024*1024||!request.headers['accept-encoding']?.split(',').some(token=>/^\s*gzip\s*(?:;\s*q=(?!0(?:\.0*)?(?:\s|$))\d(?:\.\d+)?)?\s*$/.test(token))||!await enabled(request))return payload;
     compressing++;
-    try{const zipped=await gzipAsync(bytes);if(zipped.length>=bytes.length)return payload;reply.header('Content-Encoding','gzip').header('Vary','Accept-Encoding').removeHeader('Content-Length');return zipped;}finally{compressing--;}
+    try{const zipped=await gzipAsync(bytes);if(zipped.length>=bytes.length)return payload;reply.header('Content-Encoding','gzip').header('Vary',mergeVary(reply.getHeader('Vary'),'Accept-Encoding')).removeHeader('Content-Length');return zipped;}finally{compressing--;}
   });
   app.removeContentTypeParser("application/json");
   app.addContentTypeParser("application/json", { parseAs: "buffer", bodyLimit: maximumBytes }, (request, body, done) => {

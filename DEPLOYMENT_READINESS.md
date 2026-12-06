@@ -1,5 +1,14 @@
 # saturn deployment and recovery contract
 
+For 0.2.20, the Hyperion stage 1 compatibility boundary is response-only wire
+projection plus acceptance of the two explicitly known protocol labels. Stored
+root/device IDs, authority fingerprints, signed cursor inputs, immutable request
+bytes and historical outcomes are retained. Legacy/no-header clients retain
+their exact response representation. Unknown labels and changed root/epoch/
+incarnation remain refused. The release pins Kernel 0.4.1; deployment and the
+owner's later Register switch are separate from publication. No schema migration
+or re-enrollment is part of this change.
+
 This service-local record is subordinate to the coordinated
 [Part 11 deployment profile](https://github.com/psewdon1m-exocortex/general/blob/main/PART_11_INITIAL_MULTI_SERVICE_DEPLOYMENT.md)
 and the shared-agent contracts in

@@ -1,5 +1,10 @@
 # Saturn
 
+Saturn 0.2.20 prepares the first Neptune → Hyperion migration stage. Existing
+clients and registrations keep their behavior. Future clients can explicitly
+select the `hyperion-sync/1` metadata representation without resetting devices,
+roots or cursors. See [the transition contract](docs/implementation/HYPERION_STAGE1.md).
+
 The optional **Storage new** tab at `/storage-new` uses the current shared-link
 visual style for authenticated file browsing. **Storage** at `/files` retains
 its original table and operations. See [the design and verification contract](docs/implementation/STORAGE_NEW.md).

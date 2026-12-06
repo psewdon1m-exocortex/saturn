@@ -3,6 +3,16 @@
  * Historical upload receipts never become a descriptor, snapshot cut or B.
  */
 export const SYNC_PROTOCOL = "neptune-sync/1";
+export const HYPERION_SYNC_PROTOCOL = "hyperion-sync/1";
+export type SyncProtocol = typeof SYNC_PROTOCOL | typeof HYPERION_SYNC_PROTOCOL;
+export function isSyncProtocol(value: unknown): value is SyncProtocol {
+  return value === SYNC_PROTOCOL || value === HYPERION_SYNC_PROTOCOL;
+}
+/** Only the published wire-name alias is equivalent. Identity, epoch, policy
+ * and binding incarnation retain exact equality and all authority checks. */
+export function syncBindingValueEqual(key: string, left: unknown, right: unknown): boolean {
+  return key === "protocol" ? isSyncProtocol(left) && isSyncProtocol(right) : left === right;
+}
 export const SYNC_DESCRIPTOR_SCHEMA = "saturn.current-namespace.v1";
 export const SYNC_MAX_PAGE_ITEMS = 500;
 export const SYNC_MAX_PAGE_BYTES = 4 * 1024 * 1024;
@@ -26,7 +36,7 @@ export interface SyncNodeDescriptor {
 }
 export type SyncExpected = {readonly kind:"absent"} | {readonly kind:"version";readonly node_id:string;readonly version:string};
 export interface SyncRootBinding {
-  readonly protocol: typeof SYNC_PROTOCOL;
+  readonly protocol: SyncProtocol;
   readonly descriptor_schema: typeof SYNC_DESCRIPTOR_SCHEMA;
   readonly server_identity: string;
   readonly root_id: string;
@@ -97,7 +107,7 @@ export function validateSyncExpected(value:unknown):asserts value is SyncExpecte
   id(d.node_id);version(d.version);
 }
 function binding(v:unknown):asserts v is SyncRootBinding {
-  const d=object(v);if(d.protocol!==SYNC_PROTOCOL||d.descriptor_schema!==SYNC_DESCRIPTOR_SCHEMA)bad();
+  const d=object(v);if(!isSyncProtocol(d.protocol)||d.descriptor_schema!==SYNC_DESCRIPTOR_SCHEMA)bad();
   for(const k of ["server_identity","root_id","server_epoch","policy_version"])id(d[k]);version(d.binding_version);
 }
 export function validateSyncSnapshotReady(value:unknown):asserts value is SyncSnapshotReady {
@@ -110,7 +120,7 @@ export function validateSyncSnapshotReady(value:unknown):asserts value is SyncSn
  */
 export function validateSyncFeedPage(value:unknown,previous:SyncRootBinding&{readonly after_seq:string}):asserts value is SyncFeedPage {
   binding(value);const d=object(value),p=object(previous);
-  for(const k of ["protocol","descriptor_schema","server_identity","root_id","server_epoch","policy_version","binding_version"])if(d[k]!==p[k])throw new SyncProtocolError("binding_mismatch");
+  for(const k of ["protocol","descriptor_schema","server_identity","root_id","server_epoch","policy_version","binding_version"])if(!syncBindingValueEqual(k,d[k],p[k]))throw new SyncProtocolError("binding_mismatch");
   const from=syncInteger64(d.from_exclusive),through=syncInteger64(d.to_inclusive);if(from!==syncInteger64(previous.after_seq)||through<from)throw new SyncProtocolError("feed_gap");
   if(!Array.isArray(d.items)||d.items.length>SYNC_MAX_PAGE_ITEMS)throw new SyncProtocolError("page_limit");
   let seq=from;for(const entry of d.items){validateSyncDescriptor(entry);const row=object(entry);if(row.kind!=="upsert"&&row.kind!=="tombstone")bad();id(row.operation_id);if(syncInteger64(row.seq)!==++seq)throw new SyncProtocolError("feed_gap");if(row.kind==="tombstone"){version(row.before_version);if(row.before_version===row.version)bad();}}
