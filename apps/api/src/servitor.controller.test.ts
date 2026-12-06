@@ -1,9 +1,9 @@
-import { createServer } from "node:http";
+import { createServer, type IncomingHttpHeaders } from "node:http";
 import { randomUUID } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { GUARDS_METADATA, MODULE_METADATA, PATH_METADATA } from "@nestjs/common/constants";
+import { GUARDS_METADATA, MODULE_METADATA, PATH_METADATA } from "@nestjs/common/constants.js";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { SaturnConfig } from "@saturn/config";
 import type { Database } from "@saturn/database";
@@ -56,7 +56,7 @@ describe("Servitor service boundary", () => {
   it("checks an existing backup initialization through either local route with the same token", async () => {
     const socketName = `saturn-servitor-${randomUUID()}`;
     const socket = process.platform === "win32" ? `\\\\.\\pipe\\${socketName}` : join(tmpdir(), socketName);
-    const requests: unknown[] = [];
+    const requests: { path: string | undefined; headers: IncomingHttpHeaders }[] = [];
     const server = createServer((request, response) => {
       requests.push({ path: request.url, headers: request.headers });
       response.end(JSON.stringify({ state: "complete" }));
@@ -78,12 +78,12 @@ describe("Servitor service boundary", () => {
       await expect(backup.initialization(initialization)).resolves.toEqual({ state: "complete" });
       vi.stubEnv("SERVITOR_BACKUP_ROUTES", "true");
       await expect(backup.initialization(initialization)).resolves.toEqual({ state: "complete" });
-      expect(requests).toEqual([
-        { path: `/v1/components/neptune-linux/initializations/${initialization}?head_id=existing-saturn`,
-          headers: expect.objectContaining({ "x-updater-token": token }) },
-        { path: `/v1/components/servitor-backup/initializations/${initialization}?head_id=existing-saturn`,
-          headers: expect.objectContaining({ "x-servitor-token": token }) },
+      expect(requests.map(request => request.path)).toEqual([
+        `/v1/components/neptune-linux/initializations/${initialization}?head_id=existing-saturn`,
+        `/v1/components/servitor-backup/initializations/${initialization}?head_id=existing-saturn`,
       ]);
+      expect(requests[0]?.headers["x-updater-token"]).toBe(token);
+      expect(requests[1]?.headers["x-servitor-token"]).toBe(token);
     } finally {
       await new Promise<void>((resolve, reject) => server.close(error => error ? reject(error) : resolve()));
     }
