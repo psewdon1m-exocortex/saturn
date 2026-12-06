@@ -176,17 +176,17 @@ sudo install -d -m 0700 /etc/exocortex /var/lib/updater
 sudo install -m 0600 "$work/secrets/kernel-machine" /etc/exocortex/kernel-machine.token
 sudo /usr/bin/updater host configure-kernel --url https://127.0.0.1:9444 --token-file /etc/exocortex/kernel-machine.token host-1234567890abcdef12345678
 sudo systemd-run --unit="$servitor" --property=Type=exec /usr/bin/updater serve
-op() { sudo curl -fsS --max-time 120 --unix-socket /run/exocortex-admin/updater.sock "http://localhost$1" "${@:2}"; }
+op() { sudo curl --fail-with-body -sS --max-time 120 --unix-socket /run/exocortex-admin/updater.sock "http://updater.local$1" "${@:2}"; }
 for attempt in $(seq 1 30); do if sudo test -S /run/exocortex-admin/updater.sock; then break; fi; sleep 1; done
 sudo test -S /run/exocortex-admin/updater.sock
 owner() { curl -fsS --max-time 30 -H "Authorization: Bearer $(sudo cat "$work/secrets/owner")" "https://127.0.0.1:9443/api/v1$1" "${@:2}"; }
 enrollment=$(owner /backup-services/enrollments -H 'Content-Type: application/json' \
   --data '{"name":"Qualification existing host","namespaceSlug":"updater","deploymentId":"qualification","pipelineKind":"host_service","requireEncryption":true}')
 code=$(jq -er '.code' <<<"$enrollment")
+producer=$(jq -er '.service.id' <<<"$enrollment")
 payload=$(jq -nc --arg id "qualification-configure-$GITHUB_RUN_ID" --arg code "$code" '{request_id:$id,component:"updater",kind:"recovery-configure",recovery:{service:"updater",enrollment_codes:{updater:$code}}}')
-op /v1/actions -H 'Content-Type: application/json' --data "$payload" | jq -e '.state == "COMPLETED"'
+op /v1/actions -H 'Content-Type: application/json' --data "$payload" | tee "$evidence/configure-job.json" | jq -e '.state == "COMPLETED"'
 unset code enrollment payload
-producer=$(owner /backup-services | jq -er '.[] | select(.namespaceSlug == "updater" and .deploymentId == "qualification") | .id')
 credentials() {
   sudo sha256sum /etc/exocortex/kernel-machine.token /etc/exocortex/updater-host.json /etc/exocortex/recovery-tokens/updater.token | sha256sum | cut -d' ' -f1
 }
