@@ -1,6 +1,6 @@
 {
   "schema": "saturn.reviewed-qualification-evidence.v1",
-  "at": "2026-12-06T12:59:52.461Z",
+  "at": "2026-12-06T13:06:54.522Z",
   "scope": "Reviewed QA attestations derived from retained raw artifacts and current scoped tests. Retained artifacts remain privately addressable by their original SHA256; these public records are not fabricated raw Vitest reports or fresh historical executions.",
   "impactFamilies": [
     {
@@ -2279,7 +2279,7 @@
       "joined": true,
       "currentInvocationPass": false,
       "currentScopedExecutionPass": true,
-      "originalReportSha256": "3f01b5c9d64254fbaecb355d378d790045333a5cef832288a0dafbaf554607ff",
+      "originalReportSha256": "ac49e03de7d1da771921bca5d52ec915416985727642b7f1f40e7795f278e143",
       "executedSourceInputs": [
         {
           "path": "apps/api/src/update-ingress-release.integration.test.ts",
@@ -2299,8 +2299,8 @@
         }
       ],
       "scope": "Actual current-source scoped execution; ordinary execution remains NOT_RUN. Exact report is tracked at .release/qualification/incremental-metadata/ingress-execution-report03.json",
-      "sourceRevision": "3681e4c1aba0ed38d973499bfb0270ed3dbb57af",
-      "workflow": "https://github.com/psewdon1m-exocortex/saturn/actions/runs/47652313929/job/146090937392"
+      "sourceRevision": "f83a5ee433e415e34e22347703f5e1390005b806",
+      "workflow": "https://github.com/psewdon1m-exocortex/saturn/actions/runs/47653002357/job/146093037749"
     }
   },
   "ordinaryReference": {
@@ -2447,15 +2447,15 @@
     {
       "schema": "saturn.runtime-scope-execution.v1",
       "id": "servitor-application-20261206",
-      "startedAt": "2026-12-06T12:59:47.355Z",
-      "finishedAt": "2026-12-06T12:59:49.291Z",
+      "startedAt": "2026-12-06T13:06:46.851Z",
+      "finishedAt": "2026-12-06T13:06:50.069Z",
       "actualExit": 0,
       "joined": true,
-      "sourceRevision": "3681e4c1aba0ed38d973499bfb0270ed3dbb57af",
+      "sourceRevision": "f83a5ee433e415e34e22347703f5e1390005b806",
       "executedSourceInputs": [
         {
           "path": "apps/api/src/servitor.controller.test.ts",
-          "sha256": "f31cce9071518097046c32dc94d264b5db16cf5cd349dd1a434737b40c18bccb"
+          "sha256": "af9cf396c0b328bad50218062d93227e05c771f34d68946b4dc46a6dd7730205"
         },
         {
           "path": "apps/api/src/app.module.ts",
@@ -2485,7 +2485,7 @@
       "reports": [
         {
           "path": ".release/qualification/servitor-0.2.19/controllers-execution.json",
-          "sha256": "7325c5c3ef15e469acd31c2d84c84e6b122cf1891c316116130358642d93826c",
+          "sha256": "0c724996b823aca36e37bbc317439b1367a241c9bc7554983346bce20ab20d29",
           "assertions": [
             "Servitor service boundary rejects service routes that would check or update the shared host service",
             "Servitor service boundary registers both backup API names with the existing owner guard",
@@ -2495,16 +2495,16 @@
         }
       ],
       "scope": "The installed local socket accepts the same fixture credential and initialization identifier on both compatibility routes. Both registered backup route names maintain their owner guard where applicable.",
-      "workflow": "https://github.com/psewdon1m-exocortex/saturn/actions/runs/47652313929/job/146090937392"
+      "workflow": "https://github.com/psewdon1m-exocortex/saturn/actions/runs/47653002357/job/146093037749"
     },
     {
       "schema": "saturn.runtime-scope-execution.v1",
       "id": "servitor-ingress-20261206",
-      "startedAt": "2026-12-06T12:59:49.995Z",
-      "finishedAt": "2026-12-06T12:59:52.461Z",
+      "startedAt": "2026-12-06T13:06:50.981Z",
+      "finishedAt": "2026-12-06T13:06:54.522Z",
       "actualExit": 0,
       "joined": true,
-      "sourceRevision": "3681e4c1aba0ed38d973499bfb0270ed3dbb57af",
+      "sourceRevision": "f83a5ee433e415e34e22347703f5e1390005b806",
       "executedSourceInputs": [
         {
           "path": "apps/api/src/update-ingress-release.integration.test.ts",
@@ -2526,14 +2526,14 @@
       "reports": [
         {
           "path": ".release/qualification/servitor-0.2.19/ingress-execution.json",
-          "sha256": "3f01b5c9d64254fbaecb355d378d790045333a5cef832288a0dafbaf554607ff",
+          "sha256": "ac49e03de7d1da771921bca5d52ec915416985727642b7f1f40e7795f278e143",
           "assertions": [
             "qualifies saved update archives through actual two-hop Nginx with bounded routes and no replay"
           ]
         }
       ],
       "scope": "The exact release template tunnels legacy Neptune and Servitor backup check-ins through two pinned Nginx hops with the authenticated request bytes intact. The same execution retains previous saved-ZIP body limits and lost-ACK non-replay coverage.",
-      "workflow": "https://github.com/psewdon1m-exocortex/saturn/actions/runs/47652313929/job/146090937392"
+      "workflow": "https://github.com/psewdon1m-exocortex/saturn/actions/runs/47653002357/job/146093037749"
     }
   ]
 }

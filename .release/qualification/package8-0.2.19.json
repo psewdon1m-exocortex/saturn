@@ -1,6 +1,6 @@
 {
   "schema": "saturn.release-qualification.v2",
-  "at": "2026-12-06T12:59:52.461Z",
+  "at": "2026-12-06T13:06:54.522Z",
   "version": "0.2.19",
   "runtimeBaseline": "f17f7ef31e9a8a4aa4402b76fbc2c16764aa5340",
   "ordinaryCasesAtReview": 2187,
@@ -103,13 +103,13 @@
     },
     {
       "path": ".release/qualification/servitor-0.2.19/controllers-execution.json",
-      "bytes": 1994,
-      "sha256": "7325c5c3ef15e469acd31c2d84c84e6b122cf1891c316116130358642d93826c"
+      "bytes": 2005,
+      "sha256": "0c724996b823aca36e37bbc317439b1367a241c9bc7554983346bce20ab20d29"
     },
     {
       "path": ".release/qualification/servitor-0.2.19/ingress-execution.json",
-      "bytes": 1004,
-      "sha256": "3f01b5c9d64254fbaecb355d378d790045333a5cef832288a0dafbaf554607ff"
+      "bytes": 1010,
+      "sha256": "ac49e03de7d1da771921bca5d52ec915416985727642b7f1f40e7795f278e143"
     },
     {
       "path": ".release/updater.sha256",
@@ -923,8 +923,8 @@
     },
     {
       "path": "apps/api/src/servitor.controller.test.ts",
-      "bytes": 5709,
-      "sha256": "f31cce9071518097046c32dc94d264b5db16cf5cd349dd1a434737b40c18bccb"
+      "bytes": 5784,
+      "sha256": "af9cf396c0b328bad50218062d93227e05c771f34d68946b4dc46a6dd7730205"
     },
     {
       "path": "apps/api/src/servitor.controller.ts",
@@ -9143,7 +9143,7 @@
   "evidence": {
     "path": ".release/qualification/package8-0.2.19-evidence.json",
     "bytes": 139255,
-    "sha256": "8c5ef3c3a99a7afdd13ffd4ed345fb7e5b1f35b69f877fc6124fa0b7cac9d0bf"
+    "sha256": "8825c070c7a44cb3a966d8520523aa244f85b40a4bdfd2d1d34441971a25ed90"
   },
   "cases": [
     {
