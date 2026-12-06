@@ -1,0 +1,54 @@
+name: Saturn published releases with Kernel 0.4.0
+
+on:
+  push:
+    branches: [qualify/kernel-0.4.0-contract]
+
+permissions:
+  contents: read
+
+jobs:
+  contract:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          path: saturn
+          persist-credentials: false
+      - id: pin
+        shell: bash
+        run: |
+          kernel=$(awk '/path: \.kernel-contract/{print ref}{ref=$2}' saturn/.github/workflows/release.yml)
+          test "${kernel}" = 3dff6a49d4be5b6ef1996079eb37293f4e4a01cc
+          printf 'revision=%s\n' "$kernel" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: psewdon1m-exocortex/kernel
+          ref: ${{ steps.pin.outputs.revision }}
+          path: kernel
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - working-directory: kernel
+        run: |
+          npm ci
+          node --test tests/wyvern-machine-enrollment.test.js tests/backup-policy.test.js
+
+  published-continuity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exercise the existing backup registration before and after Kernel replacement
+        run: bash scripts/qualification-kernel-040.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607a02
+        if: always()
+        with:
+          name: saturn-published-kernel-040-${{ github.run_id }}
+          path: ${{ runner.temp }}/saturn-kernel-evidence/
+          if-no-files-found: error
+          retention-days: 30
