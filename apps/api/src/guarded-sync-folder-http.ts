@@ -1,3 +1,4 @@
+import { syncBindingValueEqual } from "../../../packages/contracts/src/sync-protocol.js";
 import type { FastifyPluginAsync, FastifyReply } from "fastify";
 import { randomUUID } from "node:crypto";
 import { z } from "zod";
@@ -10,7 +11,7 @@ import type { FileService } from "../../../packages/file-core/src/file.service.j
 
 const uuid = z.string().regex(/^[a-f\d]{8}-[a-f\d]{4}-[a-f\d]{4}-[a-f\d]{4}-[a-f\d]{12}$/);
 const bindingKeys = ["protocol", "descriptor_schema", "server_identity", "root_id", "server_epoch", "policy_version", "binding_version"] as const;
-const bindingSchema = z.object({ protocol: z.literal("neptune-sync/1"), descriptor_schema: z.literal("saturn.current-namespace.v1"),
+const bindingSchema = z.object({ protocol: z.enum(["neptune-sync/1", "hyperion-sync/1"]), descriptor_schema: z.literal("saturn.current-namespace.v1"),
   server_identity: z.string(), root_id: uuid, server_epoch: uuid, policy_version: z.string(), binding_version: uuid }).strict();
 const bodySchema = z.object({ binding: bindingSchema, input: z.unknown() }).strict();
 class GuardedFolderHttpError extends Error { constructor(readonly code: string) { super(code); } }
@@ -47,7 +48,7 @@ export const guardedSyncFolderHttp: FastifyPluginAsync<GuardedSyncFolderHttpOpti
       const root = await options.root(rootId);
       if (!root) throw new GuardedFolderHttpError("root_unavailable");
       validateSyncSnapshotReady({ ...body.binding, snapshot_id: randomUUID(), state: "READY", cut_seq: "0", entries_cursor: "validation", changes_cursor: "validation", lease_seconds: 1, absolute_lifetime_seconds: 1 });
-      if (bindingKeys.some(key => root.binding[key] !== body.binding[key])) throw new GuardedFolderHttpError("binding_mismatch");
+      if (bindingKeys.some(key => !syncBindingValueEqual(key, root.binding[key], body.binding[key]))) throw new GuardedFolderHttpError("binding_mismatch");
       const proof = await root.authority.device(request.headers.authorization, rootId);
       const input = parseCatalogFolderRequestV2(body.input);
       if (input.rootId !== rootId) throw new GuardedFolderHttpError("invalid_input");
@@ -60,7 +61,7 @@ export const guardedSyncFolderHttp: FastifyPluginAsync<GuardedSyncFolderHttpOpti
       const body = z.object({ binding: bindingSchema, items: z.unknown() }).strict().parse(request.body), rootId = uuid.parse(request.params.rootId);
       const root = await options.root(rootId);
       if (!root?.extensions?.includes("folder-batch-v1")) return await reply.code(404).send({ code: "unsupported" });
-      if (bindingKeys.some(key => root.binding[key] !== body.binding[key])) throw new GuardedFolderHttpError("binding_mismatch");
+      if (bindingKeys.some(key => !syncBindingValueEqual(key, root.binding[key], body.binding[key]))) throw new GuardedFolderHttpError("binding_mismatch");
       const proof = await root.authority.device(request.headers.authorization, rootId), items = parseCatalogFolderBatch(body.items);
       if (items.some(item => item.input.rootId !== rootId || item.input.epoch !== body.binding.server_epoch || item.input.bindingVersion !== body.binding.binding_version)) throw new GuardedFolderHttpError("binding_mismatch");
       const results = await executeCatalogFolderBatch(items, input => root.files.ensureCatalogFolderV2(input, proof));

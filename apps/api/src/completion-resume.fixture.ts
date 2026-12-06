@@ -110,7 +110,7 @@ export async function resumeCompletionFixture(c: RetainedClient): Promise<Awaite
     const streams = new CatalogStreamUpload(writer, issuer, executor, files), activeExecutor = executor;
     await executor.start();
     return { db: admin, admin, runtime, writer, url: url.toString(), directory, suffix, roles, approvedFunctions, raw, executor, command, generation, backendIdentity: c.backendIdentity,
-      rootId: c.binding.root_id, binding, wireBinding: { ...c.binding, server_identity: uuid(c.binding.server_identity) }, namespace: c.namespace, issuer, proof, mutations, admission, authorization: c.authorization, legacy, devices, rootPath: String(row.storage_path), files, uploadInput, upload, streams,
+      rootId: c.binding.root_id, binding, wireBinding: { ...c.binding, protocol: "neptune-sync/1" as const, server_identity: uuid(c.binding.server_identity) }, namespace: c.namespace, issuer, proof, mutations, admission, authorization: c.authorization, legacy, devices, rootPath: String(row.storage_path), files, uploadInput, upload, streams,
       close: async () => { await activeExecutor.close(); await writerDb.close(); await runtimeDb.close(); await admin.close(); } };
   } catch (e) { await executor?.close().catch(() => undefined); await writer?.close(); await runtime?.close(); await admin.close(); throw e; }
 }

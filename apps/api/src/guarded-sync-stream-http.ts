@@ -1,3 +1,4 @@
+import { syncBindingValueEqual } from "../../../packages/contracts/src/sync-protocol.js";
 import type { FastifyPluginAsync, FastifyReply } from "fastify";
 import { z } from "zod";
 import { encodeSyncJson, parseSyncJson } from "../../../packages/contracts/src/sync-protocol.js";
@@ -6,7 +7,7 @@ import type { SyncStreamChunk, SyncStreamSeal } from "../../../packages/contract
 import type { GuardedRuntimeScope } from "../../../packages/sync/src/guarded-runtime.js";
 import { guardedMetadataParser, syncRetryHint } from "./guarded-metadata-http.js";
 
-const envelope = z.object({ binding: z.object({ protocol: z.literal("neptune-sync/1"), descriptor_schema: z.literal("saturn.current-namespace.v1"), server_identity: z.string(), root_id: z.uuid(), server_epoch: z.uuid(), policy_version: z.string(), binding_version: z.uuid() }).strict(), input: z.unknown() }).strict();
+const envelope = z.object({ binding: z.object({ protocol: z.enum(["neptune-sync/1", "hyperion-sync/1"]), descriptor_schema: z.literal("saturn.current-namespace.v1"), server_identity: z.string(), root_id: z.uuid(), server_epoch: z.uuid(), policy_version: z.string(), binding_version: z.uuid() }).strict(), input: z.unknown() }).strict();
 const frameType = "application/vnd.saturn.sync-stream.v1";
 function fail(reply: FastifyReply, error: unknown) {
   const code = error instanceof z.ZodError ? "invalid_input" : error && typeof error === "object" && "code" in error ? String(error.code) : "sync_internal_error";
@@ -26,7 +27,7 @@ export const guardedSyncStreamHttp: FastifyPluginAsync<{ root: (id: string) => P
     const root = await options.root(rootId), input = parseStreamPrepare(body.input);
     if (!root?.streams || !root.extensions?.includes("stream-upload-v1")) throw Object.assign(new Error("unsupported"), { code: "unsupported" });
     if(input.schema==='saturn.stream-upload.v2'&&!root.extensions.includes('scale-transfer-v2'))throw Object.assign(new Error('unsupported'),{code:'unsupported'});
-    if (rootId !== input.prepare.intent.rootId || rootId !== body.binding.root_id || (Object.keys(body.binding) as (keyof typeof body.binding)[]).some(k => root.binding[k] !== body.binding[k])) throw Object.assign(new Error("binding_mismatch"), { code: "binding_mismatch" });
+    if (rootId !== input.prepare.intent.rootId || rootId !== body.binding.root_id || (Object.keys(body.binding) as (keyof typeof body.binding)[]).some(k => !syncBindingValueEqual(k, root.binding[k], body.binding[k]))) throw Object.assign(new Error("binding_mismatch"), { code: "binding_mismatch" });
     return { input, streams: root.streams, proof: await root.authority.device(authorization, rootId) };
   };
   for (const command of ["prepare", "status", "seal", "complete"] as const) app.post<{ Params: { rootId: string } }>(`/sync/v1/roots/:rootId/stream-uploads/${command}`, async (request, reply) => {

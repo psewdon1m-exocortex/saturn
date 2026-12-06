@@ -1,6 +1,6 @@
 import {
   parseSyncJson, syncInteger64, validateSyncExpected,
-  SYNC_PROTOCOL, SYNC_DESCRIPTOR_SCHEMA, SyncProtocolError,
+  isSyncProtocol, syncBindingValueEqual, SYNC_DESCRIPTOR_SCHEMA, SyncProtocolError,
   type SyncExpected, type SyncRootBinding,
 } from "./sync-protocol.js";
 
@@ -46,9 +46,9 @@ function text(value: unknown, pattern: RegExp): string {
   return value;
 }
 function rootBinding(value: Record<string, unknown>): SyncRootBinding {
-  if (value.protocol !== SYNC_PROTOCOL || value.descriptor_schema !== SYNC_DESCRIPTOR_SCHEMA) return bad();
+  if (!isSyncProtocol(value.protocol) || value.descriptor_schema !== SYNC_DESCRIPTOR_SCHEMA) return bad();
   return {
-    protocol: SYNC_PROTOCOL, descriptor_schema: SYNC_DESCRIPTOR_SCHEMA,
+    protocol: value.protocol, descriptor_schema: SYNC_DESCRIPTOR_SCHEMA,
     server_identity: text(value.server_identity, opaque), root_id: text(value.root_id, opaque),
     server_epoch: text(value.server_epoch, opaque), policy_version: text(value.policy_version, opaque),
     binding_version: text(value.binding_version, uuid),
@@ -60,7 +60,7 @@ function rootBinding(value: Record<string, unknown>): SyncRootBinding {
 export function readSmallBatchManifest(bytes: Uint8Array, expectedBinding: SyncRootBinding): SmallBatchManifest {
   const value = strict(parseSyncJson(bytes, SMALL_BATCH_MAX_MANIFEST_BYTES), manifestKeys);
   const binding = rootBinding(value), expected = rootBinding(expectedBinding as unknown as Record<string, unknown>);
-  if (bindingKeys.some(key => binding[key] !== expected[key])) throw new SyncProtocolError("binding_mismatch");
+  if (bindingKeys.some(key => !syncBindingValueEqual(key, binding[key], expected[key]))) throw new SyncProtocolError("binding_mismatch");
   if (value.schema !== SMALL_BATCH_SCHEMA) return bad();
   const batchId = text(value.batch_id, token), rules = text(value.rules_version, opaque);
   if (!Array.isArray(value.items) || value.items.length < 1 || value.items.length > SMALL_BATCH_MAX_ITEMS) throw new SyncProtocolError("page_limit");

@@ -8,10 +8,12 @@ import { guardedSyncFolderHttp } from "./guarded-sync-folder-http.js";
 import { guardedSyncSmallBatchHttp } from "./guarded-sync-small-batch-http.js";
 import { guardedSyncMutationHttp } from "./guarded-sync-mutation-http.js";
 import { guardedSyncStreamHttp } from "./guarded-sync-stream-http.js";
+import { guardedSyncWireName } from "./guarded-sync-wire-name.js";
 
 /** Ordinary bootstrap adapter. The factory performs deployment qualification;
  * routes never register/enroll roots or turn a request label into authority. */
 export const guardedSyncRuntimeHttp: FastifyPluginAsync<{ runtime: GuardedRuntime; database: Database }> = async (app, options) => {
+  guardedSyncWireName(app);
   // Keep the same maintenance boundary as ordinary DAV/data routes, including
   // physical transfer calls. The injected shared DB and writer DB use the same
   // maintenance advisory key; no HTTP/SFTP is executed in a catalog-clock TX.

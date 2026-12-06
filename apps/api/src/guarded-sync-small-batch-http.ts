@@ -1,3 +1,4 @@
+import { syncBindingValueEqual } from "../../../packages/contracts/src/sync-protocol.js";
 import type { FastifyPluginAsync, FastifyReply, FastifyRequest } from "fastify";
 import type { Readable } from "node:stream";
 import { z } from "zod";
@@ -25,7 +26,7 @@ export interface GuardedSmallBatchOptions {
 }
 const bindingKeys = ["protocol", "descriptor_schema", "server_identity", "root_id", "server_epoch", "policy_version", "binding_version"] as const;
 const uuid = /^[a-f\d]{8}-[a-f\d]{4}-[a-f\d]{4}-[a-f\d]{4}-[a-f\d]{12}$/;
-const statusInput = z.object({ binding: z.object({ protocol: z.literal("neptune-sync/1"), descriptor_schema: z.literal("saturn.current-namespace.v1"),
+const statusInput = z.object({ binding: z.object({ protocol: z.enum(["neptune-sync/1", "hyperion-sync/1"]), descriptor_schema: z.literal("saturn.current-namespace.v1"),
   server_identity: z.string(), root_id: z.string().regex(uuid), server_epoch: z.string().regex(uuid), policy_version: z.string(), binding_version: z.string().regex(uuid) }).strict(),
 batch_id: z.string().regex(/^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/) }).strict();
 function fail(reply: FastifyReply, error: unknown): FastifyReply {
@@ -124,7 +125,7 @@ export const guardedSyncSmallBatchHttp: FastifyPluginAsync<GuardedSmallBatchOpti
       } else {
         const body = statusInput.parse(request.body), binding: SyncRootBinding = body.binding;
         validateSyncSnapshotReady({ ...binding, snapshot_id: randomUUID(), state: "READY", cut_seq: "0", entries_cursor: "validation", changes_cursor: "validation", lease_seconds: 1, absolute_lifetime_seconds: 1 });
-        if (bindingKeys.some(key => binding[key] !== root.binding[key])) throw new SmallBatchPlanError("binding_mismatch");
+        if (bindingKeys.some(key => !syncBindingValueEqual(key, binding[key], root.binding[key]))) throw new SmallBatchPlanError("binding_mismatch");
         const record = await root.batches.status(body.batch_id, root.binding, proof);
         if (!record) throw new SmallBatchPlanError("batch_missing");
         result = await executor.status(record, lease.signal);

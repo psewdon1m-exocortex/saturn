@@ -1,3 +1,4 @@
+import { syncBindingValueEqual } from "../../../packages/contracts/src/sync-protocol.js";
 import type { FastifyPluginAsync, FastifyReply } from "fastify";
 import { z } from "zod";
 import { encodeSyncJson } from "../../../packages/contracts/src/sync-protocol.js";
@@ -5,7 +6,7 @@ import { parseSyncDeletePlan,parseSyncMutationInput, parseSyncNamespacePolicy } 
 import type { GuardedRuntimeScope } from "../../../packages/sync/src/guarded-runtime.js";
 import { guardedMetadataParser, syncRetryHint } from "./guarded-metadata-http.js";
 
-const binding = z.object({ protocol: z.literal("neptune-sync/1"), descriptor_schema: z.literal("saturn.current-namespace.v1"), server_identity: z.string(), root_id: z.uuid(), server_epoch: z.uuid(), policy_version: z.string(), binding_version: z.uuid() }).strict();
+const binding = z.object({ protocol: z.enum(["neptune-sync/1", "hyperion-sync/1"]), descriptor_schema: z.literal("saturn.current-namespace.v1"), server_identity: z.string(), root_id: z.uuid(), server_epoch: z.uuid(), policy_version: z.string(), binding_version: z.uuid() }).strict();
 async function fail(reply: FastifyReply, error: unknown) {
   const code = error instanceof z.ZodError ? "invalid_input" : error && typeof error === "object" && "code" in error ? String(error.code) : "sync_internal_error";
   const retry = syncRetryHint(code);
@@ -23,7 +24,7 @@ export const guardedSyncMutationHttp: FastifyPluginAsync<{ root: (id: string) =>
   const scope = async (id: string, b: z.infer<typeof binding>, authorization: string | undefined) => {
     const root = await options.root(id);
     if (!root?.mutations || !root.extensions?.includes("namespace-mutations-v1")) throw Object.assign(new Error("unsupported"), { code: "unsupported" });
-    if (id !== b.root_id || (Object.keys(b) as (keyof typeof b)[]).some(k => b[k] !== root.binding[k])) throw Object.assign(new Error("binding_mismatch"), { code: "binding_mismatch" });
+    if (id !== b.root_id || (Object.keys(b) as (keyof typeof b)[]).some(k => !syncBindingValueEqual(k, b[k], root.binding[k]))) throw Object.assign(new Error("binding_mismatch"), { code: "binding_mismatch" });
     return { root, mutations: root.mutations, proof: await root.authority.device(authorization, id) };
   };
   for (const command of ["execute", "status"] as const) app.post<{ Params: { rootId: string } }>(`/sync/v1/roots/:rootId/mutations/${command}`, async (request, reply) => {
