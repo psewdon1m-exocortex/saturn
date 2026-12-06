@@ -1,6 +1,6 @@
 {
   "schema": "saturn.release-qualification.v2",
-  "at": "2026-12-06T18:09:22.576Z",
+  "at": "2026-12-06T18:16:10.142Z",
   "version": "0.2.20",
   "runtimeBaseline": "f17f7ef31e9a8a4aa4402b76fbc2c16764aa5340",
   "ordinaryCasesAtReview": 2193,
@@ -85,6 +85,16 @@
       "path": ".release/qualification/hyperion-0.2.20/api-contract-execution02.json",
       "bytes": 50027,
       "sha256": "c569984ddf62d3fcd1a6a0541bb4c542a28537e17b46ec9528581d0af77df7ac"
+    },
+    {
+      "path": ".release/qualification/hyperion-0.2.20/api-contract-execution03.json",
+      "bytes": 50014,
+      "sha256": "4464948be5bdab91e8f6b7ee2c3e8c428e166b0a4f248527aa7c4314b4bb9d69"
+    },
+    {
+      "path": ".release/qualification/hyperion-0.2.20/api-contract-execution04.json",
+      "bytes": 50051,
+      "sha256": "9f3e2ee68f615f270f2a78b9a3be3582a21db931544b176536431b1da499cc1e"
     },
     {
       "path": ".release/qualification/hyperion-0.2.20/documentation-execution.json",
@@ -683,18 +693,18 @@
     },
     {
       "path": "apps/api/src/guarded-sync-folder-http.ts",
-      "bytes": 6728,
-      "sha256": "9d9ece58c0a1a2c6991a70bad6275a35d7cf6dbb28a798e01c9ea997c7c79bda"
+      "bytes": 6656,
+      "sha256": "287933916dd9db16c61c5d7030f0adee98cf8864837665f8770b3ccb0cd8efa8"
     },
     {
       "path": "apps/api/src/guarded-sync-http.ts",
-      "bytes": 12922,
-      "sha256": "3f7bca1817e419b8cbbacd6a431b3c2e23a30c016a19cdcd530d155cee8a87a7"
+      "bytes": 12750,
+      "sha256": "7fc73a41f238d36bdc5dfd7db915033c62a75bd286bc26621ca665f4bd6d3f10"
     },
     {
       "path": "apps/api/src/guarded-sync-mutation-http.ts",
-      "bytes": 6872,
-      "sha256": "a501c985724e3001573f5ad76b121f90b2d17432ddfa6cc358fe0d29bd03b878"
+      "bytes": 6801,
+      "sha256": "bb3e26fe01601261b9987fc511bb6c6b0800ddadaada20b4864a32d83836055a"
     },
     {
       "path": "apps/api/src/guarded-sync-publication-pending.test.ts",
@@ -718,13 +728,13 @@
     },
     {
       "path": "apps/api/src/guarded-sync-small-batch-http.ts",
-      "bytes": 11525,
-      "sha256": "51eecfe2411e0f6b5753021418a6d57221ccb0dca5dcd943a35ac8c6ebb7f798"
+      "bytes": 11377,
+      "sha256": "b621ef0b6d597061c99558514def47087b72e978e4275bfe4c6fd9975873d014"
     },
     {
       "path": "apps/api/src/guarded-sync-stream-http.ts",
-      "bytes": 6160,
-      "sha256": "fe28eb7ed8a64861e05d4f1ce7f85cee1c266db732e5d9cb6a9df4131d8d7626"
+      "bytes": 6107,
+      "sha256": "9ec6a19346e1f20720a05ac83f6f049891c1a2f10c9d6494ba951c2a6f47e59e"
     },
     {
       "path": "apps/api/src/guarded-sync-upload-http.test.ts",
@@ -733,8 +743,8 @@
     },
     {
       "path": "apps/api/src/guarded-sync-upload-http.ts",
-      "bytes": 8795,
-      "sha256": "703ce71b74319e9e3f24abd557c70c909c4a9fab0a24a48a430b3d24a35e54dd"
+      "bytes": 8697,
+      "sha256": "0c8626f96d0d8f47145e09917bce2eef91e5bb0a81667324b9c60b8d44181c55"
     },
     {
       "path": "apps/api/src/guarded-sync-wire-name.test.ts",
@@ -6406,17 +6416,17 @@
     {
       "path": "apps/api/src/guarded-sync-folder-http.ts",
       "baselineSha256": "df5d406d68214b5c94f23bfdc2da2a719470d713dba088d9861c9c3dea957548",
-      "currentSha256": "9d9ece58c0a1a2c6991a70bad6275a35d7cf6dbb28a798e01c9ea997c7c79bda"
+      "currentSha256": "287933916dd9db16c61c5d7030f0adee98cf8864837665f8770b3ccb0cd8efa8"
     },
     {
       "path": "apps/api/src/guarded-sync-http.ts",
       "baselineSha256": "63a72621c48e404a95de282e129b0692c53e30d936cdf2749248a86d9e0227f4",
-      "currentSha256": "3f7bca1817e419b8cbbacd6a431b3c2e23a30c016a19cdcd530d155cee8a87a7"
+      "currentSha256": "7fc73a41f238d36bdc5dfd7db915033c62a75bd286bc26621ca665f4bd6d3f10"
     },
     {
       "path": "apps/api/src/guarded-sync-mutation-http.ts",
       "baselineSha256": "7bcaf6ea6c61dd206958b6ab1fd28b8b09d74573e88b16ac708edf4189f6acf6",
-      "currentSha256": "a501c985724e3001573f5ad76b121f90b2d17432ddfa6cc358fe0d29bd03b878"
+      "currentSha256": "bb3e26fe01601261b9987fc511bb6c6b0800ddadaada20b4864a32d83836055a"
     },
     {
       "path": "apps/api/src/guarded-sync-runtime-http.ts",
@@ -6426,17 +6436,17 @@
     {
       "path": "apps/api/src/guarded-sync-small-batch-http.ts",
       "baselineSha256": "868bda6c6dc8df82a226260e4633f5da3646a42602e7c38db90e2761c9150025",
-      "currentSha256": "51eecfe2411e0f6b5753021418a6d57221ccb0dca5dcd943a35ac8c6ebb7f798"
+      "currentSha256": "b621ef0b6d597061c99558514def47087b72e978e4275bfe4c6fd9975873d014"
     },
     {
       "path": "apps/api/src/guarded-sync-stream-http.ts",
       "baselineSha256": "f0f407395fdac32565913c3f3b5359dc32c61b47aea33b175d0bc72921939785",
-      "currentSha256": "fe28eb7ed8a64861e05d4f1ce7f85cee1c266db732e5d9cb6a9df4131d8d7626"
+      "currentSha256": "9ec6a19346e1f20720a05ac83f6f049891c1a2f10c9d6494ba951c2a6f47e59e"
     },
     {
       "path": "apps/api/src/guarded-sync-upload-http.ts",
       "baselineSha256": "f502981e01d3e93861be69ffff0878a82cbd7164193caaee086209d87a493d58",
-      "currentSha256": "703ce71b74319e9e3f24abd557c70c909c4a9fab0a24a48a430b3d24a35e54dd"
+      "currentSha256": "0c8626f96d0d8f47145e09917bce2eef91e5bb0a81667324b9c60b8d44181c55"
     },
     {
       "path": "apps/api/src/guarded-sync-wire-name.ts",
@@ -9189,7 +9199,7 @@
   "evidence": {
     "path": ".release/qualification/package8-0.2.20-evidence.json",
     "bytes": 165761,
-    "sha256": "fcb5eb277f4f48033de30351cca4d2f9b104294aba3ad6bd78ffa39be84a9d02"
+    "sha256": "ca0b53f85997c21643c9043c6a41b72338eb3f8a436e00a9c11eb1ce0fd96d48"
   },
   "cases": [
     {
@@ -11330,34 +11340,34 @@
       "currentSha256": "6609c59fb3ec71eaa210c3e2d1cc368e19c6a229826895ec8dce91fd42f98bf3",
       "review": "Explicit two-name transport compatibility preserves legacy serialized bodies and all identity/incarnation/auth fences. Current actual HTTP composition, protocol, raw-manifest, gzip/Vary and bounds regressions execute these exact source bytes. Stored cursor inputs, historical/unknown envelopes and original operation bytes are retained; SQL/native authority remains a separate full-CI gate.",
       "proofs": [
-        "hyperion-wire-20261206-attempt02"
+        "hyperion-wire-20261206-attempt04"
       ]
     },
     {
       "path": "apps/api/src/guarded-sync-folder-http.ts",
       "baselineSha256": "df5d406d68214b5c94f23bfdc2da2a719470d713dba088d9861c9c3dea957548",
-      "currentSha256": "9d9ece58c0a1a2c6991a70bad6275a35d7cf6dbb28a798e01c9ea997c7c79bda",
+      "currentSha256": "287933916dd9db16c61c5d7030f0adee98cf8864837665f8770b3ccb0cd8efa8",
       "review": "Explicit two-name transport compatibility preserves legacy serialized bodies and all identity/incarnation/auth fences. Current actual HTTP composition, protocol, raw-manifest, gzip/Vary and bounds regressions execute these exact source bytes. Stored cursor inputs, historical/unknown envelopes and original operation bytes are retained; SQL/native authority remains a separate full-CI gate.",
       "proofs": [
-        "hyperion-wire-20261206-attempt02"
+        "hyperion-wire-20261206-attempt04"
       ]
     },
     {
       "path": "apps/api/src/guarded-sync-http.ts",
       "baselineSha256": "63a72621c48e404a95de282e129b0692c53e30d936cdf2749248a86d9e0227f4",
-      "currentSha256": "3f7bca1817e419b8cbbacd6a431b3c2e23a30c016a19cdcd530d155cee8a87a7",
+      "currentSha256": "7fc73a41f238d36bdc5dfd7db915033c62a75bd286bc26621ca665f4bd6d3f10",
       "review": "Explicit two-name transport compatibility preserves legacy serialized bodies and all identity/incarnation/auth fences. Current actual HTTP composition, protocol, raw-manifest, gzip/Vary and bounds regressions execute these exact source bytes. Stored cursor inputs, historical/unknown envelopes and original operation bytes are retained; SQL/native authority remains a separate full-CI gate.",
       "proofs": [
-        "hyperion-wire-20261206-attempt02"
+        "hyperion-wire-20261206-attempt04"
       ]
     },
     {
       "path": "apps/api/src/guarded-sync-mutation-http.ts",
       "baselineSha256": "7bcaf6ea6c61dd206958b6ab1fd28b8b09d74573e88b16ac708edf4189f6acf6",
-      "currentSha256": "a501c985724e3001573f5ad76b121f90b2d17432ddfa6cc358fe0d29bd03b878",
+      "currentSha256": "bb3e26fe01601261b9987fc511bb6c6b0800ddadaada20b4864a32d83836055a",
       "review": "Explicit two-name transport compatibility preserves legacy serialized bodies and all identity/incarnation/auth fences. Current actual HTTP composition, protocol, raw-manifest, gzip/Vary and bounds regressions execute these exact source bytes. Stored cursor inputs, historical/unknown envelopes and original operation bytes are retained; SQL/native authority remains a separate full-CI gate.",
       "proofs": [
-        "hyperion-wire-20261206-attempt02"
+        "hyperion-wire-20261206-attempt04"
       ]
     },
     {
@@ -11366,34 +11376,34 @@
       "currentSha256": "0a9d4838a56f507a420677972c451f51ee8b7498ff594fa3540b516f25b4ad87",
       "review": "Explicit two-name transport compatibility preserves legacy serialized bodies and all identity/incarnation/auth fences. Current actual HTTP composition, protocol, raw-manifest, gzip/Vary and bounds regressions execute these exact source bytes. Stored cursor inputs, historical/unknown envelopes and original operation bytes are retained; SQL/native authority remains a separate full-CI gate.",
       "proofs": [
-        "hyperion-wire-20261206-attempt02"
+        "hyperion-wire-20261206-attempt04"
       ]
     },
     {
       "path": "apps/api/src/guarded-sync-small-batch-http.ts",
       "baselineSha256": "868bda6c6dc8df82a226260e4633f5da3646a42602e7c38db90e2761c9150025",
-      "currentSha256": "51eecfe2411e0f6b5753021418a6d57221ccb0dca5dcd943a35ac8c6ebb7f798",
+      "currentSha256": "b621ef0b6d597061c99558514def47087b72e978e4275bfe4c6fd9975873d014",
       "review": "Explicit two-name transport compatibility preserves legacy serialized bodies and all identity/incarnation/auth fences. Current actual HTTP composition, protocol, raw-manifest, gzip/Vary and bounds regressions execute these exact source bytes. Stored cursor inputs, historical/unknown envelopes and original operation bytes are retained; SQL/native authority remains a separate full-CI gate.",
       "proofs": [
-        "hyperion-wire-20261206-attempt02"
+        "hyperion-wire-20261206-attempt04"
       ]
     },
     {
       "path": "apps/api/src/guarded-sync-stream-http.ts",
       "baselineSha256": "f0f407395fdac32565913c3f3b5359dc32c61b47aea33b175d0bc72921939785",
-      "currentSha256": "fe28eb7ed8a64861e05d4f1ce7f85cee1c266db732e5d9cb6a9df4131d8d7626",
+      "currentSha256": "9ec6a19346e1f20720a05ac83f6f049891c1a2f10c9d6494ba951c2a6f47e59e",
       "review": "Explicit two-name transport compatibility preserves legacy serialized bodies and all identity/incarnation/auth fences. Current actual HTTP composition, protocol, raw-manifest, gzip/Vary and bounds regressions execute these exact source bytes. Stored cursor inputs, historical/unknown envelopes and original operation bytes are retained; SQL/native authority remains a separate full-CI gate.",
       "proofs": [
-        "hyperion-wire-20261206-attempt02"
+        "hyperion-wire-20261206-attempt04"
       ]
     },
     {
       "path": "apps/api/src/guarded-sync-upload-http.ts",
       "baselineSha256": "f502981e01d3e93861be69ffff0878a82cbd7164193caaee086209d87a493d58",
-      "currentSha256": "703ce71b74319e9e3f24abd557c70c909c4a9fab0a24a48a430b3d24a35e54dd",
+      "currentSha256": "0c8626f96d0d8f47145e09917bce2eef91e5bb0a81667324b9c60b8d44181c55",
       "review": "Explicit two-name transport compatibility preserves legacy serialized bodies and all identity/incarnation/auth fences. Current actual HTTP composition, protocol, raw-manifest, gzip/Vary and bounds regressions execute these exact source bytes. Stored cursor inputs, historical/unknown envelopes and original operation bytes are retained; SQL/native authority remains a separate full-CI gate.",
       "proofs": [
-        "hyperion-wire-20261206-attempt02"
+        "hyperion-wire-20261206-attempt04"
       ]
     },
     {
@@ -11403,7 +11413,7 @@
       "currentSha256": "f216028119a4fb018890b3b3ec073783fd0f03f2ed035aa13ba90b5384c17649",
       "review": "Explicit two-name transport compatibility preserves legacy serialized bodies and all identity/incarnation/auth fences. Current actual HTTP composition, protocol, raw-manifest, gzip/Vary and bounds regressions execute these exact source bytes. Stored cursor inputs, historical/unknown envelopes and original operation bytes are retained; SQL/native authority remains a separate full-CI gate.",
       "proofs": [
-        "hyperion-wire-20261206-attempt02"
+        "hyperion-wire-20261206-attempt04"
       ]
     },
     {
@@ -11485,7 +11495,7 @@
       "currentSha256": "aa89676ceba6b8adabcfc95157a6c885f38b172111901110904835bda636c7ea",
       "review": "Explicit two-name transport compatibility preserves legacy serialized bodies and all identity/incarnation/auth fences. Current actual HTTP composition, protocol, raw-manifest, gzip/Vary and bounds regressions execute these exact source bytes. Stored cursor inputs, historical/unknown envelopes and original operation bytes are retained; SQL/native authority remains a separate full-CI gate.",
       "proofs": [
-        "hyperion-wire-20261206-attempt02"
+        "hyperion-wire-20261206-attempt04"
       ]
     },
     {
@@ -11494,7 +11504,7 @@
       "currentSha256": "b89973d0c1188df23b05e030417ec3d152859bc699917f03b088c192bde1234d",
       "review": "Explicit two-name transport compatibility preserves legacy serialized bodies and all identity/incarnation/auth fences. Current actual HTTP composition, protocol, raw-manifest, gzip/Vary and bounds regressions execute these exact source bytes. Stored cursor inputs, historical/unknown envelopes and original operation bytes are retained; SQL/native authority remains a separate full-CI gate.",
       "proofs": [
-        "hyperion-wire-20261206-attempt02"
+        "hyperion-wire-20261206-attempt04"
       ]
     },
     {

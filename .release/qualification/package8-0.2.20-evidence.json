@@ -1,6 +1,6 @@
 {
   "schema": "saturn.reviewed-qualification-evidence.v1",
-  "at": "2026-12-06T18:09:22.576Z",
+  "at": "2026-12-06T18:16:10.142Z",
   "scope": "Reviewed QA attestations derived from retained raw artifacts and current scoped tests. Retained artifacts remain privately addressable by their original SHA256; these public records are not fabricated raw Vitest reports or fresh historical executions.",
   "impactFamilies": [
     {
@@ -49,7 +49,7 @@
         },
         {
           "path": "apps/api/src/guarded-sync-http.ts",
-          "sha256": "3f7bca1817e419b8cbbacd6a431b3c2e23a30c016a19cdcd530d155cee8a87a7"
+          "sha256": "7fc73a41f238d36bdc5dfd7db915033c62a75bd286bc26621ca665f4bd6d3f10"
         },
         {
           "path": "packages/file-core/src/catalog-stream-upload.ts",
@@ -229,15 +229,15 @@
         },
         {
           "path": "apps/api/src/guarded-sync-folder-http.ts",
-          "sha256": "9d9ece58c0a1a2c6991a70bad6275a35d7cf6dbb28a798e01c9ea997c7c79bda"
+          "sha256": "287933916dd9db16c61c5d7030f0adee98cf8864837665f8770b3ccb0cd8efa8"
         },
         {
           "path": "apps/api/src/guarded-sync-http.ts",
-          "sha256": "3f7bca1817e419b8cbbacd6a431b3c2e23a30c016a19cdcd530d155cee8a87a7"
+          "sha256": "7fc73a41f238d36bdc5dfd7db915033c62a75bd286bc26621ca665f4bd6d3f10"
         },
         {
           "path": "apps/api/src/guarded-sync-mutation-http.ts",
-          "sha256": "a501c985724e3001573f5ad76b121f90b2d17432ddfa6cc358fe0d29bd03b878"
+          "sha256": "bb3e26fe01601261b9987fc511bb6c6b0800ddadaada20b4864a32d83836055a"
         },
         {
           "path": "apps/api/src/guarded-sync-runtime-http.ts",
@@ -245,15 +245,15 @@
         },
         {
           "path": "apps/api/src/guarded-sync-small-batch-http.ts",
-          "sha256": "51eecfe2411e0f6b5753021418a6d57221ccb0dca5dcd943a35ac8c6ebb7f798"
+          "sha256": "b621ef0b6d597061c99558514def47087b72e978e4275bfe4c6fd9975873d014"
         },
         {
           "path": "apps/api/src/guarded-sync-stream-http.ts",
-          "sha256": "fe28eb7ed8a64861e05d4f1ce7f85cee1c266db732e5d9cb6a9df4131d8d7626"
+          "sha256": "9ec6a19346e1f20720a05ac83f6f049891c1a2f10c9d6494ba951c2a6f47e59e"
         },
         {
           "path": "apps/api/src/guarded-sync-upload-http.ts",
-          "sha256": "703ce71b74319e9e3f24abd557c70c909c4a9fab0a24a48a430b3d24a35e54dd"
+          "sha256": "0c8626f96d0d8f47145e09917bce2eef91e5bb0a81667324b9c60b8d44181c55"
         },
         {
           "path": "apps/api/src/guarded-sync-wire-name.ts",
@@ -2591,10 +2591,10 @@
     },
     {
       "schema": "saturn.runtime-scope-execution.v1",
-      "id": "hyperion-wire-20261206-attempt02",
-      "sourceRevision": "1b4f809dcda5c096a7d62f63c1589991a7426fe6",
-      "startedAt": "2026-12-06T18:05:53.294Z",
-      "finishedAt": "2026-12-06T18:05:54.602Z",
+      "id": "hyperion-wire-20261206-attempt04",
+      "sourceRevision": "82f41eab049a14220662f18c373e8f2a84787274",
+      "startedAt": "2026-12-06T18:14:56.008Z",
+      "finishedAt": "2026-12-06T18:14:57.346Z",
       "actualExit": 0,
       "joined": true,
       "executedSourceInputs": [
@@ -2612,27 +2612,27 @@
         },
         {
           "path": "apps/api/src/guarded-sync-http.ts",
-          "sha256": "3f7bca1817e419b8cbbacd6a431b3c2e23a30c016a19cdcd530d155cee8a87a7"
+          "sha256": "7fc73a41f238d36bdc5dfd7db915033c62a75bd286bc26621ca665f4bd6d3f10"
         },
         {
           "path": "apps/api/src/guarded-sync-folder-http.ts",
-          "sha256": "9d9ece58c0a1a2c6991a70bad6275a35d7cf6dbb28a798e01c9ea997c7c79bda"
+          "sha256": "287933916dd9db16c61c5d7030f0adee98cf8864837665f8770b3ccb0cd8efa8"
         },
         {
           "path": "apps/api/src/guarded-sync-upload-http.ts",
-          "sha256": "703ce71b74319e9e3f24abd557c70c909c4a9fab0a24a48a430b3d24a35e54dd"
+          "sha256": "0c8626f96d0d8f47145e09917bce2eef91e5bb0a81667324b9c60b8d44181c55"
         },
         {
           "path": "apps/api/src/guarded-sync-stream-http.ts",
-          "sha256": "fe28eb7ed8a64861e05d4f1ce7f85cee1c266db732e5d9cb6a9df4131d8d7626"
+          "sha256": "9ec6a19346e1f20720a05ac83f6f049891c1a2f10c9d6494ba951c2a6f47e59e"
         },
         {
           "path": "apps/api/src/guarded-sync-mutation-http.ts",
-          "sha256": "a501c985724e3001573f5ad76b121f90b2d17432ddfa6cc358fe0d29bd03b878"
+          "sha256": "bb3e26fe01601261b9987fc511bb6c6b0800ddadaada20b4864a32d83836055a"
         },
         {
           "path": "apps/api/src/guarded-sync-small-batch-http.ts",
-          "sha256": "51eecfe2411e0f6b5753021418a6d57221ccb0dca5dcd943a35ac8c6ebb7f798"
+          "sha256": "b621ef0b6d597061c99558514def47087b72e978e4275bfe4c6fd9975873d014"
         },
         {
           "path": "packages/contracts/src/sync-protocol.ts",
@@ -2677,8 +2677,8 @@
       ],
       "reports": [
         {
-          "path": ".release/qualification/hyperion-0.2.20/api-contract-execution02.json",
-          "sha256": "c569984ddf62d3fcd1a6a0541bb4c542a28537e17b46ec9528581d0af77df7ac",
+          "path": ".release/qualification/hyperion-0.2.20/api-contract-execution04.json",
+          "sha256": "9f3e2ee68f615f270f2a78b9a3be3582a21db931544b176536431b1da499cc1e",
           "assertions": [
             "registers both probes, preserves opt-out, authentication and qualification errors",
             "advertises no authority during an owned publication and keeps real reconciliation failures closed",
