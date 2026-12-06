@@ -97,7 +97,11 @@ LABORATORY_PEPPER_FILE=/run/fixture/lab
 STORAGE_BACKEND=local
 STORAGE_LOCAL_ROOT=/fixture-store
 STORAGE_LOCAL_CUSTODY_FILE=/run/fixture/custody.json
-STORAGE_RUNTIME_CONFIG_DIR=/runtime-store
+STORAGE_RUNTIME_CONFIG_DIR=/runtime-store/storage-config
+RECOVERY_SPOOL_DIR=/runtime-store/recovery-spool
+RECOVERY_ARCHIVE_DIR=/runtime-store/recovery-archives
+ARCHIVE_SPOOL_DIR=/runtime-store/archive-spool
+DROP_BUFFER_DIRECTORY=/runtime-store/drop-buffer
 EOF
 sudo chown -R 1000:1000 "$work/secrets" "$work/data" "$work/store" "$work/runtime"
 saturn_options=(--network "$network" --env-file "$work/saturn.env" -v "$work/secrets:/run/fixture:ro" -v "$work/store:/fixture-store" -v "$work/runtime:/runtime-store")
