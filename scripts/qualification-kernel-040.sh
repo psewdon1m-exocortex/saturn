@@ -76,11 +76,11 @@ chmod 700 "$work/secrets"
 chmod 600 "$work/secrets/"*
 docker run -d --name "$db" --network "$network" -e POSTGRES_USER=vault -e POSTGRES_DB=vault \
   -e POSTGRES_PASSWORD_FILE=/run/postgres-password -v "$work/secrets/database:/run/postgres-password:ro" postgres:16-alpine >/dev/null
-for attempt in $(seq 1 30); do
-  if docker exec "$db" pg_isready -U vault >/dev/null; then break; fi
+for attempt in $(seq 1 60); do
+  if docker exec "$db" pg_isready -h 127.0.0.1 -U vault >/dev/null; then break; fi
   sleep 1
 done
-docker exec "$db" pg_isready -U vault
+docker exec "$db" pg_isready -h 127.0.0.1 -U vault
 cat > "$work/saturn.env" <<EOF
 NODE_ENV=production
 PUBLIC_ORIGIN=https://127.0.0.1:9443
