@@ -122,6 +122,7 @@ jobs:
       - name: Test the exact candidate image digests
         shell: bash
         env:
+          RELEASE_VERSION: ${{ steps.identity.outputs.version }}
           VAULT_STAGE13_APP_IMAGE: ${{ steps.identity.outputs.image_root }}/saturn-app@${{ steps.app.outputs.digest }}
           VAULT_STAGE13_WEB_IMAGE: ${{ steps.identity.outputs.image_root }}/saturn-web@${{ steps.web.outputs.digest }}
           VAULT_STAGE13_SOURCE_REVISION: ${{ github.sha }}
@@ -130,7 +131,7 @@ jobs:
           docker pull "$VAULT_STAGE13_WEB_IMAGE"
           python3 scripts/known-problems-gate.py \
             --record stage13 \
-            --command bash -lc 'VAULT_STAGE13_PREBUILT=true pnpm verify:stage:13 && node scripts/ci-workspace-release-qualification.mjs artifacts/verification/stage-13-production-hardening.json .release/qualification/package8.json artifacts/verification/release-qualification.json'
+            --command bash -lc 'VAULT_STAGE13_PREBUILT=true pnpm verify:stage:13 && node scripts/ci-workspace-release-qualification.mjs artifacts/verification/stage-13-production-hardening.json ".release/qualification/package8-${RELEASE_VERSION}.json" artifacts/verification/release-qualification.json'
       - name: Qualify every pre-signing Part 12 check
         run: python3 scripts/known-problems-gate.py --phase pre-signing
       - name: Build signed release bundle

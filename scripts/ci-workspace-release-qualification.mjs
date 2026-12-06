@@ -7,7 +7,6 @@ import {fileURLToPath,pathToFileURL} from 'node:url';
 
 const manifestPath='.release/qualification/package8.json';
 const evidencePath='.release/qualification/package8-evidence.json';
-const excluded=new Set([manifestPath,evidencePath]);
 const baseline='f17f7ef31e9a8a4aa4402b76fbc2c16764aa5340';
 const provider='309e4fcef44a912fda720840d750b3e50c745a41c195d3f3edfbe82616534446';
 const waived='30356fbb9dde97e09c43c3a789bf16fbbdb7e23ad2a5d42164c921035f694884';
@@ -22,11 +21,21 @@ export function runtimeInput(n){
   return n.startsWith('packages/database/migrations/')||n.startsWith('infra/production/')||['scripts/registered-worker-parent.mjs','scripts/supervise-docker-cohort.mjs'].includes(n);
 }
 
+function runtimeBaselinePath(name, tracked) {
+  if (name !== 'apps/api/src/servitor.controller.ts') return name;
+  const formerName = 'apps/api/src/updater.controller.ts';
+  assert(!tracked.includes(formerName), 'Servitor must replace the reviewed Updater controller');
+  return formerName;
+}
+
 /** A reviewed retained qualification is separate from execution accounting.
  * This never changes ordinary NOT_RUN, fullCiAccepted or readyToDeploy.
  * All pending identities must have explicit source-bound evidence/disposition;
  * there is no general skip list, unknown waiver, or ordinary-success fallback. */
 export function requireReleaseQualification(report,manifest,evidence,inputs){
+  const reviewManifest = inputs.manifestPath ?? manifestPath;
+  const reviewEvidence = inputs.evidencePath ?? evidencePath;
+  const excluded = new Set([reviewManifest, reviewEvidence]);
   same(report.schema,'vault.stage-verification.v1');same(report.stage,13);same(report.executionScope,'FULL');
   for(const key of ['success','checksComplete','qualityAccepted','ordinaryCiAccepted','runtimeChecksPassed'])same(report[key],true);
   same(report.exitCode,0);same(report.closure?.status,'CLOSED');same(report.candidateRevision,inputs.revision);same(report.version,inputs.version);
@@ -37,8 +46,8 @@ export function requireReleaseQualification(report,manifest,evidence,inputs){
   const reviewedRuntime=manifest.schema==='saturn.release-qualification.v2';
   same(manifest.runtimeBaseline,baseline);
   same(manifest.version,inputs.version);same(manifest.ordinaryCasesAtReview,accounting.counts.total);
-  assert(inputs.files.includes(manifestPath)&&inputs.files.includes(evidencePath),'Reviewed qualification must be tracked');
-  same(manifest,JSON.parse(inputs.bytes(manifestPath)));
+  assert(inputs.files.includes(reviewManifest)&&inputs.files.includes(reviewEvidence),'Reviewed qualification must be tracked');
+  same(manifest,JSON.parse(inputs.bytes(reviewManifest)));
   const tracked=inputs.files.filter(n=>!excluded.has(n)).sort();assert(new Set(tracked).size===tracked.length);
   assert(manifest.sourceFiles.every(r=>safe(r.path)),'Unsafe source binding');
   same(manifest.sourceFiles.map(r=>r.path).sort(),tracked);
@@ -47,7 +56,7 @@ export function requireReleaseQualification(report,manifest,evidence,inputs){
     assert(!bound.has(row.path),'Duplicate source binding');const bytes=inputs.bytes(row.path);
     same(bytes.length,row.bytes);same(digest(bytes),row.sha256);bound.set(row.path,row);
   }
-  same(manifest.evidence.path,evidencePath);const publicBytes=inputs.bytes(evidencePath);
+  same(manifest.evidence.path,reviewEvidence);const publicBytes=inputs.bytes(reviewEvidence);
   same(publicBytes.length,manifest.evidence.bytes);same(digest(publicBytes),manifest.evidence.sha256);
   same(evidence,JSON.parse(publicBytes));
   same(evidence.schema,'saturn.reviewed-qualification-evidence.v1');
@@ -92,7 +101,9 @@ export function requireReleaseQualification(report,manifest,evidence,inputs){
   }
   let changedRuntime=0;
   for(const row of manifest.runtimeInputs){
-    const actual=inputs.bytes(row.path),old=inputs.baselineBytes(row.path);
+    const historicalPath = runtimeBaselinePath(row.path, tracked);
+    same(row.baselinePath ?? row.path, historicalPath);
+    const actual=inputs.bytes(row.path),old=inputs.baselineBytes(historicalPath);
     same(digest(old),row.baselineSha256);same(digest(actual),row.currentSha256);
     if(canonical(actual).equals(canonical(old))){assert(!runtimeReviews.has(row.path),'Unchanged runtime incorrectly labeled changed');continue;}
     assert(reviewedRuntime,'Functional runtime change requires a new source-bound qualification');
@@ -162,18 +173,26 @@ export function requireReleaseQualification(report,manifest,evidence,inputs){
 if(process.argv[1]&&import.meta.url===pathToFileURL(path.resolve(process.argv[1])).href){
   assert.equal(process.argv.length,5,'Use <stage13-report.json> <reviewed-manifest.json> <output.json>');
   const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
-  same(path.resolve(process.argv[3]),path.join(root,manifestPath));
   const git=args=>{const result=spawnSync('git',args,{cwd:root,encoding:'utf8',maxBuffer:64*1024*1024,windowsHide:true});same(result.status,0);return result.stdout;};
   const files=git(['ls-files','-z']).split('\0').filter(Boolean),revision=git(['rev-parse','HEAD']).trim();
   if(process.env.GITHUB_SHA)same(process.env.GITHUB_SHA,revision);
   const bytes=n=>{assert(safe(n));const absolute=path.join(root,n);assert(fs.lstatSync(absolute).isFile(),'Source must be an ordinary tracked file');return fs.readFileSync(absolute);};
-  const manifest=JSON.parse(bytes(manifestPath)),product=files.filter(n=>!excluded.has(n)&&runtimeInput(n)).sort();
+  const version = JSON.parse(bytes('package.json')).version;
+  assert(/^\d+\.\d+\.\d+$/.test(version),'Invalid qualification version');
+  const currentManifestPath = `.release/qualification/package8-${version}.json`;
+  const currentEvidencePath = `.release/qualification/package8-${version}-evidence.json`;
+  const legacy = version === '0.2.17' || version === '0.2.18';
+  const reviewManifest = legacy ? manifestPath : currentManifestPath;
+  const reviewEvidence = legacy ? evidencePath : currentEvidencePath;
+  same(path.resolve(process.argv[3]),path.join(root,reviewManifest));
+  const manifest=JSON.parse(bytes(reviewManifest));
+  const product=files.filter(runtimeInput).sort().map(n=>runtimeBaselinePath(n, files));
   const raw=spawnSync('git',['cat-file','--batch'],{cwd:root,input:product.map(n=>baseline+':'+n+'\n').join(''),maxBuffer:64*1024*1024,windowsHide:true});same(raw.status,0);
   const historical=new Map();let offset=0;
   for(const name of product){const end=raw.stdout.indexOf(10,offset);assert(end>=0);const header=raw.stdout.subarray(offset,end).toString().split(' ');same(header[1],'blob');const length=Number(header[2]);assert(Number.isSafeInteger(length)&&length>=0);historical.set(name,raw.stdout.subarray(end+1,end+1+length));offset=end+length+2;}
   same(offset,raw.stdout.length);
   const report=JSON.parse(fs.readFileSync(process.argv[2],'utf8'));
-  const result=requireReleaseQualification(report,manifest,JSON.parse(bytes(evidencePath)),{files,revision,version:JSON.parse(bytes('package.json')).version,bytes,baselineBytes:n=>{assert(historical.has(n));return historical.get(n);}});
+  const result=requireReleaseQualification(report,manifest,JSON.parse(bytes(reviewEvidence)),{files,revision,version,bytes,manifestPath:reviewManifest,evidencePath:reviewEvidence,baselineBytes:n=>{assert(historical.has(n));return historical.get(n);}});
   fs.writeFileSync(process.argv[4],JSON.stringify(result,null,2)+'\n',{flag:'wx',mode:0o600});
   console.log(JSON.stringify({status:result.status,sourceRevision:result.sourceRevision,ordinaryCounts:result.ordinaryCounts,dispositionCounts:result.dispositionCounts,ordinaryNOTRUNPromotedToPASS:0}));
 }

@@ -80,6 +80,15 @@ test('N14 real two-hop current-template ingress and committed mutation is never 
         assert.ok(last.authorization); assert.equal(last.condition, '"expected"'); assert.equal(last.offset, '17'); assert.equal(last.encoding, 'identity');
       }
     }
+    for (const prefix of ['/api/v1/neptune/agent', '/api/v1/servitor/backup-agent']) {
+      const path = `${prefix}/check-in`;
+      const body = Buffer.from('fixture backup agent check-in');
+      assert.equal((await request(path, 'POST', body)).status, 200);
+      const last = seen.at(-1);
+      assert.equal(last.path, path);
+      assert.equal(last.hash, createHash('sha256').update(body).digest('hex'));
+      assert.ok(last.authorization);
+    }
     for (const status of [401, 403, 407, 409, 429, 503]) {
       const response = await request(`/sync/v1/error?status=${status}`);
       assert.equal(response.status, status); assert.deepEqual(JSON.parse(response.body), { code: 'fixture', bytes: 0 }); assert.equal(response.headers['retry-after'], '2');

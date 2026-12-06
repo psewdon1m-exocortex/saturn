@@ -9,8 +9,7 @@ const hash=b=>createHash('sha256').update(b).digest('hex');
 const json=v=>Buffer.from(JSON.stringify(v));
 const baseline='f17f7ef31e9a8a4aa4402b76fbc2c16764aa5340';
 const qa='.release/qualification/package8.json',qe='.release/qualification/package8-evidence.json';
-function fixture(file='apps/api/src/unit-fixture.test.ts',name='unit verifier assertion'){
-  const runtime='packages/example/src/index.ts';
+function fixture(file='apps/api/src/unit-fixture.test.ts',name='unit verifier assertion',runtime='packages/example/src/index.ts'){
   const data=new Map([[runtime,Buffer.from('export const answer=42;\n')],[file,Buffer.from('// unit fixture\n')],['package.json',json({version:'0.2.17'})]]);
   const historical=new Map([[runtime,Buffer.from('export const answer=42;\n\n')]]);
   const c={file,name,occurrence:0,status:'pending',execution:'NOT_RUN',pass:false,sourceSha256:hash(data.get(file))};c.id=hash(c.file+'\n'+c.name+'\n0');
@@ -85,8 +84,8 @@ test('historical scoped predicates retain limitations and cannot absorb another 
   const other=fixture('apps/api/src/small-batch-registry.integration.test.ts','a different predicate');other.manifest.cases[0].disposition='RETAINED_SCOPED_PREDICATES';Object.assign(other.proof,f.proof,{numericExitInferred:false});other.refresh();assert.throws(other.run);
 });
 
-function changedRuntimeFixture(){
-  const f=fixture(),report='.release/qualification/unit-runtime-report.json';
+function changedRuntimeFixture(runtime){
+  const f=fixture(undefined,undefined,runtime),report='.release/qualification/unit-runtime-report.json';
   f.data.set(f.runtime,Buffer.from('export const answer=43;\n'));
   f.evidence.impactFamilies[0].sourceFiles[0].sha256=hash(f.data.get(f.runtime));
   f.manifest.schema='saturn.release-qualification.v2';
@@ -105,6 +104,20 @@ test('v2 explicitly qualifies changed runtime while preserving retained NOT_RUN 
   const f=changedRuntimeFixture(),before=JSON.stringify(f.report),result=f.run();
   assert.equal(result.reviewedRuntimeChanges,1);assert.equal(result.ordinaryNOTRUNPromotedToPASS,0);
   assert.equal(result.readyToDeploy,false);assert.equal(JSON.stringify(f.report),before);
+});
+
+test('the renamed Servitor controller must bind the original Updater runtime at the retained baseline',()=>{
+  const current='apps/api/src/servitor.controller.ts';
+  const previous='apps/api/src/updater.controller.ts';
+  const f=changedRuntimeFixture(current);
+  f.historical.set(previous,f.historical.get(current));
+  assert.throws(f.run);
+  f.manifest.runtimeInputs[0].baselinePath=previous;
+  f.data.set(qa,json(f.manifest));
+  assert.equal(f.run().reviewedRuntimeChanges,1);
+  f.data.set(previous,f.historical.get(previous));
+  f.refresh();
+  assert.throws(f.run);
 });
 test('v2 rejects absent, stale, duplicate and unrelated runtime change reviews',()=>{
   for(const mutate of [f=>f.manifest.runtimeChangeReviews=[],f=>f.review.baselineSha256='0'.repeat(64),

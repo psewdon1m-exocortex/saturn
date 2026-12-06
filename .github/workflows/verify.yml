@@ -23,6 +23,41 @@ permissions:
   contents: read
 
 jobs:
+  servitor-transition:
+    name: Servitor backup transition
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "24"
+      - name: Verify existing and canonical backup paths with isolated ingress
+        shell: bash
+        run: |
+          set -euo pipefail
+          corepack enable
+          corepack prepare pnpm@11.24.0 --activate
+          pnpm install --frozen-lockfile
+          directory="$RUNNER_TEMP/network-targeted-validation-servitor-$GITHUB_RUN_ID"
+          image='nginx@sha256:9dd288848f4495869f76676e419ae2d767ca99fece2ec37ec0261f9fdaab5204'
+          docker pull "$image"
+          mkdir -p "$directory" "$RUNNER_TEMP/servitor-transition-evidence"
+          printf '{"directory":"%s","runId":"network-servitor-%s-%s","image":"%s"}\n' \
+            "$directory" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$image" > "$directory/fixture.json"
+          pnpm --filter @saturn/api exec vitest run src/servitor.controller.test.ts \
+            --reporter=json --outputFile "$RUNNER_TEMP/servitor-transition-evidence/controllers.json"
+          INCREMENTAL_INGRESS_MANIFEST="$directory/fixture.json" pnpm --filter @saturn/api exec vitest run \
+            src/update-ingress-release.integration.test.ts \
+            --reporter=json --outputFile "$RUNNER_TEMP/servitor-transition-evidence/ingress.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: saturn-servitor-transition-${{ github.sha }}
+          path: ${{ runner.temp }}/servitor-transition-evidence/
+          if-no-files-found: error
+          retention-days: 14
+
   consumers:
     name: Qualified Settings consumers
     if: ${{ inputs.volt-ref != '' && inputs.mastermind-ref != '' }}
@@ -128,7 +163,7 @@ jobs:
 
   pre-push-gate:
     name: Pre-push gate
-    needs: [verify, postgres]
+    needs: [verify, postgres, servitor-transition]
     if: ${{ always() }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
@@ -141,7 +176,7 @@ jobs:
           GATE_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: >-
           python3 scripts/pre-push-gate.py
-          --upstream-result "${{ needs.verify.result == 'success' && needs.postgres.result == 'success' && 'success' || 'failure' }}"
+          --upstream-result "${{ needs.verify.result == 'success' && needs.postgres.result == 'success' && needs.servitor-transition.result == 'success' && 'success' || 'failure' }}"
           --report .pre-push-gate-report.json
       - name: Preserve gate report
         if: ${{ always() }}
