@@ -41,15 +41,17 @@ jobs:
           pnpm install --frozen-lockfile
           directory="$RUNNER_TEMP/network-targeted-validation-servitor-$GITHUB_RUN_ID"
           image='nginx@sha256:9dd288848f4495869f76676e419ae2d767ca99fece2ec37ec0261f9fdaab5204'
+          version='nginx/1.29.4'
           docker pull "$image"
           mkdir -p "$directory" "$RUNNER_TEMP/servitor-transition-evidence"
-          printf '{"directory":"%s","runId":"network-servitor-%s-%s","image":"%s"}\n' \
-            "$directory" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$image" > "$directory/fixture.json"
+          printf '{"directory":"%s","runId":"network-servitor-%s-%s","image":"%s","version":"%s"}\n' \
+            "$directory" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$image" "$version" > "$directory/fixture.json"
           pnpm --filter @saturn/api exec vitest run src/servitor.controller.test.ts \
             --reporter=json --outputFile "$RUNNER_TEMP/servitor-transition-evidence/controllers.json"
           INCREMENTAL_INGRESS_MANIFEST="$directory/fixture.json" pnpm --filter @saturn/api exec vitest run \
             src/update-ingress-release.integration.test.ts \
             --reporter=json --outputFile "$RUNNER_TEMP/servitor-transition-evidence/ingress.json"
+          cp "$directory/trace.json" "$RUNNER_TEMP/servitor-transition-evidence/ingress-trace.json"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: always()
         with:
