@@ -99,3 +99,14 @@ it("rechecks the uncompressed byte limit after the longer alias is applied", asy
     expect(response.statusCode).toBe(413); expect(response.json()).toEqual({ code: "page_limit" });
   } finally { await app.close(); }
 });
+
+it("does not project a historical top-level binding or an unknown future envelope", async () => {
+  const app = Fastify();
+  const binding = { protocol: "neptune-sync/1", descriptor_schema: "saturn.current-namespace.v1", server_identity: "s", root_id: "r", server_epoch: "e", policy_version: "1", binding_version: "v" };
+  const historical = { schema: "saturn.historical-operation.v1", binding, receipt: "immutable" };
+  await app.register(async child => { guardedSyncWireName(child); child.get("/historical", async () => historical); });
+  try {
+    const result = await app.inject({ url: "/historical", headers: { "x-exocortex-sync-protocol": "hyperion-sync/1" } });
+    expect(result.statusCode).toBe(200); expect(result.body).toBe(JSON.stringify(historical));
+  } finally { await app.close(); }
+});

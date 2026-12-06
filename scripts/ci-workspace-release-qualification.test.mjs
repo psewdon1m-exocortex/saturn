@@ -143,3 +143,24 @@ test('v2 cannot silently absorb an additional functional runtime change',()=>{
   f.manifest.runtimeInputs.push({path:other,baselineSha256:hash(f.historical.get(other)),currentSha256:hash(f.data.get(other))});f.data.set(qa,json(f.manifest));
   assert.throws(f.run);
 });
+
+test('a new runtime file requires proven baseline absence and the same exact current execution review',()=>{
+  const f=changedRuntimeFixture();
+  f.historical.delete(f.runtime);
+  Object.assign(f.manifest.runtimeInputs[0],{baselineStatus:'ABSENT',baselineSha256:null});
+  f.review.baselineSha256=null;
+  f.data.set(qa,json(f.manifest));
+  assert.equal(f.run().reviewedRuntimeChanges,1);
+  assert.equal(f.run().ordinaryNOTRUNPromotedToPASS,0);
+  f.proof.executedSourceInputs=f.proof.executedSourceInputs.filter(row=>row.path!==f.runtime);
+  f.data.set(qe,json(f.evidence));f.manifest.evidence={path:qe,bytes:f.data.get(qe).length,sha256:hash(f.data.get(qe))};f.data.set(qa,json(f.manifest));
+  assert.throws(f.run);
+});
+
+test('baseline absence cannot conceal existing bytes or an unreviewed new file',()=>{
+  const existing=changedRuntimeFixture();
+  Object.assign(existing.manifest.runtimeInputs[0],{baselineStatus:'ABSENT',baselineSha256:null});existing.review.baselineSha256=null;
+  existing.data.set(qa,json(existing.manifest));assert.throws(existing.run);
+  const missing=changedRuntimeFixture();missing.historical.delete(missing.runtime);assert.throws(missing.run);
+  const unknown=changedRuntimeFixture();unknown.manifest.runtimeInputs[0].baselineStatus='IGNORE';unknown.data.set(qa,json(unknown.manifest));assert.throws(unknown.run);
+});

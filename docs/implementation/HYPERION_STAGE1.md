@@ -14,7 +14,8 @@ unchanged. The runtime continues to construct its internal legacy binding.
 representation. Without that header, or with `neptune-sync/1`, serialized JSON
 is returned unchanged. An unknown header is a 400, not an authentication fallback.
 The adapter projects only a recognized seven-field top-level binding and/or the
-top-level `binding` object in successful JSON metadata. It does not recursively
+top-level `binding` object of an explicitly known capabilities schema. Unknown
+envelopes and historical outcomes keep their original bytes. It does not recursively
 rewrite receipts, strings, names, binary streams or opaque signed cursors.
 Projection precedes gzip, preserves both Vary dimensions, is no-store and
 rechecks the uncompressed 4 MiB limit after the longer label is applied.

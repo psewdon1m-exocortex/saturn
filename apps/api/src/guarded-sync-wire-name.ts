@@ -9,6 +9,9 @@ export function mergeVary(current: string | number | string[] | undefined, value
   return values.join(", ");
 }
 const fields = ["server_identity", "root_id", "server_epoch", "policy_version", "binding_version"];
+const capabilitySchemas = new Set(["saturn.sync-capabilities.v1", "saturn.small-file-batch-capabilities.v1",
+  "saturn.small-execution-job-capabilities.v1", "saturn.small-execution-job-pipeline-capabilities.v1",
+  "saturn.small-execution-job-single-request-capabilities.v1"]);
 function projectBinding(value: unknown): boolean {
   if (!value || typeof value !== "object" || Array.isArray(value)) return false;
   const row = value as Record<string, unknown>;
@@ -40,8 +43,8 @@ export function guardedSyncWireName(app: FastifyInstance): void {
     const parsed = parseSyncJson(bytes);
     if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return payload;
     const row = parsed as Record<string, unknown>;
-    const changed = projectBinding(row);
-    const nestedChanged = projectBinding(row.binding);
+    const changed = row.schema === undefined && projectBinding(row);
+    const nestedChanged = typeof row.schema === "string" && capabilitySchemas.has(row.schema) && projectBinding(row.binding);
     if (!changed && !nestedChanged) return payload;
     const projected = Buffer.from(JSON.stringify(row));
     reply.removeHeader("Content-Length");

@@ -104,8 +104,12 @@ export function requireReleaseQualification(report,manifest,evidence,inputs){
     const historicalPath = runtimeBaselinePath(row.path, tracked);
     same(row.baselinePath ?? row.path, historicalPath);
     const actual=inputs.bytes(row.path),old=inputs.baselineBytes(historicalPath);
-    same(digest(old),row.baselineSha256);same(digest(actual),row.currentSha256);
-    if(canonical(actual).equals(canonical(old))){assert(!runtimeReviews.has(row.path),'Unchanged runtime incorrectly labeled changed');continue;}
+    const added=row.baselineStatus==='ABSENT';
+    assert(row.baselineStatus===undefined||added,'Unknown runtime baseline status');
+    if(added){assert(old===undefined,'An existing baseline cannot be declared absent');same(row.baselineSha256,null);}
+    else{assert(old!==undefined,'A new runtime input needs explicit ABSENT baseline review');same(digest(old),row.baselineSha256);}
+    same(digest(actual),row.currentSha256);
+    if(!added&&canonical(actual).equals(canonical(old))){assert(!runtimeReviews.has(row.path),'Unchanged runtime incorrectly labeled changed');continue;}
     assert(reviewedRuntime,'Functional runtime change requires a new source-bound qualification');
     const review=runtimeReviews.get(row.path);assert(review,'Unreviewed functional runtime change: '+row.path);
     same(review.baselineSha256,row.baselineSha256);same(review.currentSha256,row.currentSha256);changedRuntime++;
@@ -189,7 +193,11 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(path.resolve(process.argv[1]
   const product=files.filter(runtimeInput).sort().map(n=>runtimeBaselinePath(n, files));
   const raw=spawnSync('git',['cat-file','--batch'],{cwd:root,input:product.map(n=>baseline+':'+n+'\n').join(''),maxBuffer:64*1024*1024,windowsHide:true});same(raw.status,0);
   const historical=new Map();let offset=0;
-  for(const name of product){const end=raw.stdout.indexOf(10,offset);assert(end>=0);const header=raw.stdout.subarray(offset,end).toString().split(' ');same(header[1],'blob');const length=Number(header[2]);assert(Number.isSafeInteger(length)&&length>=0);historical.set(name,raw.stdout.subarray(end+1,end+1+length));offset=end+length+2;}
+  for(const name of product){
+    const end=raw.stdout.indexOf(10,offset);assert(end>=0);const line=raw.stdout.subarray(offset,end).toString();
+    if(line===baseline+':'+name+' missing'){historical.set(name,undefined);offset=end+1;continue;}
+    const header=line.split(' ');same(header[1],'blob');const length=Number(header[2]);assert(Number.isSafeInteger(length)&&length>=0);historical.set(name,raw.stdout.subarray(end+1,end+1+length));offset=end+length+2;
+  }
   same(offset,raw.stdout.length);
   const report=JSON.parse(fs.readFileSync(process.argv[2],'utf8'));
   const result=requireReleaseQualification(report,manifest,JSON.parse(bytes(reviewEvidence)),{files,revision,version,bytes,manifestPath:reviewManifest,evidencePath:reviewEvidence,baselineBytes:n=>{assert(historical.has(n));return historical.get(n);}});
