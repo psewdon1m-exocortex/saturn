@@ -3,8 +3,8 @@ import { HYPERION_SYNC_PROTOCOL, SYNC_PROTOCOL, SYNC_DESCRIPTOR_SCHEMA, SYNC_MAX
   isSyncProtocol, parseSyncJson } from "../../../packages/contracts/src/sync-protocol.js";
 
 export const SYNC_PROTOCOL_HEADER = "x-exocortex-sync-protocol";
-export function mergeVary(current: unknown, value: string): string {
-  const values = String(current ?? "").split(",").map(part => part.trim()).filter(Boolean);
+export function mergeVary(current: string | number | string[] | undefined, value: string): string {
+  const values = (Array.isArray(current) ? current.join(",") : String(current ?? "")).split(",").map(part => part.trim()).filter(Boolean);
   if (!values.some(part => part.toLowerCase() === value.toLowerCase())) values.push(value);
   return values.join(", ");
 }

@@ -79,7 +79,8 @@ it("projects before gzip and preserves both Vary dimensions", async () => {
   try {
     const response = await app.inject({ url: "/metadata", headers: { "x-exocortex-sync-protocol": "hyperion-sync/1", "accept-encoding": "gzip" } });
     expect(response.statusCode).toBe(200); expect(response.headers["content-encoding"]).toBe("gzip");
-    expect(JSON.parse(gunzipSync(response.rawPayload).toString()).protocol).toBe("hyperion-sync/1");
+    const decoded: unknown = JSON.parse(gunzipSync(response.rawPayload).toString());
+    expect(decoded).toHaveProperty("protocol", "hyperion-sync/1");
     expect(response.headers.vary).toContain("X-Exocortex-Sync-Protocol"); expect(response.headers.vary).toContain("Accept-Encoding");
   } finally { await app.close(); }
 });
