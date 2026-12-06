@@ -19,7 +19,7 @@
       "applicable": true,
       "evidence": [
         "DEPLOYMENT_READINESS.md",
-        "apps/api/src/updater.controller.ts",
+        "apps/api/src/servitor.controller.ts",
         "scripts/release-bundle.mjs"
       ]
     },

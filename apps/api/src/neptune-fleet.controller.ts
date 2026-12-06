@@ -27,7 +27,7 @@ const commandSchema = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("agent.update"), version: z.string().regex(/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/) }).strict(),
 ]);
 
-@Controller("neptune/agent")
+@Controller(["servitor/backup-agent", "neptune/agent"])
 @UseFilters(BackupApiExceptionFilter)
 export class NeptuneAgentController {
   constructor(@Inject(NeptuneFleetService) private readonly fleet: NeptuneFleetService) {}
@@ -65,7 +65,7 @@ export class NeptuneAgentController {
   }
 }
 
-@Controller("operator/neptune/agents")
+@Controller(["operator/servitor/backup-agents", "operator/neptune/agents"])
 @UseGuards(OwnerTokenGuard)
 @UseFilters(SaturnApiExceptionFilter)
 export class NeptuneFleetOwnerController {

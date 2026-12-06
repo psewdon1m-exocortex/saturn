@@ -64,16 +64,29 @@ function neptune(method: string, route: string, body?: JsonObject) {
   return unixJson(process.env.NEPTUNE_SOCKET_PATH?.trim() || "/run/neptune/neptuned.sock", "neptune.local", method, `/v1/projects/${encodeURIComponent(project)}${route}`, ["X-Neptune-Token", token], body);
 }
 
-export function updater(route: string, body: JsonObject, timeout?: number) {
-  return unixJson(process.env.UPDATER_SOCKET_PATH?.trim() || "/run/exocortex/updater.sock", "updater.local", "POST", route, ["X-Updater-Token", updaterToken()], body, timeout);
+export function servitorRequest(method: string, route: string, body?: JsonObject, timeout?: number) {
+  const socket = process.env.SERVITOR_SOCKET_PATH?.trim() || process.env.UPDATER_SOCKET_PATH?.trim() || "/run/exocortex/updater.sock";
+  const canonical = process.env.SERVITOR_BACKUP_ROUTES === "true";
+  return unixJson(socket, canonical ? "servitor.local" : "updater.local", method, route,
+    [canonical ? "X-Servitor-Token" : "X-Updater-Token", servitorToken()], body, timeout);
 }
-export function updaterToken(): string {
-  const filename = process.env.UPDATER_CONTROL_TOKEN_FILE;
+export function servitorHeadId() {
+  return process.env.SERVITOR_HEAD_ID?.trim() || process.env.UPDATER_HEAD_ID?.trim() || "saturn";
+}
+export function servitorToken(): string {
+  if (process.env.SERVITOR_CONTROL_TOKEN_FILE === undefined && process.env.SERVITOR_CONTROL_TOKEN !== undefined) {
+    return required("SERVITOR_CONTROL_TOKEN");
+  }
+  const filename = process.env.SERVITOR_CONTROL_TOKEN_FILE ?? process.env.UPDATER_CONTROL_TOKEN_FILE;
   if (filename === undefined) return required("UPDATER_CONTROL_TOKEN");
-  if (fs.statSync(filename).size > 8192) throw new Error("Invalid Updater credential file");
+  if (fs.statSync(filename).size > 8192) throw new Error("Invalid Servitor credential file");
   const token = fs.readFileSync(filename, "utf8").trim();
-  if (token.length < 32) throw new Error("Invalid Updater credential");
+  if (token.length < 32) throw new Error("Invalid Servitor credential");
   return token;
+}
+
+function backupComponentPath() {
+  return process.env.SERVITOR_BACKUP_ROUTES === "true" ? "/v1/components/servitor-backup" : "/v1/components/neptune-linux";
 }
 
 function neptuneHealth() {
@@ -112,7 +125,7 @@ export class NeptuneExportController {
   }
 }
 
-@Controller("operator/neptune")
+@Controller(["operator/servitor/backup", "operator/neptune"])
 @UseGuards(OwnerTokenGuard)
 @UseFilters(SaturnApiExceptionFilter)
 export class NeptuneOwnerController {
@@ -124,10 +137,7 @@ export class NeptuneOwnerController {
   @Get("initializations/:id")
   initialization(@Param("id") id: string) {
     if (!/^neptune-[0-9]+-[a-f0-9]{16}$/.test(id)) throw new Error("Invalid initialization job ID");
-    const headId = process.env.UPDATER_HEAD_ID?.trim() || "saturn";
-    return unixJson(process.env.UPDATER_SOCKET_PATH?.trim() || "/run/exocortex/updater.sock", "updater.local", "GET",
-      `/v1/components/neptune-linux/initializations/${encodeURIComponent(id)}?head_id=${encodeURIComponent(headId)}`,
-      ["X-Updater-Token", updaterToken()]);
+    return servitorRequest("GET", `${backupComponentPath()}/initializations/${encodeURIComponent(id)}?head_id=${encodeURIComponent(servitorHeadId())}`);
   }
   @Get("status") status() { return neptune("GET", "/status"); }
 
@@ -150,8 +160,8 @@ export class NeptuneOwnerController {
   @Post("initialize")
   async initialize(@Body() body: unknown) {
     const input = initializeSchema.parse(body);
-    return updater("/v1/components/neptune-linux/initialize", {
-      request_id: input.request_id ?? crypto.randomUUID(), head_id: process.env.UPDATER_HEAD_ID?.trim() || "saturn", project_id: "saturn",
+    return servitorRequest("POST", `${backupComponentPath()}/initialize`, {
+      request_id: input.request_id ?? crypto.randomUUID(), head_id: servitorHeadId(), project_id: "saturn",
       export_url: "http://127.0.0.1:3000/api/v1/internal/neptune/backup", enrollment_code: input.enrollment_code,
     });
   }
@@ -175,8 +185,8 @@ export class NeptuneOwnerController {
 
   @Post("unlink")
   async unlink() {
-    return updater("/v1/components/neptune-linux/unlink", {
-      request_id: crypto.randomUUID(), head_id: process.env.UPDATER_HEAD_ID?.trim() || "saturn", project_id: "saturn",
+    return servitorRequest("POST", `${backupComponentPath()}/unlink`, {
+      request_id: crypto.randomUUID(), head_id: servitorHeadId(), project_id: "saturn",
     });
   }
 

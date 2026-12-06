@@ -68,7 +68,7 @@ import {
 } from "./tokens.js";
 import { ArchiveController } from "./archive.controller.js";
 import { OperatorController } from "./operator.controller.js";
-import { UpdaterController } from "./updater.controller.js";
+import { ServitorController } from "./servitor.controller.js";
 import { TransferMonitorService } from "./transfer-monitor.service.js";
 import { TransferTaskController } from "./transfer-task.controller.js";
 import { MaintenanceBarrierInterceptor } from "./maintenance-barrier.interceptor.js";
@@ -89,7 +89,7 @@ import { GuardedRuntime } from "../../../packages/sync/src/guarded-runtime.js";
 const config = loadEnvironment();
 
 @Module({
-  controllers: [OwnerBrowserTreeController, DropBrowserTreeController, PlutoController, UpdaterController, HealthController, PublicReachabilityController, AuthController, OperatorController, TransferTaskController, ArchiveController, StorageConnectionController, RecoveryController, NeptuneExportController, NeptuneOwnerController, NeptuneAgentController, NeptuneFleetOwnerController, GryphonOwnerController, FileController, ActivityController, ProtectionController, DropController, GryphonController, ShareOwnerController, ResourceClassificationController, PublicShareController, DeviceController, DeviceEnrollmentController, DeviceSessionController, SyncClientController, SyncMetadataController, BackupOwnerController, BackupRestoreController, BackupEnrollmentController, BackupCapabilitiesController, BackupProducerController, LaboratoryClientController, LaboratoryAssetController, LaboratoryImportController, LaboratoryDeliveryController],
+  controllers: [OwnerBrowserTreeController, DropBrowserTreeController, PlutoController, ServitorController, HealthController, PublicReachabilityController, AuthController, OperatorController, TransferTaskController, ArchiveController, StorageConnectionController, RecoveryController, NeptuneExportController, NeptuneOwnerController, NeptuneAgentController, NeptuneFleetOwnerController, GryphonOwnerController, FileController, ActivityController, ProtectionController, DropController, GryphonController, ShareOwnerController, ResourceClassificationController, PublicShareController, DeviceController, DeviceEnrollmentController, DeviceSessionController, SyncClientController, SyncMetadataController, BackupOwnerController, BackupRestoreController, BackupEnrollmentController, BackupCapabilitiesController, BackupProducerController, LaboratoryClientController, LaboratoryAssetController, LaboratoryImportController, LaboratoryDeliveryController],
   providers: [
     // Enable only after the shared fenced runtime/0110 role contract is qualified.
     // Missing composition refuses admission; ordinary flat upload remains available.
