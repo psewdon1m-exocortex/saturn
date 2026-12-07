@@ -20,9 +20,9 @@ it("rejects scope injection and central schedule/run authoring", async () => {
   const controller = new NeptuneFleetOwnerController({} as NeptuneFleetService);
   expect(() => controller.schedule()).toThrow("owning service");
   expect(() => controller.command({ kind: "archive.run" })).toThrow("owning service");
-  expect(() => controller.command({ kind: "agent.update", version: "1.2.3" })).toThrow("updater tui");
-  expect(() => controller.flowCheck()).toThrow("updater tui");
-  expect(() => controller.install()).toThrow("updater tui");
+  expect(() => controller.command({ kind: "agent.update", version: "1.2.3" })).toThrow("servitor tui");
+  expect(() => controller.flowCheck()).toThrow("servitor tui");
+  expect(() => controller.install()).toThrow("servitor tui");
   expect(policyMutationSchema.parse({ kind: "schedule-all", enabled: true, intervalHours: 24,
     expectedRevision: 1, requestId: randomUUID() })).toMatchObject({ kind: "schedule-all", intervalHours: 24 });
   expect(() => policyMutationSchema.parse({ kind: "schedule-all", enabled: true, intervalHours: 169,
