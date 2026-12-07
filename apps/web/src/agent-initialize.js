@@ -30,13 +30,23 @@ export function openAgentInitialization(options) {
     form.append(label);
   }
   form.append(controls); content.append(summary, context, feedback, form, error); dialog.append(header, content);
-  const key = "exocortex.initialize.v1." + options.service + "." + options.component;
-  let hint; try { hint = JSON.parse(localStorage.getItem(key) || "null"); } catch { /* Server jobs are authoritative. */ }
+  const storagePrefix = "exocortex.initialize.v1." + options.service + ".";
+  const key = storagePrefix + options.component;
+  const legacyBackupKey = options.component === "Servitor Backup" ? storagePrefix + "Neptune" : null;
+  let hint;
+  try {
+    const saved = localStorage.getItem(key) ?? (legacyBackupKey && localStorage.getItem(legacyBackupKey));
+    hint = JSON.parse(saved ?? "null");
+  } catch { /* Server jobs are authoritative. */ }
   let job, panel, timer, closed = false, submitting = false, verifying = false, verified = false;
   const terminal = new Set(["COMPLETED", "FAILED", "ROLLED_BACK", "ROLLBACK_FAILED"]);
   function remember(value) {
     hint = value;
-    try { if (value) localStorage.setItem(key, JSON.stringify(value)); else localStorage.removeItem(key); } catch { /* No secrets in this hint. */ }
+    try {
+      if (value) localStorage.setItem(key, JSON.stringify(value));
+      else localStorage.removeItem(key);
+      if (legacyBackupKey) localStorage.removeItem(legacyBackupKey);
+    } catch { /* No secrets in this hint. */ }
   }
   function showJob() {
     observationActions.hidden = false;
