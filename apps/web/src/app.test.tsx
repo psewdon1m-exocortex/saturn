@@ -1570,6 +1570,48 @@ describe("owner Saturn UI", () => {
     expect(fetchMock.mock.calls.some(call => requestUrl(call[0]).includes("/policy/runs"))).toBe(false);
   });
 
+  it("resumes the saved backup initialization after renaming the dialog", async () => {
+    window.history.replaceState({}, "", "/settings");
+    const legacyKey = "exocortex.initialize.v1.saturn.Neptune";
+    const currentKey = "exocortex.initialize.v1.saturn.Servitor Backup";
+    const jobId = "known-job";
+    const requestId = "known-request";
+    const jobUrl = "/operator/updates/flow/jobs/" + jobId;
+    window.localStorage.setItem(legacyKey, JSON.stringify({ id: jobId, request_id: requestId }));
+    let observations = 0;
+    const fetchMock = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+      const url = requestUrl(input);
+      if (url === "/api/v1/public/reachability") return json({ status: "ready" });
+      if (url.endsWith("/auth/session")) return json({ state: "authenticated" });
+      if (url.endsWith("/auth/preferences")) return json(preferences());
+      if (url.endsWith(jobUrl)) {
+        expect(init?.method ?? "GET").toBe("GET");
+        observations++;
+        return json({ id: jobId, state: observations === 1 ? "INSTALLING" : "COMPLETED" });
+      }
+      if (url.endsWith("/operator/neptune/availability")) {
+        const linked = observations === 2;
+        return json({ state: linked ? "linked" : "unlinked", installed: true, linked, reachable: true });
+      }
+      if (url.endsWith("/operator/neptune/policy")) return json({ code: "NEPTUNE_NOT_CONFIGURED" }, 404);
+      if (url.endsWith("/operator/updates")) return json({ installedVersion: "0.2.21", updater: { state: "unavailable" }, registry: { state: "unavailable" }, discoveryEnabled: false });
+      if (url.includes("/activity")) return json([]);
+      return json({});
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    render(<App />);
+    const connect = await screen.findByRole("button", { name: "Connect backup worker" });
+    await waitFor(() => expect(connect).toHaveProperty("disabled", false));
+    fireEvent.click(connect);
+    const dialog = within(await screen.findByRole("dialog", { name: "Initialize Servitor Backup" }));
+    await dialog.findByText("Connection and required functions verified.");
+    expect(observations).toBe(2);
+    expect(window.localStorage.getItem(currentKey)).toBe(JSON.stringify({ id: jobId, request_id: requestId }));
+    expect(window.localStorage.getItem(legacyKey)).toBeNull();
+    expect(fetchMock.mock.calls.some(([input, init]) => requestUrl(input).includes("/operator/neptune/initializ") && init?.method === "POST"))
+      .toBe(false);
+  });
+
   it("creates a snapshot in one action and validates a local ZIP before confirmed restore", async () => {
     window.history.replaceState({}, "", "/settings");
     const now = new Date().toISOString();
