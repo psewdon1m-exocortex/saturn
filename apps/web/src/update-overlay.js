@@ -58,7 +58,7 @@ export function openUpdateOverlay(options) {
   function render() {
     if (closed) return;
     const c = view.content; c.replaceChildren();
-    c.append(meta([["Installed", discovery?.installed_version ?? options.installedVersion ?? "Checking…"], ["Updater", discovery ? (discovery.updater_label ?? `Available${discovery.updater_version ? " " + discovery.updater_version : " · version unavailable"}`) : "Checking…"], ["Registry", discovery ? "Checked" : error ? "Unavailable" : "Checking…"]]));
+    c.append(meta([["Installed", discovery?.installed_version ?? options.installedVersion ?? "Checking…"], ["Servitor", discovery ? (discovery.updater_label ?? `Available${discovery.updater_version ? " " + discovery.updater_version : " · version unavailable"}`) : "Checking…"], ["Registry", discovery ? "Checked" : error ? "Unavailable" : "Checking…"]]));
     const box = element("section", undefined, "box"); box.append(element("h3", "Discovery"));
     const summary = checking ? "Checking for updates…" : discovery?.update_available ? `${label} ${discovery.available_version} is available.` : discovery ? "No new updates are available." : "Release discovery is unavailable.";
     box.append(element("p", summary));

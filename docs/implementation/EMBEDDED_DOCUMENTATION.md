@@ -4,7 +4,7 @@ Updated: 2026-10-11. The authenticated **Documentation** destination at
 `/documentation` replaces the former five summary cards with an 18-topic guide.
 It adopts central Part 01 sections 5.6, 5.7 and 10.7 and the Part 06 acceptance
 contract. Kernel's Documentation view is the composition reference; Saturn's
-operator instructions are verified against Saturn, Neptune, Pluto and host
+operator instructions are verified against Saturn, Hyperion, Pluto and host
 recovery workflows rather than copied from Kernel.
 
 ## Content ownership and current workflows
@@ -18,11 +18,11 @@ the guide content, not the installed service or agent version.
 | Group | Current topics |
 | --- | --- |
 | Get Started | Introduction; Access and prerequisites; Workspace and first upload |
-| Operate | Storage and Storage new; Uploads and interruptions; Downloads and Quick Preview; Archives and task status; Versions and Trash; Shared links; Drop Point and Gryphon; Synchronization and service backups; Host services recovery; Neptune Windows; Pluto outdoor backups |
+| Operate | Storage and Storage new; Uploads and interruptions; Downloads and Quick Preview; Archives and task status; Versions and Trash; Shared links; Drop Point and Gryphon; Synchronization and service backups; Host services recovery; Hyperion for Windows; Pluto outdoor backups |
 | Maintain | Storage connection and catalog; Saturn backup and restore; Updates and compatibility; Diagnostics and recovery checks |
 
 The guide now distinguishes a multi-client Drop admission code from a one-time
-agent enrollment code. Host recovery lists **Updater, Neptune, Gryphon, Wyvern
+agent enrollment code. Host recovery lists **Servitor, Servitor Backup, Gryphon, Wyvern
 and Window**, with separate code, credential, encryption-key and archive
 lifecycles. Normal host discovery uses Kernel Register; an explicit Saturn
 origin override is a diagnosed fallback. Pluto's guide describes Linux-only
