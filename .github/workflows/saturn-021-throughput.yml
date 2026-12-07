@@ -1,0 +1,56 @@
+name: Measure Saturn 0.2.21 small-file throughput on Linux
+
+on:
+  push:
+    branches: [codex/saturn-021-throughput-qualification]
+
+permissions:
+  contents: read
+
+jobs:
+  exact-throughput:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "24"
+      - name: Prepare the exact candidate source and install dependencies
+        run: |
+          set -euo pipefail
+          source=71215b6115fe97d24509b0719020808dcb384c29
+          test "$(git rev-parse HEAD^)" = "$source"
+          test "$(git diff --name-only "$source" HEAD)" = .github/workflows/saturn-021-throughput.yml
+          corepack enable
+          corepack prepare pnpm@11.24.0 --activate
+          pnpm install --frozen-lockfile
+      - name: Measure against the unmodified 50 files per second criterion
+        env:
+          SMALL_FILE_BENCHMARK: "1"
+          SMALL_FILE_BENCHMARK_LABEL: package8-021-linux
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/benchmark"
+          node scripts/ci-workspace-inputs.mjs -- bash -c '
+            pnpm --filter @saturn/api exec vitest run src/small-file-throughput.benchmark.test.ts \
+              --maxWorkers=1 --reporter=json --outputFile "$RUNNER_TEMP/benchmark/vitest.json"
+            status=$?
+            result="$STAGE3_CHAT_A_EVIDENCE/smallfile-package8-021-linux/result.json"
+            if test -f "$result"; then
+              jq "{count,bytesPerFile,elapsedMs,filesPerSecond,fullShaReadback,replayUnchangedVersions,scope}" \
+                "$result" | tee "$RUNNER_TEMP/benchmark/measurement.json"
+            fi
+            exit "$status"
+          '
+      - name: Preserve stdout-independent benchmark evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: saturn-0.2.21-exact-linux-throughput
+          path: ${{ runner.temp }}/benchmark/
+          if-no-files-found: error
+          retention-days: 30
