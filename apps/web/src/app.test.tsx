@@ -1091,7 +1091,7 @@ describe("owner Saturn UI", () => {
     expect(attempts).toBe(1);
     if (finishRequest === undefined) throw new Error("Pending revoke request is missing");
     finishRequest(json({ error: { code: "unavailable", message: "Try again" } }, 503));
-    await screen.findByText("Neptune identity could not be revoked.");
+    await screen.findByText("Backup identity could not be revoked.");
     expect(screen.getByRole("article", { name: service.name })).toBeTruthy();
     expect(within(dialog).getByRole("button", { name: "Revoke pipeline" })).toHaveProperty("disabled", false);
     fireEvent.click(within(dialog).getByRole("button", { name: "Revoke pipeline" }));
@@ -1121,7 +1121,7 @@ describe("owner Saturn UI", () => {
     }));
     render(<App />);
     await screen.findByRole("article", { name: "pluto online" });
-    for (const name of ["Windows agents", "Pluto agents"]) {
+    for (const name of ["Windows clients", "Pluto agents"]) {
       const counter = screen.getByText(name).parentElement;
       if (counter === null) throw new Error("Fleet counter is missing");
       expect(counter.querySelector("strong")?.textContent).toBe("1");
@@ -1240,7 +1240,7 @@ describe("owner Saturn UI", () => {
     const serviceRevokeDialog = screen.getByRole("dialog", { name: "Revoke Chronos VPS?" });
     expect(serviceRevoked).toBe(false);
     fireEvent.click(within(serviceRevokeDialog).getByRole("button", { name: "Revoke pipeline" }));
-    await screen.findByText("Neptune identity and its linked mirror access were revoked.");
+    await screen.findByText("Backup identity and its linked mirror access were revoked.");
     expect(serviceRevoked).toBe(true);
 
     expect(screen.queryByRole("option", { name: /Internal service/ })).toBeNull();

@@ -71,7 +71,9 @@ jobs:
           set -euo pipefail
           updater_version="$(tr -d '[:space:]' < .release/updater.version)"
           mkdir -p .release-inputs
-          gh release download "updater-v${updater_version}" \
+          servitor_tag="$(tr -d '[:space:]' < .release/servitor.tag)"
+          [[ "$servitor_tag" == "servitor-v$updater_version" || "$servitor_tag" == "updater-v$updater_version" ]]
+          gh release download "$servitor_tag" \
             --repo "$SERVITOR_REPOSITORY" --dir .release-inputs \
             --pattern "updater-${updater_version}-install.tar.gz" \
             --pattern "updater-${updater_version}-install.tar.gz.sha256"

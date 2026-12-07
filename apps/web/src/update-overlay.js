@@ -62,7 +62,7 @@ export function openUpdateOverlay(options) {
     const box = element("section", undefined, "box"); box.append(element("h3", "Discovery"));
     const summary = checking ? "Checking for updates…" : discovery?.update_available ? `${label} ${discovery.available_version} is available.` : discovery ? "No new updates are available." : "Release discovery is unavailable.";
     box.append(element("p", summary));
-    box.append(element("p", "GitHub release identity and semantic version are checked here. Artifact digests and health are verified by the privileged updater during installation.", "muted"));
+    box.append(element("p", "GitHub release identity and semantic version are checked here. Artifact digests and health are verified by the privileged Servitor service during installation.", "muted"));
     if (discovery?.release_url) { try { const url = new URL(discovery.release_url); if (url.protocol === "https:" && url.hostname === "github.com") { const link = element("a", "Release notes"); link.href = url.href; link.target = "_blank"; link.rel = "noopener noreferrer"; box.append(link); } } catch { /* invalid metadata is never used as a link */ } }
     c.append(box);
     if (component !== service) c.append(element("p",

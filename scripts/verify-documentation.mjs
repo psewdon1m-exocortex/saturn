@@ -135,7 +135,7 @@ try {
   const searchBefore = await search().boundingBox();
   await search().fill("  DPAPI  ");
   await expect(navigation().locator(".documentation-link")).toHaveCount(1);
-  await expect(navigation().locator('[aria-current="location"]')).toHaveText("Neptune Windows");
+  await expect(navigation().locator('[aria-current="location"]')).toHaveText("Hyperion for Windows");
   assert.equal((await offsets()).article, 0);
   await expect(search()).toHaveValue("  DPAPI  ");
   const searchWithClear = await search().boundingBox();

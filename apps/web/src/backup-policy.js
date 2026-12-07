@@ -143,7 +143,7 @@ export function mountBackupPolicy(root, options) {
       fallbackControls.hidden = false;
       fallbackArchive.dataset.state = fallbackMirror.dataset.state = "unavailable";
       for (const panel of panels.values()) { panel.heading.hidden = true; panel.group.hidden = true; }
-      summary.className = "exo-policy-summary exo-agent-muted"; summary.textContent = unconfigured ? "Initialize Neptune to enable automatic backups." : loading ? "Loading backup policy…" : "";
+      summary.className = "exo-policy-summary exo-agent-muted"; summary.textContent = unconfigured ? "Connect the backup worker to enable automatic backups." : loading ? "Loading backup policy…" : "";
       return;
     }
     fallbackArchive.hidden = fallbackMirror.hidden = fallbackControls.hidden = true;
