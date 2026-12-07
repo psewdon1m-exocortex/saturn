@@ -60,11 +60,11 @@ describe("Saturn operator documentation", () => {
     const input = screen.getByRole("searchbox", { name: "Search documentation" });
     fireEvent.change(input, { target: { value: "  DPAPI  " } });
     expect((input as HTMLInputElement).value).toBe("  DPAPI  ");
-    expect(within(owners().navigation).getByRole("button", { name: "Neptune Windows" })).toBeTruthy();
+    expect(within(owners().navigation).getByRole("button", { name: "Hyperion for Windows" })).toBeTruthy();
     expect(screen.queryByText("Get Started")).toBeNull();
     expect(screen.queryByText("Maintain")).toBeNull();
     expect(current()).toHaveLength(1);
-    expect(current()[0]?.textContent).toBe("Neptune Windows");
+    expect(current()[0]?.textContent).toBe("Hyperion for Windows");
     expect(window.location.search).toBe("");
   });
 

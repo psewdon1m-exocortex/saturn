@@ -76,7 +76,7 @@ export class NeptuneFleetOwnerController {
 
   @Post(":serviceId/update/flow/check")
   flowCheck() {
-    throw new ForbiddenException("Check Neptune releases with sudo updater tui on the agent host");
+    throw new ForbiddenException("Check backup worker releases with sudo servitor tui on the agent host");
   }
 
   @Get(":serviceId/update/flow/jobs")
@@ -85,18 +85,18 @@ export class NeptuneFleetOwnerController {
   @Get(":serviceId/update/flow/jobs/:jobId")
   async job(@Param("serviceId") serviceId: string, @Param("jobId") jobId: string) {
     const result = (await this.fleet.updateJobs(serviceId)).jobs.find(job => job.id === jobId);
-    if (!result) throw new NotFoundException("Remote Neptune update not found");
+    if (!result) throw new NotFoundException("Remote backup worker update not found");
     return result;
   }
 
   @Post(":serviceId/update/flow/install/neptune")
   install() {
-    throw new ForbiddenException("Update Neptune with sudo updater tui on the agent host");
+    throw new ForbiddenException("Update the backup worker with sudo servitor tui on the agent host");
   }
 
   @Post(":serviceId/update/check")
   checkUpdate() {
-    throw new ForbiddenException("Check Neptune releases with sudo updater tui on the agent host");
+    throw new ForbiddenException("Check backup worker releases with sudo servitor tui on the agent host");
   }
 
   @Put(":serviceId/schedule")
@@ -107,7 +107,7 @@ export class NeptuneFleetOwnerController {
   @Post(":serviceId/commands")
   command(@Body() body: unknown) {
     const input = commandSchema.parse(body);
-    if (input.kind === "agent.update") throw new ForbiddenException("Update Neptune with sudo updater tui on the agent host");
+    if (input.kind === "agent.update") throw new ForbiddenException("Update the backup worker with sudo servitor tui on the agent host");
     throw new GoneException("Open Backup in the owning service to configure its automatic schedule");
   }
 }

@@ -1026,7 +1026,7 @@ describe("owner Saturn UI", () => {
     const connection = await screen.findByRole("article", { name });
     if (kind === "window") {
       expect(within(connection).getByText("Window recovery")).toBeTruthy();
-      expect(within(connection).getByText("Manual recovery · Updater TUI")).toBeTruthy();
+      expect(within(connection).getByText("Manual recovery · Servitor TUI")).toBeTruthy();
       expect(connection.textContent).not.toContain("schedule pending");
     }
     if (!isDevice) expect(within(connection).getByText("Host name: vps-1")).toBeTruthy();
@@ -1129,7 +1129,7 @@ describe("owner Saturn UI", () => {
     }
   });
 
-  it("creates a Pluto pipeline using only its name and shows it separately in Neptune fleet", async () => {
+  it("creates a Pluto pipeline using only its name and shows it separately in Synchronization fleet", async () => {
     window.history.replaceState({}, "", "/synchronization");
     const now = new Date().toISOString();
     const device = { id: crypto.randomUUID(), name: "Outside configs", deviceKind: "pluto", syncFolderName: "Outside configs", state: "active", lastSeenAt: now, plutoStatus: { enabled: false, intervalSeconds: 60, uploadedFiles: 0 }, rights: { read: true, write: true, move: false, delete: false }, createdAt: now, updatedAt: now };
@@ -1190,17 +1190,17 @@ describe("owner Saturn UI", () => {
     render(<App />);
 
     expect(await screen.findByRole("heading", { name: "synchronization" })).toBeTruthy();
-    for (const title of ["Add pipeline", "Neptune fleet", "Host services", "Service pipelines", "Windows synchronization"]) expect(screen.getByRole("heading", { name: title })).toBeTruthy();
+    for (const title of ["Add pipeline", "Synchronization fleet", "Host services", "Service pipelines", "Windows synchronization"]) expect(screen.getByRole("heading", { name: title })).toBeTruthy();
     expect(screen.queryByLabelText("Current Access Key")).toBeNull();
     expect(screen.queryByRole("button", { name: "Unlock management" })).toBeNull();
     expect(screen.getByRole("button", { name: "Create setup code" })).toHaveProperty("disabled", false);
-    const windowsPipelineOption = screen.getByRole("option", { name: "Windows files · Neptune client" });
+    const windowsPipelineOption = screen.getByRole("option", { name: "Windows files · Hyperion" });
     expect(windowsPipelineOption.classList.contains("pipeline-type-option--windows")).toBe(true);
     expect(windowsPipelineOption.parentElement?.tagName).toBe("SELECT");
     const hostCard = screen.getByRole("heading", { name: "Host services" }).closest("article");
     if (hostCard === null) throw new Error("Host services card is missing");
     expect(within(hostCard).getByText("No active host pipelines.")).toBeTruthy();
-    expect(within(hostCard).queryByRole("heading", { name: "Updater recovery" })).toBeNull();
+    expect(within(hostCard).queryByRole("heading", { name: "Servitor recovery" })).toBeNull();
     const initialServiceCard = screen.getByRole("heading", { name: "Service pipelines" }).closest("article");
     if (initialServiceCard === null) throw new Error("Service pipelines card is missing");
     expect(await within(initialServiceCard).findByText("Connection name")).toBeTruthy();
@@ -1539,9 +1539,9 @@ describe("owner Saturn UI", () => {
   });
 
   it.each([
-    { state: "linked", installed: true, linked: true, reachable: true, action: "Unlink Neptune agent" },
-    { state: "unlinked", installed: true, linked: false, reachable: true, action: "Link Neptune agent" },
-    { state: "unavailable", installed: true, linked: false, reachable: false, action: "Link Neptune agent" },
+    { state: "linked", installed: true, linked: true, reachable: true, action: "Disconnect backup worker" },
+    { state: "unlinked", installed: true, linked: false, reachable: true, action: "Connect backup worker" },
+    { state: "unavailable", installed: true, linked: false, reachable: false, action: "Connect backup worker" },
   ])("distinguishes Neptune reachability from enrollment in the Backup card: $state", async (availability) => {
     window.history.replaceState({}, "", "/settings");
     const fetchMock = vi.fn(async (input: RequestInfo | URL) => {

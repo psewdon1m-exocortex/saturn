@@ -180,7 +180,7 @@ export class NeptuneOwnerController {
 
   @Post("update/check")
   check() {
-    throw new ForbiddenException("Check Neptune releases with sudo updater tui on the host");
+    throw new ForbiddenException("Check backup worker releases with sudo servitor tui on the host");
   }
 
   @Post("unlink")
@@ -192,6 +192,6 @@ export class NeptuneOwnerController {
 
   @Post("update/install")
   install() {
-    throw new ForbiddenException("Update Neptune with sudo updater tui on the host");
+    throw new ForbiddenException("Update the backup worker with sudo servitor tui on the host");
   }
 }

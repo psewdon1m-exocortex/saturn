@@ -117,29 +117,29 @@ export const DOCUMENTATION_SECTIONS: readonly DocumentationSection[] = [
   },
   {
     id: "guide-pipelines", group: "Operate", title: "Synchronization and service backups",
-    summary: "Create scoped pipelines in Synchronization; control automatic service schedules in the producing service.", keywords: "Add pipeline Setup code Revoke Neptune fleet online offline EXPORT_NOT_COMPLETED Volt Mastermind",
+    summary: "Create scoped pipelines in Synchronization; control automatic service schedules in the producing service.", keywords: "Add pipeline Setup code Revoke Synchronization fleet online offline EXPORT_NOT_COMPLETED Volt Mastermind",
     content: <>
       <p>Add pipeline selects a host recovery, internal service, Volt/Mastermind, Windows or Pluto type. Internal/host connections identify the host; Windows and Pluto ask for a connection name. Enter the one-time Setup code in the intended agent/component before its displayed expiry. The code and resulting credential serve different purposes.</p>
       <p>Service pipelines receive recovery archives. Volt and Mastermind can select archive, mirror or both during registration. Their mirrors expose ordinary files in the assigned service tree. Automatic archive policy belongs to Settings → Backup in the producing service, not a global Saturn scheduler.</p>
-      <p>Neptune fleet separately counts Linux, Windows and Pluto. Online means a recent heartbeat received by Saturn. Registered, online, enabled copying and last successful backup are independent states. Inspect last success, last attempt, next schedule and Recent ZIP runs.</p>
+      <p>Synchronization fleet separately counts Linux, Windows and Pluto. Online means a recent heartbeat received by Saturn. Registered, online, enabled copying and last successful backup are independent states. Inspect last success, last attempt, next schedule and Recent ZIP runs.</p>
       <p>EXPORT_NOT_COMPLETED means the producing service did not finish its export; a heartbeat does not fix that failure. Check the producer and Neptune diagnostics. Revoke disconnects that pipeline and its linked access while retaining stored files and archives.</p>
     </>,
   },
   {
     id: "guide-host-backups", group: "Operate", title: "Host services recovery",
-    summary: "Updater, Neptune, Gryphon, Wyvern and Window use independent encrypted recovery pipelines.", keywords: "host backups Server ID recovery key Create recovery archive Kernel Register Saturn URL 403",
+    summary: "Servitor, its backup worker, Gryphon, Wyvern and Window use independent encrypted recovery pipelines.", keywords: "host backups Server ID recovery key Create recovery archive Kernel Register Saturn URL 403",
     content: <>
-      <ol><li>In Add pipeline choose the installed host component's recovery type and the host name. Create or renew its Setup code on that same connection.</li><li>On the Linux host open <code>sudo updater tui</code>, select that component's recovery connection and enter the code. Normal discovery resolves Saturn from Kernel Register through the configured Kernel connection.</li><li>Create/export the component's recovery key into an absolute path you control. Record that path and preserve a separate protected copy. A code is not the decryption key.</li><li>Run the offered component recovery archive action. Verify the completed job, its matching Recent ZIP run in Saturn and a downloaded archive. Rehearse decryption/restore on an isolated host before relying on it.</li></ol>
+      <ol><li>In Add pipeline choose the installed host component's recovery type and the host name. Create or renew its Setup code on that same connection.</li><li>On the Linux host open <code>sudo servitor tui</code>, select that component's recovery connection and enter the code. Normal discovery resolves Saturn from Kernel Register through the configured Kernel connection.</li><li>Create/export the component's recovery key into an absolute path you control. Record that path and preserve a separate protected copy. A code is not the decryption key.</li><li>Run the offered component recovery archive action. Verify the completed job, its matching Recent ZIP run in Saturn and a downloaded archive. Rehearse decryption/restore on an isolated host before relying on it.</li></ol>
       <p>Each component writes only into <code># sync inner services/&lt;service&gt;/&lt;host&gt;</code> and has its own setup/revoke lifecycle. Connecting Updater does not automatically enroll the other host services. Reissuing a connection code does not require discarding the existing recovery key.</p>
       <p>If discovery returns HTTP 403, inspect the Kernel token's allowed Register values and the installed component versions. An Advanced recovery Saturn origin override is an operator fallback, not the standard discovery requirement. Use the canonical HTTPS origin only.</p>
       <p>Never edit job history or delete existing archives to conceal a failure. Component diagnostics and the recorded job ID distinguish connection failure, export validation failure and upload failure.</p>
     </>,
   },
   {
-    id: "guide-windows", group: "Operate", title: "Neptune Windows",
+    id: "guide-windows", group: "Operate", title: "Hyperion for Windows",
     summary: "A Windows profile copies selected local directories into its own sync folder.", keywords: "PC client connection name setup DPAPI tray one-way local files",
     content: <>
-      <p>Install the verified Neptune Windows distribution on the PC. Configure its Kernel connection, create a Windows synchronization pipeline in Saturn with a connection name and enter its Setup code in Neptune. The resulting scoped credential is returned to the client, not shown as the owner Access Key.</p>
+      <p>Install the verified Hyperion distribution on the PC. For a new connection, configure Kernel discovery, create a Windows synchronization pipeline in Saturn, then enter its one-time setup code in Hyperion. The resulting credential belongs to that client and connection.</p>
       <p>The first Hyperion migration stage keeps Neptune and existing connections in place. Install the Neptune 0.2.5 bridge before a future Hyperion release. Do not recreate the Saturn pipeline, issue a replacement device credential or delete the existing profiles just to rename the client. The owner changes Kernel discovery only after the compatible releases are verified.</p>
       <p>Select the local directories in the client and enable its copying workflow. Saturn displays the mirror under <code># sync windows/&lt;connection&gt;</code>; the stable WebDAV route remains <code>/dav/sync</code>, and other clients' folders are outside that credential's scope. The client protects stored tokens with the Windows user's DPAPI and can run in the tray.</p>
       <p>This version is one-way: it does not restore server changes onto the PC. Keep the local source and examine conflicts/failures before changing it. A remote restore is an explicit download/recovery operation.</p>
@@ -155,7 +155,7 @@ export const DOCUMENTATION_SECTIONS: readonly DocumentationSection[] = [
       <p>Only changed contents create versions; at most ten active versions per file, including current, are retained. Source removal/deletion keeps stored copies. Removing the last configured source disables copying. Disable copying and let an active run stop before changing sources.</p>
       <p>Files are limited to 256 MiB. Regular-file symbolic links copy their target bytes at the link's path; directory, broken/cyclic links and special files are rejected. Unix ownership, permissions, timestamps and link metadata are not preserved. Unreadable sources produce a partial failure while healthy sources can still copy.</p>
       <p className="documentation-note"><strong>Database consistency:</strong> select completed database dump/backup files. Copying a live database file is not an application-consistent backup. Keep recovery secrets and an independent copy separately.</p>
-      <p>Pluto appears separately in Neptune fleet. Revoke stops its access and keeps files/versions. Check Pluto's last attempt, last success and source failures; an online heartbeat alone does not prove that copying is enabled or complete.</p>
+      <p>Pluto appears separately in Synchronization fleet. Revoke stops its access and keeps files/versions. Check Pluto's last attempt, last success and source failures; an online heartbeat alone does not prove that copying is enabled or complete.</p>
     </>,
   },
   {
@@ -186,7 +186,7 @@ export const DOCUMENTATION_SECTIONS: readonly DocumentationSection[] = [
     summary: "Save the pre-update ZIP, then let Updater migrate and replace a coordinated release.", keywords: "Settings Updates Install rollback ROLLBACK_FAILED 502 immutable production",
     content: <>
       <p>Settings → Updates checks a selected Saturn release. Before installation, create/save the required fresh recovery ZIP on the operator computer. Updater verifies the immutable application/web artifacts, applies migrations and checks replacement health. No update ZIP is retained as a permanent application-host backup.</p>
-      <p>API, worker and web must come from a coordinated compatible release. Do not run an old worker against newly migrated write protocols. Shared Updater, Neptune, Gryphon, Wyvern and Window lifecycle operations belong to the host's <code>sudo updater tui</code>; Pluto updates itself through its own TUI.</p>
+      <p>API, worker and web must come from a coordinated compatible release. Do not run an old worker against newly migrated write protocols. Shared Updater, Neptune, Gryphon, Wyvern and Window lifecycle operations belong to the host's <code>sudo servitor tui</code>; Pluto updates itself through its own TUI.</p>
       <p>Installation states are authoritative job phases, not elapsed-time estimates. PULLING may not have a measured percentage. If the browser disconnects or reports 502, inspect the existing Updater job and component/container health before retrying installation.</p>
       <p>ROLLBACK_FAILED requires operator investigation with the saved ZIP, release identities, applied migrations and diagnostics. Preserve the historical job and backup evidence. Health checks returning green should be followed by a scoped file round trip and backup verification.</p>
     </>,

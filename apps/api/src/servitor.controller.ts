@@ -47,8 +47,8 @@ export class ServitorController {
   async flowCheck(@Body() body: unknown) {
     const { component } = z.object({ component: z.enum(["saturn", "servitor", "updater", "gryphon", "neptune", "servitor-backup"]) }).strict().parse(body);
     if (component === "updater" || component === "servitor" || component === "servitor-backup") throw new ForbiddenException("Check Servitor releases with sudo servitor tui on the host");
-    if (component === "gryphon") throw new BadRequestException("Check shared Gryphon releases with sudo updater tui");
-    if (component === "neptune") throw new ForbiddenException("Check Neptune releases with sudo updater tui on the host");
+    if (component === "gryphon") throw new BadRequestException("Check shared Gryphon releases with sudo servitor tui");
+    if (component === "neptune") throw new ForbiddenException("Check backup worker releases with sudo servitor tui on the host");
     const health = await servitorRequest("GET", "/v1/health");
     if (health.update_protocol !== 2) throw new BadRequestException("Updater 0.5.0 or later is required for the saved-copy update protocol");
     return servitorRequest("POST", "/v2/check", { head_id: servitorHeadId(), component }, 45_000);
@@ -72,8 +72,8 @@ export class ServitorController {
   async flowInstall(@Param("component") component: string, @Body() body: unknown,
     @Headers("x-update-receipt") receipt = "", @Headers("x-update-saved") saved = "") {
     if (component === "updater" || component === "servitor" || component === "servitor-backup") throw new ForbiddenException("Update Servitor with sudo servitor tui on the host");
-    if (component === "gryphon") throw new BadRequestException("Update the shared Gryphon gateway with sudo updater tui");
-    if (component === "neptune") throw new ForbiddenException("Update Neptune with sudo updater tui on the host");
+    if (component === "gryphon") throw new BadRequestException("Update the shared Gryphon gateway with sudo servitor tui");
+    if (component === "neptune") throw new ForbiddenException("Update the backup worker with sudo servitor tui on the host");
     if (component === "saturn") {
       if (saved !== "1") throw new BadRequestException("Save the ZIP on your computer before installing");
       const archive = await readUpdateBytes(body);

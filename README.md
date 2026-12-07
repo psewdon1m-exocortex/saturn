@@ -1,5 +1,11 @@
 # Saturn
 
+File storage, backup receipts and synchronization pipelines for Exocortex.
+
+**Exocortex status** · Production core
+
+[Documentation](docs/README.md) · [Releases](https://github.com/psewdon1m-exocortex/saturn/releases)
+
 Saturn 0.2.20 prepares the first Neptune → Hyperion migration stage. Existing
 clients and registrations keep their behavior. Future clients can explicitly
 select the `hyperion-sync/1` metadata representation without resetting devices,

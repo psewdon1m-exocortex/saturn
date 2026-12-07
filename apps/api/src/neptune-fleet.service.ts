@@ -131,7 +131,7 @@ export class NeptuneFleetService {
       const selected = await sql<{ id: string }[]>`
         SELECT id FROM backup_services WHERE id = ${serviceId} AND state = 'active' FOR UPDATE
       `;
-      if (selected.length !== 1) throw new Error("Neptune identity not found or not active");
+      if (selected.length !== 1) throw new Error("Backup identity not found or not active");
       await sql`
         INSERT INTO neptune_agents(service_id) VALUES (${serviceId})
         ON CONFLICT (service_id) DO NOTHING
@@ -188,10 +188,10 @@ export class NeptuneFleetService {
         SELECT mirror_root,archive_pipeline FROM backup_services WHERE id = ${serviceId} AND state = 'active' FOR UPDATE
       `;
       const selected = services[0];
-      if (selected === undefined) throw new Error("Neptune identity not found or not active");
-      if (input.archiveEnabled && !selected.archive_pipeline) throw new Error("Neptune identity has no archive pipeline");
+      if (selected === undefined) throw new Error("Backup identity not found or not active");
+      if (input.archiveEnabled && !selected.archive_pipeline) throw new Error("Backup identity has no archive pipeline");
       if (input.mirrorEnabled === true && selected.mirror_root === null)
-        throw new Error("Neptune identity has no mirror pipeline");
+        throw new Error("Backup identity has no mirror pipeline");
       await sql`
         INSERT INTO neptune_agents(service_id) VALUES (${serviceId})
         ON CONFLICT (service_id) DO NOTHING
@@ -227,21 +227,21 @@ export class NeptuneFleetService {
   }
 
   async enqueue(serviceId: string, kind: NeptuneCommandKind, payload: Record<string, unknown> = {}, id: string = randomUUID()) {
-    if (kind === "agent.update") throw new Error("Update Neptune with sudo updater tui on the agent host");
+    if (kind === "agent.update") throw new Error("Update the backup worker with sudo servitor tui on the agent host");
     await this.database.transaction(async (sql) => {
       const services = await sql<{ mirror_root: string | null; archive_pipeline: boolean }[]>`
         SELECT mirror_root,archive_pipeline FROM backup_services WHERE id = ${serviceId} AND state = 'active' FOR UPDATE
       `;
       const selected = services[0];
-      if (selected === undefined) throw new Error("Neptune identity not found or not active");
+      if (selected === undefined) throw new Error("Backup identity not found or not active");
       const previous = await sql<{ service_id: string; kind: string; payload: Record<string, unknown> }[]>`SELECT service_id, kind, payload FROM neptune_agent_commands WHERE id = ${id}`;
       if (previous[0] !== undefined) {
         if (previous[0].service_id !== serviceId || previous[0].kind !== kind || previous[0].payload.version !== payload.version) throw new Error("Command request ID belongs to another operation");
         return;
       }
-      if (kind === "archive.run" && !selected.archive_pipeline) throw new Error("Neptune identity has no archive pipeline");
+      if (kind === "archive.run" && !selected.archive_pipeline) throw new Error("Backup identity has no archive pipeline");
       if (kind === "mirror.run" && selected.mirror_root === null)
-        throw new Error("Neptune identity has no mirror pipeline");
+        throw new Error("Backup identity has no mirror pipeline");
       await sql`
         INSERT INTO neptune_agents(service_id) VALUES (${serviceId})
         ON CONFLICT (service_id) DO NOTHING
@@ -259,7 +259,7 @@ export class NeptuneFleetService {
       const serviceRows = await sql<{ state: string; mirror_root: string | null }[]>`
         SELECT state, mirror_root FROM backup_services WHERE id = ${serviceId} FOR UPDATE
       `;
-      if (serviceRows[0]?.state !== "active") throw new Error("Neptune identity is not active");
+      if (serviceRows[0]?.state !== "active") throw new Error("Backup identity is not active");
       for (const completed of input.commandResults) {
         await sql`
           UPDATE neptune_agent_commands SET state = ${completed.state}, error = ${completed.error ?? null}, completed_at = now()
@@ -333,7 +333,7 @@ export class NeptuneFleetService {
       `;
     });
     const row = rows[0];
-    if (row === undefined) throw new Error("Neptune identity not found or not active");
+    if (row === undefined) throw new Error("Backup identity not found or not active");
     return row;
   }
 }
