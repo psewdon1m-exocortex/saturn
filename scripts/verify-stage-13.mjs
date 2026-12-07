@@ -326,7 +326,7 @@ try {
         await fs.writeFile(path.join(helperDir, `${helper}-linux-release-linux-x64.json.sig.json`), "{}\n");
         await fs.writeFile(path.join(helperDir, `${helper}-linux-fixture.tar.gz`), "signed helper fixture\n");
     }
-    const updaterVersion = (await fs.readFile(path.join(root, ".release", "updater.version"), "utf8")).trim();
+    const updaterVersion = (await fs.readFile(path.join(root, ".release", "servitor.version"), "utf8")).trim();
     const releaseEnvironment = { ...process.env, SATURN_BUNDLE_URL: `https://releases.stage13.test/saturn-${version}.zip`, UPDATER_BUNDLE_DIR: updaterBundle, UPDATER_BUNDLE_VERSION: updaterVersion, HOST_HELPER_BUNDLE_DIR: helperFixture };
     run(process.execPath, [path.join(root, "scripts", "release-bundle.mjs"), "build", version, candidateRevision, appRef, webRef, privateKeyPath, releaseRoot], releaseEnvironment);
     const bundlePath = path.join(releaseRoot, `saturn-${version}.zip`);

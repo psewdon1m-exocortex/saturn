@@ -1,9 +1,6 @@
 # Update protocol 2 — release preparation
 
-This checkout pins signed **Updater 0.6.17** in `.release/updater.version`.
-The bundle pin and manifest minimum updater version must agree. A source pin
-does not establish release availability or the version installed on a host;
-record the signed dependency assets and actual installed baseline separately.
+Read the exact Servitor tag, version and SHA-256 pins in the repository's release inputs. The signed dependency and the minimum supported host version are checked independently.
 
 ## Operator flow
 
@@ -15,8 +12,8 @@ explicitly confirms that the browser download is saved. A failed or cancelled
 save never starts installation. The ZIP limit is 128 MiB; an oversized export
 fails before any release mutation.
 
-Updater, Neptune, Gryphon and Wyvern have separate host release operations in
-`sudo updater tui`; Saturn's Updates panel does not check or install them.
+Servitor, Gryphon and Wyvern have separate host release operations in
+`sudo servitor tui`; Saturn's Updates panel does not check or install them.
 The panel tracks durable jobs, actual state/error, and indeterminate progress when
 no measured total is available. Reload/restart reconnects by job/request ID and
 server job history. Completion triggers a fresh version check. Helpers installed

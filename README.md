@@ -17,13 +17,13 @@ its original table and operations. See [the design and verification contract](do
 
 The authenticated **Documentation** tab at `/documentation` contains the current
 operator guide for file operations, Drop Point, sharing, host/service pipelines,
-Neptune Windows, Pluto, storage switching, updates and recovery. It uses local
+Hyperion, Pluto, storage switching, updates and recovery. It uses local
 full-text search and two independent scroll regions following the central UI
 contract. See [embedded documentation and verification](docs/implementation/EMBEDDED_DOCUMENTATION.md).
 
 ## Pluto outdoor files
 
-Synchronization includes the **Pluto · Linux files and folders** type and an **Outdoor backups · Pluto** card. Creation requires only a connection name. A 15-minute setup code enrolls the standalone Pluto TUI into `backups/pluto/<connection name>`. Sources, interval and the separate copying switch are owned by Pluto. Neptune fleet displays Pluto separately without a Neptune runtime dependency.
+Synchronization includes the **Pluto · Linux files and folders** type and an **Outdoor backups · Pluto** card. Creation requires only a connection name. A 15-minute setup code enrolls the standalone Pluto TUI into `backups/pluto/<connection name>`. Sources, interval and the separate copying switch are owned by Pluto. Synchronization fleet displays Pluto separately alongside the other clients.
 
 Pluto uploads ordinary files, preserves source hierarchy and retains at most ten active versions per file including the current file. Its capability is isolated to its assigned folder and cannot move or delete data. Confirmed Revoke invalidates access while preserving stored files and retained versions. Migration `0044_pluto_outdoor` adds the constrained device kind and observed status. The implementation contract and installation workflow are in the workspace `pluto/README.md` and the approved `.docs/decisions/2026-10-05-pluto-outdoor.md` decision.
 
@@ -60,10 +60,10 @@ the complete target architecture is documented in
 [docs/technical_solution_storage_gateway.md](docs/technical_solution_storage_gateway.md).
 
 После обычной установки создайте в Synchronization pipeline для namespace
-`saturn` и одноразовый Neptune setup code. В Settings → Backup нажмите
-**Initialize Neptune** и введите код. Updater подключит профиль Saturn к
+`saturn` и одноразовый setup code. В Settings → Backup нажмите
+**Connect backup worker** и введите код. Servitor подключит профиль Saturn к
 установленному общему агенту; если тот отсутствует на старом или повреждённом
-хосте, восстановите его через установщик или `sudo updater tui`. Neptune и Gryphon также устанавливаются автоматически
+хосте, восстановите его через установщик или `sudo servitor tui`. Рабочий процесс резервирования и Gryphon также устанавливаются автоматически
 после регистрации Saturn, настройки Kernel Register и доверия к релизам. `sudo saturn-install backup` (старое имя `vaultctl backup` также
 поддерживается) устанавливает отсутствующий агент и остаётся резервным
 CLI-сценарием. После подключения переключатель и часовой интервал
@@ -234,13 +234,13 @@ storage while preserving file bytes and existing resource IDs. See
 
 Saturn does not connect to Telegram directly. Gryphon owns bot tokens and
 webhooks, then calls Saturn's authenticated `POST /internal/gryphon/command`
-adapter. Register and pair a bot with one `/link CODE` through `sudo updater tui`; **Link Gryphon function**
+adapter. Register and pair a bot with one `/link CODE` through `sudo servitor tui`; **Link Gryphon function**
 in the Gryphon Connection Settings card selects one of the paired bots through the
 service-scoped `GRYPHON_SOCKET_PATH`. The installer provisions
 `/etc/gryphon/clients/saturn.token`; Saturn never receives a bot token. When the
 function is connected, Gryphon grants its paired Telegram account access to Saturn.
 If that service binding is revoked, selecting the paired bot again restores it without another code.
-Install and update the shared Gryphon instance through `sudo updater tui` on the host.
+Install and update the shared Gryphon instance through `sudo servitor tui` on the host.
 After linking, `/drop` immediately creates a short-lived multi-client Drop Point
 admission code; clients share the channel lifetime, quota and delivery queue.
 `/drop_status` and `/drop_revoke` inspect or revoke access.
@@ -252,11 +252,11 @@ The current six-service deployment, trust, recovery and acceptance contract is d
 See [Update protocol, saved ZIP and first migration](docs/UPDATE-PROTOCOL.md).
 The UI uses Updater **0.6.17**, an exact selected version, the standard ZIP saved
 on the operator PC, and durable status/progress for Saturn releases. Shared
-Updater, Neptune and Gryphon release operations use `sudo updater tui` on the
+Servitor and Gryphon release operations use `sudo servitor tui` on the
 host. No update ZIP is retained on the application host.
 
-Release builds pin the published Updater 0.6.17 installer by the SHA-256 in
-`.release/updater.sha256` and verify it before extraction. This digest was
+Release builds pin the published Servitor compatibility installer by the SHA-256 in
+`.release/servitor.sha256` and verify it before extraction. This digest was
 verified against the production-signed Updater manifest and existing trust key.
 
 ## Enrollment update — 2026-10-05

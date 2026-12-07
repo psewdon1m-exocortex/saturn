@@ -11,6 +11,6 @@ Exact dependency inputs and policy for release qualification in [saturn](../READ
 - [neptune.sha256](./neptune.sha256)
 - [neptune.version](./neptune.version)
 - [qualification](./qualification)
-- [updater.sha256](./updater.sha256)
+- [servitor.sha256](./servitor.sha256)
 
 [Project documentation](../docs/README.md)

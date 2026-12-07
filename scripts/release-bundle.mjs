@@ -67,7 +67,7 @@ if (command === "build") {
   const updaterVersion = process.env.UPDATER_BUNDLE_VERSION;
   if (bundleUrl === undefined) throw new Error("SATURN_BUNDLE_URL is required");
   if (updaterDirectoryValue === undefined || updaterVersion === undefined) throw new Error("UPDATER_BUNDLE_DIR and UPDATER_BUNDLE_VERSION are required");
-  const pinnedUpdaterVersion = (await fs.readFile(path.join(root, ".release", "updater.version"), "utf8")).trim();
+  const pinnedUpdaterVersion = (await fs.readFile(path.join(root, ".release", "servitor.version"), "utf8")).trim();
   if (updaterVersion !== pinnedUpdaterVersion) throw new Error(`Updater bundle version ${updaterVersion} does not match pin ${pinnedUpdaterVersion}`);
   const updaterDirectory = path.resolve(updaterDirectoryValue);
   const helperDirectory = path.resolve(process.env.HOST_HELPER_BUNDLE_DIR ?? path.join(root, ".release-inputs/helpers"));
@@ -99,7 +99,7 @@ if (command === "build") {
     "infra/production/bot-policy.yaml",
     "docs/implementation/STAGE_13_PRODUCTION_HARDENING_DEPLOYMENT.md",
     "docs/implementation/OPERATIONS.md",
-    ".release/updater.version",
+    ".release/servitor.version",
   ], updaterDirectory, helperDirectory, bundlePath);
   const bundle = await fs.readFile(bundlePath);
   const payload = {
