@@ -1,0 +1,189 @@
+{
+  "success": true,
+  "numPassedTests": 20,
+  "numTotalTests": 20,
+  "numPendingTests": 0,
+  "numFailedTests": 0,
+  "testResults": [
+    {
+      "name": "apps/api/src/backup-enrollment-display.test.ts",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "ancestorTitles": [],
+          "fullName": "uses Servitor display names and preserves the enrolled backup capabilities",
+          "status": "passed",
+          "title": "uses Servitor display names and preserves the enrolled backup capabilities"
+        }
+      ]
+    },
+    {
+      "name": "apps/api/src/neptune-fleet.service.test.ts",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "ancestorTitles": [
+            "remote update status"
+          ],
+          "fullName": "remote update status waits for the selected running version and reports actual errors",
+          "status": "passed",
+          "title": "waits for the selected running version and reports actual errors"
+        }
+      ]
+    },
+    {
+      "name": "apps/api/src/saturn-api-exception.filter.test.ts",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "ancestorTitles": [
+            "inactive resource HTTP refusal"
+          ],
+          "fullName": "inactive resource HTTP refusal returns a bounded policy refusal for managed backup mutation",
+          "status": "passed",
+          "title": "returns a bounded policy refusal for managed backup mutation"
+        },
+        {
+          "ancestorTitles": [
+            "inactive resource HTTP refusal"
+          ],
+          "fullName": "inactive resource HTTP refusal preserves the identity conflict response for duplicate backup registrations",
+          "status": "passed",
+          "title": "preserves the identity conflict response for duplicate backup registrations"
+        },
+        {
+          "ancestorTitles": [
+            "inactive resource HTTP refusal"
+          ],
+          "fullName": "inactive resource HTTP refusal returns a client refusal for Resource is not an active file",
+          "status": "passed",
+          "title": "returns a client refusal for Resource is not an active file"
+        },
+        {
+          "ancestorTitles": [
+            "inactive resource HTTP refusal"
+          ],
+          "fullName": "inactive resource HTTP refusal returns a client refusal for Resource is not an active folder",
+          "status": "passed",
+          "title": "returns a client refusal for Resource is not an active folder"
+        },
+        {
+          "ancestorTitles": [
+            "inactive resource HTTP refusal"
+          ],
+          "fullName": "inactive resource HTTP refusal returns a client refusal for Upload parent is not active",
+          "status": "passed",
+          "title": "returns a client refusal for Upload parent is not active"
+        }
+      ]
+    },
+    {
+      "name": "apps/api/src/service-backup-policy.test.ts",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "ancestorTitles": [],
+          "fullName": "rejects scope injection and central schedule/run authoring",
+          "status": "passed",
+          "title": "rejects scope injection and central schedule/run authoring"
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "binds every agent policy operation to the authenticated producer",
+          "status": "passed",
+          "title": "binds every agent policy operation to the authenticated producer"
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "disconnects only with the producer credential",
+          "status": "passed",
+          "title": "disconnects only with the producer credential"
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "confirms an already revoked producer without restoring its access",
+          "status": "passed",
+          "title": "confirms an already revoked producer without restoring its access"
+        },
+        {
+          "ancestorTitles": [
+            "service-owned policy on PostgreSQL"
+          ],
+          "fullName": "service-owned policy on PostgreSQL preserves imported short intervals, commits one concurrent revision and replays exactly",
+          "status": "passed",
+          "title": "preserves imported short intervals, commits one concurrent revision and replays exactly"
+        },
+        {
+          "ancestorTitles": [
+            "service-owned policy on PostgreSQL"
+          ],
+          "fullName": "service-owned policy on PostgreSQL enforces a mirror-only enrollment in persisted policy and rejects archive scheduling, restore and runs",
+          "status": "passed",
+          "title": "enforces a mirror-only enrollment in persisted policy and rejects archive scheduling, restore and runs"
+        },
+        {
+          "ancestorTitles": [
+            "service-owned policy on PostgreSQL"
+          ],
+          "fullName": "service-owned policy on PostgreSQL atomically applies one switch and hourly interval to both advanced pipelines",
+          "status": "passed",
+          "title": "atomically applies one switch and hourly interval to both advanced pipelines"
+        },
+        {
+          "ancestorTitles": [
+            "service-owned policy on PostgreSQL"
+          ],
+          "fullName": "service-owned policy on PostgreSQL keeps restored intent paused and deduplicates manual commands without changing schedule",
+          "status": "passed",
+          "title": "keeps restored intent paused and deduplicates manual commands without changing schedule"
+        },
+        {
+          "ancestorTitles": [
+            "service-owned policy on PostgreSQL"
+          ],
+          "fullName": "service-owned policy on PostgreSQL holds recovered schedules before startup and never replays stale manual commands",
+          "status": "passed",
+          "title": "holds recovered schedules before startup and never replays stale manual commands"
+        }
+      ]
+    },
+    {
+      "name": "apps/api/src/servitor.controller.test.ts",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "ancestorTitles": [
+            "Servitor service boundary"
+          ],
+          "fullName": "Servitor service boundary rejects service routes that would check or update the shared host service",
+          "status": "passed",
+          "title": "rejects service routes that would check or update the shared host service"
+        },
+        {
+          "ancestorTitles": [
+            "Servitor service boundary"
+          ],
+          "fullName": "Servitor service boundary registers both backup API names with the existing owner guard",
+          "status": "passed",
+          "title": "registers both backup API names with the existing owner guard"
+        },
+        {
+          "ancestorTitles": [
+            "Servitor service boundary"
+          ],
+          "fullName": "Servitor service boundary checks an existing backup initialization through either local route with the same token",
+          "status": "passed",
+          "title": "checks an existing backup initialization through either local route with the same token"
+        },
+        {
+          "ancestorTitles": [
+            "Servitor service boundary"
+          ],
+          "fullName": "Servitor service boundary gives both public backup agent paths the same Nginx streaming policy",
+          "status": "passed",
+          "title": "gives both public backup agent paths the same Nginx streaming policy"
+        }
+      ]
+    }
+  ]
+}

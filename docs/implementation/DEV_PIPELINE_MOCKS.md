@@ -1,4 +1,4 @@
-# Local pipeline and Neptune fleet preview
+# Local pipeline and backup fleet preview
 
 The Vite development server can add owner-authenticated mock connections to the
 Synchronization page. Enable this from the Saturn repository directory:
@@ -9,7 +9,7 @@ Set-Content -LiteralPath '.tmp/pipeline-mocks.enabled' -Value 'enabled' -Encodin
 
 Refresh http://127.0.0.1:5173/synchronization. The fixture contains:
 
-- Four host recovery connections: Updater, Neptune, Gryphon and Wyvern.
+- Four host recovery connections: Servitor, Servitor Backup, Gryphon and Wyvern.
 - Volt with archive and mirror, Mastermind with mirror only, and Chronos with archive only.
 - Two Windows clients, each with its own mock folder assignment.
 - Seven Linux fleet agents: six online, one offline. One agent has a pending

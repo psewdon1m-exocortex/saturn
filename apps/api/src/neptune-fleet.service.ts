@@ -60,7 +60,7 @@ export function updateCommandJob(command: CommandRow) {
   const state = expired || command.state === "failed" ? "FAILED" : verified ? "COMPLETED" : "WAITING_FOR_AGENT";
   return { id: command.id, request_id: command.id, service: "neptune-update", version: command.payload.version,
     state, created_at: new Date(command.created_at).toISOString(), rollback_available: false,
-    message: expired ? "Remote command expired; the agent did not complete the update." : command.error ?? (verified ? `Agent confirmed installation of Neptune ${String(command.payload.version)}.` : "Waiting for the remote agent to install and report the selected version. No percentage is reported by this protocol."),
+    message: expired ? "Remote command expired; the agent did not complete the update." : command.error ?? (verified ? `Backup agent confirmed installation of version ${String(command.payload.version)}.` : "Waiting for the remote agent to install and report the selected version. No percentage is reported by this protocol."),
     progress: { phase: state, mode: state === "WAITING_FOR_AGENT" ? "indeterminate" : "complete" } };
 }
 

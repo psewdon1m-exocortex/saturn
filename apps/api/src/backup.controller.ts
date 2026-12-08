@@ -63,8 +63,11 @@ export class BackupEnrollmentController {
   @Post("redeem") async redeem(@Body() body: unknown) {
     const redeemed = await this.backups.redeemEnrollment(redeemEnrollmentSchema.parse(body).code);
     if (redeemed.mirrorRoot === undefined) return redeemed;
+    const connection = `${redeemed.namespaceSlug}/${redeemed.deploymentId}`;
+    // Reserve space for the prefix and role within the device display-name limit.
+    const deviceLabel = `Servitor ${connection.slice(0, 64)}`;
     const device = await this.devices.createDevice({
-      name: `Neptune ${redeemed.namespaceSlug}/${redeemed.deploymentId} mirror`,
+      name: `${deviceLabel} mirror`,
       deviceKind: "mirror",
       scopeIds: [redeemed.mirrorRoot === "volt" ? VOLT_RESOURCE_ID : MASTERMIND_RESOURCE_ID],
       rights: { read: true, write: true, move: true, delete: true },
@@ -72,7 +75,7 @@ export class BackupEnrollmentController {
     let reader: Awaited<ReturnType<DeviceService["createDevice"]>> | undefined;
     try {
       if(redeemed.mirrorRoot==="mastermind")reader=await this.devices.createDevice({
-        name:`Neptune ${redeemed.namespaceSlug}/${redeemed.deploymentId} reader`,deviceKind:"mirror",scopeIds:[ROOT_RESOURCE_ID],
+        name:`${deviceLabel} reader`,deviceKind:"mirror",scopeIds:[ROOT_RESOURCE_ID],
         rights:{read:true,write:false,move:false,delete:false},
       });
       await this.backups.attachMirrorDevice(redeemed.serviceId, device.device.id, new Date(), reader?.device.id);

@@ -72,7 +72,7 @@ card; older clients' six-card submissions are normalized the same way.
 Security directly contains Access Key, Kernel connection, Drop upload buffer
 and Trash retention groups, without an Advanced security disclosure. The
 Sessions group and its revoke-all action are removed from Settings. Shared-host
-recovery belongs to the root-only `sudo updater tui`; Saturn exposes no helper
+recovery belongs to the root-only `sudo servitor tui`; Saturn exposes no helper
 recovery form or proxy route. Updater publishes independently encrypted files
 through Gateway under `# sync inner services/updater`, `# sync inner services/neptune`,
 `# sync inner services/gryphon` and `# sync inner services/wyvern`. Storage configuration and upload limits remain available

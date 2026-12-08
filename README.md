@@ -6,10 +6,10 @@ File storage, backup receipts and synchronization pipelines for Exocortex.
 
 [Documentation](docs/README.md) · [Releases](https://github.com/psewdon1m-exocortex/saturn/releases)
 
-Saturn 0.2.20 prepares the first Neptune → Hyperion migration stage. Existing
-clients and registrations keep their behavior. Future clients can explicitly
-select the `hyperion-sync/1` metadata representation without resetting devices,
-roots or cursors. See [the transition contract](docs/implementation/HYPERION_STAGE1.md).
+Hyperion uses Saturn for Windows synchronization. The `hyperion-sync/1`
+metadata representation preserves existing device registrations, roots and
+cursors. See the [transition contract](docs/implementation/HYPERION_STAGE1.md)
+for the signed bridge and supported older clients.
 
 The optional **Storage new** tab at `/storage-new` uses the current shared-link
 visual style for authenticated file browsing. **Storage** at `/files` retains
@@ -124,7 +124,7 @@ immutable.
 Each service keeps its own bootstrap and environment. For Saturn:
 
 ```sh
-curl -fsSL https://github.com/psewdon1m-exocortex/saturn/releases/download/saturn-v0.2.20/bootstrap.sh | sudo sh
+curl -fsSL https://github.com/psewdon1m-exocortex/saturn/releases/latest/download/bootstrap.sh | sudo sh
 sudoedit /etc/vault/.env.production
 sudo chmod 600 /etc/vault/.env.production
 sudo vaultctl validate
@@ -140,7 +140,7 @@ the existing configuration. This also repairs the earlier Linux file-secret
 validation failures:
 
 ```sh
-curl -fsSL https://github.com/psewdon1m-exocortex/saturn/releases/download/saturn-v0.2.20/bootstrap.sh | sudo sh -s -- --refresh
+curl -fsSL https://github.com/psewdon1m-exocortex/saturn/releases/latest/download/bootstrap.sh | sudo sh -s -- --refresh
 ```
 
 Edit only these values in `/etc/vault/.env.production`:
@@ -244,7 +244,7 @@ After linking, `/drop` immediately creates a short-lived multi-client Drop Point
 admission code; clients share the channel lifetime, quota and delivery queue.
 `/drop_status` and `/drop_revoke` inspect or revoke access.
 
-The current six-service deployment, trust, recovery and acceptance contract is documented in [Deployment readiness](DEPLOYMENT_READINESS.md).
+The deployment, trust, recovery and acceptance contract is documented in [Deployment readiness](DEPLOYMENT_READINESS.md).
 
 ## Unified updates (protocol 2)
 
