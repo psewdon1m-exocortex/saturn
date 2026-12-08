@@ -1,0 +1,64 @@
+name: Qualify scoped Saturn 0.2.21 PostgreSQL suites
+
+on:
+  push:
+    branches: [codex/saturn-021-scoped-coherent-recovery]
+
+permissions:
+  contents: read
+
+jobs:
+  exact-source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 07a5a945cd504ff858a17fe55e0725cfd6bb861a
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - name: Run the exact candidate against dedicated local PostgreSQL inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 07a5a945cd504ff858a17fe55e0725cfd6bb861a
+          export EVIDENCE="$RUNNER_TEMP/saturn-scoped-coherent-recovery"
+          mkdir "$EVIDENCE"
+          git rev-parse HEAD > "$EVIDENCE/source.txt"
+          corepack enable
+          corepack prepare pnpm@11.24.0 --activate
+          pnpm install --frozen-lockfile
+          pnpm -r --filter @saturn/api... --filter @saturn/protection... build
+          cat > "$RUNNER_TEMP/scoped-coherent-recovery.sh" <<'SCRIPT'
+          set -euo pipefail
+          set -euo pipefail
+          parent="$(jq -er '.fixtureDirectory' "$STAGE3_CHAT_A_FIXTURE")"
+          id="$(jq -er '.containerId | select(test("^[a-f0-9]{64}$"))' "$STAGE3_CHAT_A_FIXTURE")"
+          db="recovery_source_$(openssl rand -hex 16)"
+          docker exec "$id" psql -XAt -U postgres -d postgres -v ON_ERROR_STOP=1 -c "CREATE DATABASE $db"
+          export SYNC_RECOVERY_TEST_FIXTURE="$parent/private-coherent-recovery.json"
+          node --input-type=module - "$STAGE3_CHAT_A_FIXTURE" "$SYNC_RECOVERY_TEST_FIXTURE" "$db" <<'SOURCE'
+          import {writeFileSync,readFileSync} from 'node:fs';
+          const [original,destination,database]=process.argv.slice(2);
+          const fixture=JSON.parse(readFileSync(original,'utf8'));
+          const url=new URL(fixture.databaseUrl);
+          url.pathname='/'+database;
+          fixture.databaseUrl=url.href;
+          writeFileSync(destination,JSON.stringify(fixture),{mode:0o600,flag:'wx'});
+          SOURCE
+          status=0
+          pnpm --filter @saturn/recovery exec vitest run src/coherent-recovery.integration.test.ts \
+            --maxWorkers=1 --reporter=json --outputFile "$EVIDENCE/coherent-recovery.json" || status="$?"
+          printf '%s\n' "$status" > "$EVIDENCE/coherent-recovery.exit"
+          exit "$status"
+          SCRIPT
+          node scripts/ci-workspace-inputs.mjs -- bash "$RUNNER_TEMP/scoped-coherent-recovery.sh"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: saturn-scoped-coherent-recovery-07a5a94
+          path: ${{ runner.temp }}/saturn-scoped-coherent-recovery/
+          if-no-files-found: error
+          retention-days: 30
