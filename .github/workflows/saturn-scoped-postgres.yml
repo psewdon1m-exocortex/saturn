@@ -1,0 +1,66 @@
+name: Qualify scoped Saturn 0.2.21 PostgreSQL suites
+
+on:
+  push:
+    branches: [codex/saturn-021-scoped-postgres]
+
+permissions:
+  contents: read
+
+jobs:
+  exact-source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 491408fafd18de4f9d2c4d50c82e03c4c559f70c
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - name: Run the exact candidate against dedicated local PostgreSQL inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 491408fafd18de4f9d2c4d50c82e03c4c559f70c
+          export EVIDENCE="$RUNNER_TEMP/saturn-scoped-postgres"
+          mkdir "$EVIDENCE"
+          git rev-parse HEAD > "$EVIDENCE/source.txt"
+          corepack enable
+          corepack prepare pnpm@11.24.0 --activate
+          pnpm install --frozen-lockfile
+          pnpm -r --filter @saturn/api... --filter @saturn/protection... build
+          cat > "$RUNNER_TEMP/scoped-postgres.sh" <<'SCRIPT'
+          set -euo pipefail
+          suffix="$(openssl rand -hex 6)"
+          name="saturn_test_matrix_drop18_$suffix"
+          id="$(jq -er '.containerId | select(test("^[a-f0-9]{64}$"))' "$STAGE3_CHAT_A_FIXTURE")"
+          docker exec "$id" psql -XAt -U postgres -d postgres -v ON_ERROR_STOP=1 -c "CREATE DATABASE $name"
+          export SATURN_DROP_RETRY_TEST_DATABASE_URL="${DATABASE_URL%/*}/$name"
+          export SATURN_DROP_TEST_DATABASE_URL="$SATURN_DROP_RETRY_TEST_DATABASE_URL"
+          export DATABASE_URL="$SATURN_DROP_RETRY_TEST_DATABASE_URL"
+          pnpm --filter @saturn/database migrate
+          result=0
+          run_suite() {
+            local package="$1" name="$2"
+            local status=0
+            pnpm --filter "$package" exec vitest run "src/$name.integration.test.ts" --maxWorkers=1 \
+              --reporter=json --outputFile "$EVIDENCE/$name.json" || status="$?"
+            printf '%s\n' "$status" > "$EVIDENCE/$name.exit"
+            if (( status != 0 )); then result=1; fi
+          }
+          run_suite @saturn/api drop-retry-window
+          run_suite @saturn/api startup-maintenance-drain
+          run_suite @saturn/drop drop-transfer-lease
+          run_suite @saturn/drop postgres-drop-replay
+          exit "$result"
+          SCRIPT
+          node scripts/ci-workspace-inputs.mjs -- bash "$RUNNER_TEMP/scoped-postgres.sh"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: saturn-scoped-postgres-491408f
+          path: ${{ runner.temp }}/saturn-scoped-postgres/
+          if-no-files-found: error
+          retention-days: 30
