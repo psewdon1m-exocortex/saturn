@@ -21,10 +21,14 @@ const url=process.env.INCREMENTAL_METADATA_DATABASE_URL;
 const directory=process.env.INCREMENTAL_SOCKET_DIRECTORY;
 const source=process.env.INCREMENTAL_SOCKET_SOURCE;
 const proofFile=process.env.INCREMENTAL_METADATA_POSTGRES_PROOF;
-const neptune=process.env.INCREMENTAL_SOCKET_NEPTUNE;
+const hyperion=process.env.INCREMENTAL_SOCKET_HYPERION;
+const clientRoot=hyperion??process.env.INCREMENTAL_SOCKET_NEPTUNE;
+const clientProject=hyperion
+  ? 'tests/Hyperion.Core.Tests/Hyperion.Core.Tests.csproj'
+  : 'tests/Neptune.Core.Tests/Neptune.Core.Tests.csproj';
 
-it.skipIf(!url||!directory||!source||!proofFile||!neptune)('production Windows metadata reader verifies physical100k through actual HTTPS, Nest and PostgreSQL',async()=>{
-  if(!url||!directory||!source||!proofFile||!neptune)throw Error('Explicit own socket fixture required');
+it.skipIf(!url||!directory||!source||!proofFile||!clientRoot)('production Windows metadata reader verifies physical100k through actual HTTPS, Nest and PostgreSQL',async()=>{
+  if(!url||!directory||!source||!proofFile||!clientRoot)throw Error('Explicit own socket fixture required');
   const sourceRoot=source;
   const proof=JSON.parse(await fs.readFile(proofFile,'utf8')) as {id:string;name:string;imageId:string;created:string;hostPort:number;labels:Record<string,string>};
   const inspected=spawnSync('C:/Program Files/Docker/Docker/resources/bin/docker.exe',['container','inspect',proof.id],{encoding:'utf8',windowsHide:true,timeout:30000});
@@ -90,9 +94,9 @@ it.skipIf(!url||!directory||!source||!proofFile||!neptune)('production Windows m
       certificateFile:tls.certificate,certificateSha256:tls.sha256,source,directory:run}),{flag:'wx',mode:0o600});
     const env:NodeJS.ProcessEnv={...process.env,INCREMENTAL_SOCKET_SPEC:spec};delete env.INCREMENTAL_METADATA_DATABASE_URL;
     const result=await new Promise<number>((resolve,reject)=>{
-      const child=spawn(process.env.INCREMENTAL_SOCKET_DOTNET??'dotnet',['test','tests/Neptune.Core.Tests/Neptune.Core.Tests.csproj','--no-build','--no-restore',
+      const child=spawn(process.env.INCREMENTAL_SOCKET_DOTNET??'dotnet',['test',clientProject,'--no-build','--no-restore',
         '--filter','FullyQualifiedName~ActualSaturnHttpsResolvesPhysical100kAndRejectsBadTrustCredentialAndPeerRoot','--logger',`trx;LogFileName=socket-native-${name}.trx`,
-        '--results-directory',path.resolve(directory,'../../results')],{cwd:neptune,env,windowsHide:true,shell:false,stdio:['ignore','pipe','pipe']});
+        '--results-directory',path.resolve(directory,'../../results')],{cwd:clientRoot,env,windowsHide:true,shell:false,stdio:['ignore','pipe','pipe']});
       const output:string[]=[];child.stdout.on('data',(chunk:Buffer)=>output.push(chunk.toString()));child.stderr.on('data',(chunk:Buffer)=>output.push(chunk.toString()));
       child.once('error',reject);child.once('exit',code=>{void fs.writeFile(path.join(run,'client.log'),output.join('')).then(()=>resolve(code??1),reject);});
     });
