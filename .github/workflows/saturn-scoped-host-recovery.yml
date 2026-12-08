@@ -64,7 +64,7 @@ jobs:
           pnpm -r --filter @saturn/api... --filter @saturn/protection... build
           status=0
           node scripts/ci-workspace-inputs.mjs -- pnpm --filter @saturn/api exec vitest run src/host-recovery-http.integration.test.ts \
-            --maxWorkers=1 --reporter=json --outputFile "$EVIDENCE/host-recovery-http.json" || status="$?"
+            --testNamePattern "enrolls, publishes, downloads, decrypts and restores with the actual Go Updater client" --maxWorkers=1 --reporter=json --outputFile "$EVIDENCE/host-recovery-http.json" || status="$?"
           printf '%s\n' "$status" > "$EVIDENCE/host-recovery-http.exit"
           exit "$status"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
