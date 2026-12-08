@@ -54,6 +54,17 @@ jobs:
           run_suite @saturn/api startup-maintenance-drain
           run_suite @saturn/drop drop-transfer-lease
           run_suite @saturn/drop postgres-drop-replay
+          owner_name="matrix02_owner125_$suffix"
+          docker exec "$id" psql -XAt -U postgres -d postgres -v ON_ERROR_STOP=1 -c "CREATE DATABASE $owner_name"
+          export OWNER_RECOVERY_TEST_DATABASE_URL="${DATABASE_URL%/*}/$owner_name"
+          DATABASE_URL="$OWNER_RECOVERY_TEST_DATABASE_URL" pnpm --filter @saturn/database migrate
+          docker exec "$id" psql -XAt -U postgres -d "$owner_name" -v ON_ERROR_STOP=1 \
+            -c "INSERT INTO sync_backend_executor (backend_identity,generation,writer_login,writer_owner) VALUES ('qualification',gen_random_uuid(),'postgres','postgres')"
+          run_suite @saturn/recovery backend-owner-process
+          COMPLETION_PROGRESS_BENCHMARK=1 pnpm --filter @saturn/api exec vitest run src/completion-progress-scale.benchmark.test.ts \
+            --maxWorkers=1 --reporter=json --outputFile "$EVIDENCE/completion-progress-scale.json" || result=1
+          metadata="$STAGE3_CHAT_A_EVIDENCE/completion-progress-scale/result.json"
+          if test -f "$metadata"; then cp "$metadata" "$EVIDENCE/completion-progress-measurement.json"; fi
           exit "$result"
           SCRIPT
           node scripts/ci-workspace-inputs.mjs -- bash "$RUNNER_TEMP/scoped-postgres.sh"
