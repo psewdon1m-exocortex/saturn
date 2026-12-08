@@ -1,0 +1,66 @@
+name: Compare Saturn 0.2.20 and 0.2.21 small-file throughput
+
+on:
+  push:
+    branches: [codex/saturn-021-deployed-schema-throughput]
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - name: Compare exact sources against the unchanged 50 files per second gate
+        shell: bash
+        run: |
+          set -euo pipefail
+          corepack enable
+          corepack prepare pnpm@11.24.0 --activate
+          mkdir "$RUNNER_TEMP/comparison"
+          result=0
+          for candidate in \
+              '0.2.20 f1a587df58681553f430d4de940c69757029e99a' \
+              '0.2.21 491408fafd18de4f9d2c4d50c82e03c4c559f70c'; do
+            read -r version revision <<< "$candidate"
+            source="$RUNNER_TEMP/saturn-$version"
+            export COMPARISON_REPORT="$RUNNER_TEMP/comparison/$version"
+            mkdir "$COMPARISON_REPORT"
+            git worktree add --detach "$source" "$revision"
+            (
+              cd "$source"
+              test "$(git rev-parse HEAD)" = "$revision"
+              printf '%s\n' "$revision" > "$COMPARISON_REPORT/source.txt"
+              pnpm install --frozen-lockfile
+              export SMALL_FILE_BENCHMARK=1 SMALL_FILE_BENCHMARK_LABEL=comparison SMALL_FILE_BENCHMARK_MIGRATION=131
+              node scripts/ci-workspace-inputs.mjs -- bash -c '
+                pnpm --filter @saturn/api exec vitest run src/small-file-throughput.benchmark.test.ts \
+                  --maxWorkers=1 --reporter=json --outputFile "$COMPARISON_REPORT/vitest.json"
+                test_exit=$?
+                evidence="$STAGE3_CHAT_A_EVIDENCE/smallfile-comparison/result.json"
+                if test -f "$evidence"; then
+                  jq "{count,bytesPerFile,elapsedMs,filesPerSecond,fullShaReadback,replayUnchangedVersions,scope,commandTimings,groups}" \
+                    "$evidence" > "$COMPARISON_REPORT/measurement.json"
+                fi
+                exit "$test_exit"
+              '
+            ) && status=0 || status=$?
+            printf '%s\n' "$status" > "$COMPARISON_REPORT/exit.txt"
+            if [[ "$status" != 0 ]]; then result=1; fi
+          done
+          exit "$result"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: saturn-exact-throughput-comparison
+          path: ${{ runner.temp }}/comparison/
+          if-no-files-found: error
+          retention-days: 30
