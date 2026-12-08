@@ -151,7 +151,7 @@ it.skipIf(!databaseUrl || !auditRoot)("proves bounded ID metadata over HTTP and 
     };
     const capabilities = await request(capsUrl);
     expect(capabilities.statusCode).toBe(200); expect(capabilities.headers.get("cache-control")).toBe("no-store");
-    expect(capabilities.json()).toMatchObject({ features: { metadataBatch: true, snapshot: false, deltaFeed: false, batchResolve: false,
+    expect(capabilities.json()).toMatchObject({ features: { metadataBatch: true, snapshot: false, deltaFeed: false, batchResolve: true,
       batchDirectories: false, conditionalVersions: false, newSyncEngine: false }, limits: { maxAncestorHops: 128 } });
     expect(capabilities.json()).not.toHaveProperty("serverEpoch"); checks.push("honest-capabilities");
 
