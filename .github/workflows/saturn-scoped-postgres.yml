@@ -97,10 +97,10 @@ jobs:
           docker exec -i "$id" psql -XAt -U postgres -d "$absent_name" -v ON_ERROR_STOP=1 \
             -v service="$service" -v run="$run" -v task="$task" -v owner="$owner" -v fence="$fence" \
             -v generation="$generation" -v part="$part" <<'SQL'
-          INSERT INTO backup_services (id,slug,name,token_hash,state,require_encryption,max_backup_bytes,
+          INSERT INTO backup_services (id,slug,namespace_slug,deployment_id,name,token_hash,state,require_encryption,max_backup_bytes,
             daily_quota_bytes,stored_quota_bytes,max_concurrent_runs,freshness_sla_ms,retention_daily,
             retention_weekly,retention_monthly,retention_yearly,created_at,updated_at)
-          VALUES (:'service','scoped-test','Scoped test',repeat('a',64),'active',true,1024,4096,4096,1,60000,
+          VALUES (:'service','scoped-test','scoped-test','diagnostic','Scoped test',repeat('a',64),'active',true,1024,4096,4096,1,60000,
             1,0,0,0,now(),now());
           INSERT INTO service_backup_runs (id,service_id,client_key_hash,filename,source_created_at,backup_type,
             expected_size,expected_sha256,source_version,encrypted,state,temp_path,final_path,created_at,updated_at)
