@@ -10,6 +10,19 @@ describe("inactive resource HTTP refusal", () => {
     expect(reply.status).toHaveBeenCalledWith(403);
     expect(reply.send).toHaveBeenCalledWith({ statusCode: 403, code: "backup_artifact_immutable", message });
   });
+  it("preserves the identity conflict response for duplicate backup registrations", () => {
+    const reply = { status: vi.fn().mockReturnThis(), send: vi.fn() };
+    const error = new Error("duplicate key value violates unique constraint");
+    new SaturnApiExceptionFilter().catch(error, { switchToHttp: () => ({ getResponse: () => reply }) } as unknown as ArgumentsHost);
+
+    expect(reply.status).toHaveBeenCalledWith(409);
+    expect(reply.send).toHaveBeenCalledWith({
+      statusCode: 409,
+      code: "identity_conflict",
+      message: "An active backup client identity already owns this project/server pair or mirror root",
+    });
+  });
+
   it.each(["Resource is not an active file", "Resource is not an active folder", "Upload parent is not active"])("returns a client refusal for %s", message => {
     const reply = { status: vi.fn().mockReturnThis(), send: vi.fn() };
     new SaturnApiExceptionFilter().catch(new Error(message), { switchToHttp: () => ({ getResponse: () => reply }) } as unknown as ArgumentsHost);
