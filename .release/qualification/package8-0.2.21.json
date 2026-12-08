@@ -1,6 +1,6 @@
 {
   "schema": "saturn.release-qualification.v2",
-  "at": "2026-12-08T08:04:07.031Z",
+  "at": "2026-12-08T08:09:46.224Z",
   "version": "0.2.21",
   "runtimeBaseline": "f17f7ef31e9a8a4aa4402b76fbc2c16764aa5340",
   "ordinaryCasesAtReview": 2195,
@@ -208,8 +208,8 @@
     },
     {
       "path": ".release/qualification/saturn-0.2.21/prepared-host-runtime.json",
-      "sha256": "9264aa78c619c75c18d5074d837b0efcc1bb96dd291886db92fb1c8811634d8d",
-      "bytes": 1316
+      "sha256": "b8cebe7d9042d3fb4457bce2209cac21bfed3470c1de8f9aabd63b1ce42af434",
+      "bytes": 1326
     },
     {
       "path": ".release/qualification/saturn-0.2.21/test-bootstrap.sh",
@@ -6197,7 +6197,7 @@
       "bytes": 1405
     },
     {
-      "path": "scripts/qualify-saturn-prepared-host.test.ts",
+      "path": "scripts/qualify-saturn-prepared-host.test.mjs",
       "sha256": "a1f2f67a64ae6c9ec95ef788723d266f666339c0ff70feacc5e2aafb0692f85a",
       "bytes": 3724
     },
@@ -9795,8 +9795,8 @@
   ],
   "evidence": {
     "path": ".release/qualification/package8-0.2.21-evidence.json",
-    "bytes": 182504,
-    "sha256": "36948c8a43e408fd8262be737bec1fc5e3583c9d31a3cb7bfe6c905de4cd9175"
+    "bytes": 182505,
+    "sha256": "c9bcbd0bd59a9478228f5a491b9c8c1e814c1e77e8afdaf919e06ba529334d95"
   },
   "cases": [
     {

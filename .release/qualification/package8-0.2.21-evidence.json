@@ -1,6 +1,6 @@
 {
   "schema": "saturn.reviewed-qualification-evidence.v1",
-  "at": "2026-12-08T08:04:07.031Z",
+  "at": "2026-12-08T08:09:46.224Z",
   "scope": "Current source qualification, including explicit retained predecessor predicates and separately joined current fixture scopes. Final OCI and signed bundle qualification remain separate.",
   "ordinaryReference": {
     "source": "0a626dcfd86ca79625d1892cf899b0e5053eb465",
@@ -964,14 +964,14 @@
           "sha256": "4a33a206a1d67fa8f1840753d130856e988170829bae312a094a8b81fbff6b37"
         },
         {
-          "path": "scripts/qualify-saturn-prepared-host.test.ts",
+          "path": "scripts/qualify-saturn-prepared-host.test.mjs",
           "sha256": "a1f2f67a64ae6c9ec95ef788723d266f666339c0ff70feacc5e2aafb0692f85a"
         }
       ],
       "reports": [
         {
           "path": ".release/qualification/saturn-0.2.21/prepared-host-runtime.json",
-          "sha256": "9264aa78c619c75c18d5074d837b0efcc1bb96dd291886db92fb1c8811634d8d",
+          "sha256": "b8cebe7d9042d3fb4457bce2209cac21bfed3470c1de8f9aabd63b1ce42af434",
           "assertions": [
             "prepares and refreshes the signed Saturn host fixture while retaining operator configuration and token bytes",
             "checks the current preparation, ingress and static-host contracts"
