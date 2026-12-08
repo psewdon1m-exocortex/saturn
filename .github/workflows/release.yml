@@ -23,7 +23,7 @@ jobs:
       contents: read
     uses: ./.github/workflows/verify.yml
     with:
-      volt-ref: ee87a3cb8821bbc042f8573bc58bea4d675aeafe
+      volt-ref: e66fcb7b3c39311d42e29e92fd511e29c813bc91
       mastermind-ref: 668b733b1a2921c81f0a07d0ba3d5a065f38e1d3
 
   release:
@@ -38,7 +38,7 @@ jobs:
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           repository: psewdon1m-exocortex/kernel
-          ref: 22d5db8d9a80cd280abc042aaec7220c5d94302b
+          ref: ef127ae53375bf375b0f867117b36e469b00bfe2
           path: .kernel-contract
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
