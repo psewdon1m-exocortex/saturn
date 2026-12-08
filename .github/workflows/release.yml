@@ -23,7 +23,7 @@ jobs:
       contents: read
     uses: ./.github/workflows/verify.yml
     with:
-      volt-ref: 769a6969912e829697f5db0236f9b4b3b32de571
+      volt-ref: ee87a3cb8821bbc042f8573bc58bea4d675aeafe
       mastermind-ref: 668b733b1a2921c81f0a07d0ba3d5a065f38e1d3
 
   release:
@@ -34,11 +34,11 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           fetch-depth: 0
-      - name: Check out the Kernel 0.4.7 release contract
+      - name: Check out the Kernel 0.4.8 release contract
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           repository: psewdon1m-exocortex/kernel
-          ref: 7cbc0aaf9f4735fadafa518671dfe25128751ec0
+          ref: 22d5db8d9a80cd280abc042aaec7220c5d94302b
           path: .kernel-contract
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
