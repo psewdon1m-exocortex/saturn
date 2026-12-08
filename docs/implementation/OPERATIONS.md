@@ -14,10 +14,9 @@ the complete production-like gate for pull requests, `main` and legacy
 unscoped `v*` tags. The release workflow accepts only protected
 `saturn-vMAJOR.MINOR.PATCH` tag pushes, builds candidate OCI images once with
 SBOM/provenance, tests those exact digests, signs the release manifest and
-refuses replacement of existing version tags/releases. Publish the pinned
-Updater release first. Updater 0.4.0 introduced module-scoped Saturn tag
-resolution; the current coordinated deployment baseline requires 0.4.9 or
-newer.
+refuses replacement of existing version tags/releases. Publish the Servitor release selected by [.release/servitor.tag](../../.release/servitor.tag)
+before the Saturn release. Saturn installs the compatibility asset from that
+exact Servitor tag.
 The Ed25519 and RSA private keys exist only in GitHub Secrets and are exposed
 only to the protected release-signing job. CI derives the public counterparts
 and embeds them in the exact versioned `bootstrap.sh`. On a clean host bootstrap
@@ -26,8 +25,9 @@ creates `/etc/exocortex/release-trust/saturn.pem` and
 service download and never replaces an existing mismatching key automatically.
 No `scp`, manual release-key fingerprint or separately downloaded public key is
 part of this trust path.
-Every signed Saturn bundle also contains the checksum-verified Updater version
-pinned in `.release/updater.version`; CI refuses to build with another version.
+The Saturn release bundles the Servitor installer selected by
+[.release/servitor.version](../../.release/servitor.version) and verified against
+[.release/servitor.sha256](../../.release/servitor.sha256).
 
 ## First installation
 
@@ -37,7 +37,7 @@ pinned in `.release/updater.version`; CI refuses to build with another version.
    manifest; only after verification may it trust image digests or download
    service files. It writes the verified release version and immutable image
    digests into the machine-owned release lock, generates the database password,
-   six application peppers, a dedicated production SFTP key, the Updater token
+   six application peppers, a dedicated production SFTP key, the Servitor token
    and socket group IDs, and preserves existing values. If
    `/root/saturn-storage-ed25519` already contains a dedicated SFTP key, it is
    imported; otherwise a new key is generated. Release-signing keys are never
@@ -64,7 +64,7 @@ pinned in `.release/updater.version`; CI refuses to build with another version.
    Do not copy or install a release-signing private key on the server.
 5. Run `vaultctl validate`, then `vaultctl install`. Validation materializes the
    owner Access Key as a protected file secret. The latter installs or
-   safely upgrades the bundled Updater and registers the `saturn` head before
+   safely upgrades the bundled Servitor installer and registers the `saturn` head before
    starting Saturn API and web processes on loopback only. Host secret files
    remain `root:root 0600`; a root-only, networkless validation container reads
    them, and a one-shot initializer copies application-readable forms into a

@@ -25,7 +25,7 @@ contract. See [embedded documentation and verification](docs/implementation/EMBE
 
 Synchronization includes the **Pluto · Linux files and folders** type and an **Outdoor backups · Pluto** card. Creation requires only a connection name. A 15-minute setup code enrolls the standalone Pluto TUI into `backups/pluto/<connection name>`. Sources, interval and the separate copying switch are owned by Pluto. Synchronization fleet displays Pluto separately alongside the other clients.
 
-Pluto uploads ordinary files, preserves source hierarchy and retains at most ten active versions per file including the current file. Its capability is isolated to its assigned folder and cannot move or delete data. Confirmed Revoke invalidates access while preserving stored files and retained versions. Migration `0044_pluto_outdoor` adds the constrained device kind and observed status. The implementation contract and installation workflow are in the workspace `pluto/README.md` and the approved `.docs/decisions/2026-10-05-pluto-outdoor.md` decision.
+Pluto uploads ordinary files, preserves source hierarchy and retains at most ten active versions per file including the current file. Its capability is isolated to its assigned folder and cannot move or delete data. Confirmed Revoke invalidates access while preserving stored files and retained versions. Migration `0044_pluto_outdoor` adds the constrained device kind and observed status. The implementation contract and installation workflow are in the [Pluto repository](https://github.com/psewdon1m-exocortex/pluto) and the [outdoor synchronization decision](https://github.com/psewdon1m-exocortex/general/blob/main/decisions/2026-10-05-pluto-outdoor.md).
 
 > Documentation authority: the workspace-wide [Part 00](https://github.com/psewdon1m-exocortex/general/blob/main/PART_00_SYSTEM_UNIFICATION_SPECIFICATION.md)
 > and its applicable Parts are normative. This repository documents
@@ -37,7 +37,7 @@ Pluto uploads ordinary files, preserves source hierarchy and retains at most ten
 After native checks and before every push, complete the checks required by
 [Part 06 — Unified acceptance checklist](https://github.com/psewdon1m-exocortex/general/blob/main/PART_06_UNIFIED_ACCEPTANCE_CHECKLIST.md) and run the versioned policy in
 `.github/pre-push-gate.json` through `scripts/pre-push-gate.py`. CI repeats the
-gate on `main`. Security is always reviewed; backup/restore, updater, embedded
+gate on `main`. Security is always reviewed; backup/restore, service updates, embedded
 Documentation and affected technical docs are reviewed when relevant. Apply
 SEO/GEO checks to intentionally public/indexable surfaces and concealment,
 crawler and probe-resistance checks to private or authenticated surfaces.
@@ -72,18 +72,17 @@ CLI-сценарием. После подключения переключате
 Synchronization остаётся местом для подключения и наблюдения за агентами.
 Управление во вкладке Synchronization доступно по действующей сессии владельца
 без повторного ввода Access Key; изменяющие запросы сохраняют CSRF-защиту.
-Экран содержит шесть рабочих карточек: создание pipeline, сводку Neptune
-fleet, host recovery-службы, service/Volt/Mastermind pipeline, Windows sync
-и Outdoor backups · Pluto.
-Host recovery представлен пятью полностью независимыми pipeline для Gryphon,
-Wyvern, Updater, Neptune и Window. На сервере создаются только фактически нужные
-подключения; каждое имеет собственные setup code и revoke. Volt связывает архив
-с зеркалом `personal.volt`, а Mastermind — архив
-с полным файловым зеркалом `/mastermind`: в Storage видны отдельные файлы и
-каталоги, а не `vault.zip`. Windows получает постоянный scoped credential только
-после одноразового обмена setup code внутри Neptune и сообщает heartbeat.
-Перед обновлением Neptune до версии с `policy_protocol: 1` установите
-совместимый Saturn: новый агент передаёт в него запросы политики.
+В Synchronization видны создание pipeline, состояние агентов резервирования,
+host recovery, резервирование сервисов и зеркала Volt/Mastermind,
+Windows-синхронизация Hyperion и Outdoor backups · Pluto.
+
+Для восстановления хоста Gryphon, Wyvern, Servitor, агент резервирования
+Servitor и Window используют отдельные pipeline. У каждого подключения свои
+setup code и revoke. Volt связывает архив с зеркалом `personal.volt`,
+а Mastermind — архив с полным файловым зеркалом `/mastermind`.
+Hyperion получает постоянный scoped credential после одноразового обмена
+setup code и сообщает heartbeat. При обновлении используйте уже действующее
+подключение.
 
 ## Verification
 
@@ -113,19 +112,19 @@ release availability. Record the actual installed image/package digests,
 migration ledger, storage layout and signed target assets before an upgrade.
 
 Production releases are created only by tags matching
-`saturn-vMAJOR.MINOR.PATCH`. The current fix identity is `saturn-v0.2.13`; its
-versioned OCI repositories are `saturn-app` and `saturn-web`, and its
-installation bundle is `saturn-0.2.13.zip`. Legacy unscoped tags such as
-`v0.0.1` run verification only and cannot publish a Saturn release. Publish
-the pinned `updater-v0.6.17` dependency before the Saturn tag. Existing
-releases through `saturn-v0.2.8` remain immutable.
+`saturn-vMAJOR.MINOR.PATCH`. The [stable release](https://github.com/psewdon1m-exocortex/saturn/releases/latest)
+links to the signed bundle, manifest and immutable OCI digests. Legacy unscoped
+tags run verification only. Before a new Saturn release, verify the Servitor
+dependency in [.release/servitor.tag](.release/servitor.tag) and
+[.release/servitor.sha256](.release/servitor.sha256). Existing releases remain
+immutable.
 
 ## Production installation
 
 Each service keeps its own bootstrap and environment. For Saturn:
 
 ```sh
-curl -fsSL https://github.com/psewdon1m-exocortex/saturn/releases/download/saturn-v0.2.13/bootstrap.sh | sudo sh
+curl -fsSL https://github.com/psewdon1m-exocortex/saturn/releases/download/saturn-v0.2.20/bootstrap.sh | sudo sh
 sudoedit /etc/vault/.env.production
 sudo chmod 600 /etc/vault/.env.production
 sudo vaultctl validate
@@ -141,7 +140,7 @@ the existing configuration. This also repairs the earlier Linux file-secret
 validation failures:
 
 ```sh
-curl -fsSL https://github.com/psewdon1m-exocortex/saturn/releases/download/saturn-v0.2.13/bootstrap.sh | sudo sh -s -- --refresh
+curl -fsSL https://github.com/psewdon1m-exocortex/saturn/releases/download/saturn-v0.2.20/bootstrap.sh | sudo sh -s -- --refresh
 ```
 
 Edit only these values in `/etc/vault/.env.production`:
@@ -250,18 +249,18 @@ The current six-service deployment, trust, recovery and acceptance contract is d
 ## Unified updates (protocol 2)
 
 See [Update protocol, saved ZIP and first migration](docs/UPDATE-PROTOCOL.md).
-The UI uses Updater **0.6.17**, an exact selected version, the standard ZIP saved
-on the operator PC, and durable status/progress for Saturn releases. Shared
+Saturn Settings selects an exact release and records durable progress through
+Servitor. Save the standard pre-update ZIP on the operator PC. Shared
 Servitor and Gryphon release operations use `sudo servitor tui` on the
 host. No update ZIP is retained on the application host.
 
 Release builds pin the published Servitor compatibility installer by the SHA-256 in
 `.release/servitor.sha256` and verify it before extraction. This digest was
-verified against the production-signed Updater manifest and existing trust key.
+verified against the signed Servitor compatibility manifest and existing trust key.
 
 ## Enrollment update — 2026-10-05
 
-Host recovery names derive from component + Server ID. Volt/Mastermind registration selects archive, mirror or both. Windows Connection name creates its dedicated server folder and is returned to Neptune; server-side DAV authorization protects its root and excludes other connections. Migration 0042 adds these capabilities; legacy unbound Windows clients require isolated setup. See the accepted [central decision](https://github.com/psewdon1m-exocortex/general/blob/main/decisions/2026-10-05-synchronization-enrollment.md).
+Host recovery names derive from component + Server ID. Volt/Mastermind registration selects archive, mirror or both. Windows Connection name creates its dedicated server folder and is returned to the Hyperion client; server-side DAV authorization protects its root and excludes other connections. Migration 0042 adds these capabilities; legacy unbound Windows clients require isolated setup. See the accepted [central decision](https://github.com/psewdon1m-exocortex/general/blob/main/decisions/2026-10-05-synchronization-enrollment.md).
 
 ## Targeted test lanes
 
