@@ -1,0 +1,76 @@
+name: Qualify Saturn 0.2.21 with Servitor 0.6.30 host recovery
+
+on:
+  push:
+    branches: [codex/saturn-021-scoped-host-recovery]
+
+permissions:
+  contents: read
+
+jobs:
+  exact-source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 491408fafd18de4f9d2c4d50c82e03c4c559f70c
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: psewdon1m-exocortex/servitor
+          ref: 79e2e168f08bda4ac05c98607a35d4ef255edd21
+          path: .isolated-servitor
+          persist-credentials: false
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: .isolated-servitor/go.mod
+          cache: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - name: Test exact host-recovery client and candidate on isolated PostgreSQL
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 491408fafd18de4f9d2c4d50c82e03c4c559f70c
+          test "$(git -C .isolated-servitor rev-parse HEAD)" = 79e2e168f08bda4ac05c98607a35d4ef255edd21
+          export EVIDENCE="$RUNNER_TEMP/saturn-host-recovery"
+          mkdir "$EVIDENCE"
+          git rev-parse HEAD > "$EVIDENCE/source.txt"
+          git -C .isolated-servitor rev-parse HEAD > "$EVIDENCE/servitor-source.txt"
+          if getent ahostsv4 host.docker.internal >/dev/null; then
+            test "$(getent ahostsv4 host.docker.internal | awk '{print $1}' | sort -u)" = 127.0.0.1
+          else
+            printf '%s\n' '127.0.0.1 host.docker.internal' | sudo tee -a /etc/hosts >/dev/null
+          fi
+          export UPDATER_HTTP_TEST_SOURCE="$GITHUB_WORKSPACE/.isolated-servitor"
+          export SATURN_CLIENT_TEST="$RUNNER_TEMP/saturn-host-recovery.test"
+          (cd "$UPDATER_HTTP_TEST_SOURCE" && go test -c -tags=saturnintegration -o "$SATURN_CLIENT_TEST" ./internal/hostrecovery)
+          export SATURN_HOST_RECOVERY_TEST_EVIDENCE_DIR="$(mktemp -d /tmp/saturn-host-recovery-custody.XXXXXXXX)"
+          export SATURN_HOST_RECOVERY_OWNED_GO_RUNNER="$RUNNER_TEMP/saturn-host-recovery-client.mjs"
+          cat > "$SATURN_HOST_RECOVERY_OWNED_GO_RUNNER" <<'CLIENT'
+          import {spawnSync} from 'node:child_process';
+          const endpoint = new URL(process.argv[2]);
+          if (endpoint.hostname !== 'host.docker.internal' || endpoint.protocol !== 'http:' || !endpoint.port) throw Error('Owned endpoint required');
+          const result = spawnSync(process.env.SATURN_CLIENT_TEST,
+            ['-test.run', '^TestActualSaturnHostRecoveryHTTP$', '-test.v', '-test.timeout', '120s'],
+            {env:{...process.env, UPDATER_SATURN_HTTP_TEST_URL:endpoint.href}, stdio:'inherit', timeout:125_000});
+          process.exitCode = result.status ?? 1;
+          CLIENT
+          corepack enable
+          corepack prepare pnpm@11.24.0 --activate
+          pnpm install --frozen-lockfile
+          pnpm -r --filter @saturn/api... --filter @saturn/protection... build
+          status=0
+          node scripts/ci-workspace-inputs.mjs -- pnpm --filter @saturn/api exec vitest run src/host-recovery-http.integration.test.ts \
+            --maxWorkers=1 --reporter=json --outputFile "$EVIDENCE/host-recovery-http.json" || status="$?"
+          printf '%s\n' "$status" > "$EVIDENCE/host-recovery-http.exit"
+          exit "$status"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: saturn-scoped-host-recovery-491408f
+          path: ${{ runner.temp }}/saturn-host-recovery/
+          if-no-files-found: error
+          retention-days: 30
