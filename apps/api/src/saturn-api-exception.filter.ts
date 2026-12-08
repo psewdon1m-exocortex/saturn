@@ -27,7 +27,7 @@ function safeError(error: Error): { readonly statusCode: number; readonly code: 
   if (/already|exists|offset mismatch|concurrently|in progress|reconciliation|cancelled|not paused|not controllable|client disconnected/i.test(message)) {
     return { statusCode: 409, code: "conflict", message };
   }
-  if (/duplicate|unique constraint/i.test(message)) return { statusCode: 409, code: "identity_conflict", message: "An active Neptune identity already owns this project/server pair or mirror root" };
+  if (/duplicate|unique constraint/i.test(message)) return { statusCode: 409, code: "identity_conflict", message: "An active backup client identity already owns this project/server pair or mirror root" };
   if (/invalid|incomplete|cannot|not (?:an? )?active|differs|checksum|Content-Length|reserved/i.test(message)) {
     return { statusCode: 400, code: "invalid_request", message };
   }

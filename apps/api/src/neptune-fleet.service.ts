@@ -211,7 +211,7 @@ export class NeptuneFleetService {
           latest_error, last_seen_at, updated_at
       `;
       const updated = rows[0];
-      if (updated === undefined) throw new Error("Neptune desired state could not be saved");
+      if (updated === undefined) throw new Error("Backup policy could not be saved");
       return updated;
     });
     return publicAgent(row);
@@ -298,7 +298,7 @@ export class NeptuneFleetService {
           latest_error, last_seen_at, updated_at
       `;
       const row = rows[0];
-      if (row === undefined) throw new Error("Neptune check-in could not be stored");
+      if (row === undefined) throw new Error("Backup client check-in could not be stored");
       const commands = await sql<CommandRow[]>`
         SELECT id, kind, payload, state, error, created_at, completed_at
         FROM neptune_agent_commands

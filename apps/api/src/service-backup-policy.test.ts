@@ -30,7 +30,7 @@ it("rejects scope injection and central schedule/run authoring", async () => {
   const local = new NeptuneOwnerController();
   expect(() => local.schedule()).toThrow("Saturn Settings");
   expect(() => local.mirrorSchedule()).toThrow("Saturn Settings");
-  expect(() => local.policyRun()).toThrow("Manual Neptune runs");
+  expect(() => local.policyRun()).toThrow("Manual backup runs");
 });
 
 it("binds every agent policy operation to the authenticated producer", async () => {
@@ -48,7 +48,7 @@ it("binds every agent policy operation to the authenticated producer", async () 
   await controller.policy(authorization);
   await controller.changePolicy(authorization, { kind: "schedule", pipeline: "archive", enabled: true,
     intervalHours: 24, expectedRevision: 4, requestId });
-  await expect(controller.run(authorization)).rejects.toThrow("Manual Neptune runs");
+  await expect(controller.run(authorization)).rejects.toThrow("Manual backup runs");
   await controller.runs(authorization);
   expect(authenticate).toHaveBeenCalledTimes(4);
   expect(policy.read).toHaveBeenCalledWith(serviceId);

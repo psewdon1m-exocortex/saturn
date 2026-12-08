@@ -56,7 +56,7 @@ export class NeptuneAgentController {
   @Post("policy/runs")
   async run(@Headers("authorization") authorization: string | undefined) {
     await this.fleet.authenticate(authorization);
-    throw new GoneException("Manual Neptune runs are unavailable; configure the automatic schedule in the owning service");
+    throw new GoneException("Manual backup runs are unavailable; configure the automatic schedule in the owning service");
   }
 
   @Get("policy/runs")

@@ -50,7 +50,7 @@ export class ServitorController {
     if (component === "gryphon") throw new BadRequestException("Check shared Gryphon releases with sudo servitor tui");
     if (component === "neptune") throw new ForbiddenException("Check backup worker releases with sudo servitor tui on the host");
     const health = await servitorRequest("GET", "/v1/health");
-    if (health.update_protocol !== 2) throw new BadRequestException("Updater 0.5.0 or later is required for the saved-copy update protocol");
+    if (health.update_protocol !== 2) throw new BadRequestException("Servitor 0.5.0 or later is required for the saved-copy update protocol");
     return servitorRequest("POST", "/v2/check", { head_id: servitorHeadId(), component }, 45_000);
   }
 

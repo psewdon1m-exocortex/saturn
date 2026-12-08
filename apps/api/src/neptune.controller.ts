@@ -110,7 +110,7 @@ export class NeptuneExportController {
   async backup(@Headers("authorization") authorization: string | undefined, @Res() reply: FastifyReply): Promise<void> {
     const tokenFile = process.env.NEPTUNE_EXPORT_TOKEN_FILE?.trim() || "";
     if (!tokenFile || !safeBearer(authorization, tokenFile)) {
-      reply.status(401).send({ error: "Neptune authentication required" });
+      reply.status(401).send({ error: "Backup client authentication required" });
       return;
     }
     const policy = await neptune("GET", "/policy");
@@ -133,7 +133,7 @@ export class NeptuneOwnerController {
   @Get("policy") policy() { return neptune("GET", "/policy"); }
   @Put("policy") changePolicy(@Body() body: unknown) { return neptune("PUT", "/policy", policyMutationSchema.parse(body)); }
   @Get("policy/runs") policyRuns() { return neptune("GET", "/policy/runs"); }
-  @Post("policy/runs") policyRun() { throw new ForbiddenException("Manual Neptune runs are unavailable; configure the automatic schedule in Settings"); }
+  @Post("policy/runs") policyRun() { throw new ForbiddenException("Manual backup runs are unavailable; configure the automatic schedule in Settings"); }
   @Get("initializations/:id")
   initialization(@Param("id") id: string) {
     if (!/^neptune-[0-9]+-[a-f0-9]{16}$/.test(id)) throw new Error("Invalid initialization job ID");
@@ -170,13 +170,13 @@ export class NeptuneOwnerController {
   schedule() { throw new GoneException("Configure the service-owned backup policy in Saturn Settings"); }
 
   @Post("runs")
-  run() { throw new ForbiddenException("Manual Neptune runs are unavailable; configure the automatic schedule in Settings"); }
+  run() { throw new ForbiddenException("Manual backup runs are unavailable; configure the automatic schedule in Settings"); }
 
   @Put("mirror/schedule")
   mirrorSchedule() { throw new GoneException("Configure the service-owned backup policy in Saturn Settings"); }
 
   @Post("mirror/runs")
-  mirrorRun() { throw new ForbiddenException("Manual Neptune runs are unavailable; configure the automatic schedule in Settings"); }
+  mirrorRun() { throw new ForbiddenException("Manual backup runs are unavailable; configure the automatic schedule in Settings"); }
 
   @Post("update/check")
   check() {

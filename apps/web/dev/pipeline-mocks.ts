@@ -11,8 +11,8 @@ const previewCode = "MOCK_PREVIEW_NOT_REDEEMABLE";
 
 export function createPipelineMockState() {
   const specs = [
-    { namespace: "updater", kind: "host_service", name: "Updater · mock-vps-1", scenario: "ready" },
-    { namespace: "neptune", kind: "host_service", name: "Neptune · mock-vps-1", scenario: "ready" },
+    { namespace: "updater", kind: "host_service", name: "Servitor · mock-vps-1", scenario: "ready" },
+    { namespace: "neptune", kind: "host_service", name: "Servitor Backup · mock-vps-1", scenario: "ready" },
     { namespace: "gryphon", kind: "host_service", name: "Gryphon · mock-vps-2", scenario: "offline" },
     { namespace: "wyvern", kind: "host_service", name: "Wyvern · mock-vps-2", scenario: "pending" },
     { namespace: "window", kind: "host_service", name: "Window · mock-vps-1", scenario: "ready" },
