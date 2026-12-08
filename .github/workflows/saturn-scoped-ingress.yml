@@ -1,0 +1,52 @@
+name: Qualify Saturn 0.2.21 two-hop ingress
+
+on:
+  push:
+    branches: [codex/saturn-021-scoped-ingress]
+
+permissions:
+  contents: read
+
+jobs:
+  exact-source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 491408fafd18de4f9d2c4d50c82e03c4c559f70c
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - name: Use the original pinned Nginx runtime and disposable HTTPS fixture
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 491408fafd18de4f9d2c4d50c82e03c4c559f70c
+          input="$RUNNER_TEMP/network-targeted-validation"
+          evidence="$RUNNER_TEMP/ingress-evidence"
+          mkdir "$input" "$evidence"
+          git rev-parse HEAD > "$evidence/source.txt"
+          image='nginx@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10'
+          docker pull "$image"
+          jq -n --arg directory "$input" --arg image "$image" --arg run "network-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" \
+            '{directory:$directory,image:$image,runId:$run,version:"1.27.5"}' > "$input/fixture.json"
+          corepack enable
+          corepack prepare pnpm@11.24.0 --activate
+          pnpm install --frozen-lockfile
+          status=0
+          INCREMENTAL_INGRESS_MANIFEST="$input/fixture.json" pnpm --filter @saturn/api exec vitest run \
+            src/update-ingress-release.integration.test.ts --maxWorkers=1 --reporter=json --outputFile "$evidence/ingress.json" || status="$?"
+          printf '%s\n' "$status" > "$evidence/ingress.exit"
+          for report in current-source-node-tests.tap trace.json; do
+            if test -f "$input/$report"; then cp "$input/$report" "$evidence/"; fi
+          done
+          exit "$status"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: saturn-scoped-ingress-491408f
+          path: ${{ runner.temp }}/ingress-evidence/
+          if-no-files-found: error
+          retention-days: 30
