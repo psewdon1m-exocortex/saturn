@@ -27,7 +27,9 @@ No `scp`, manual release-key fingerprint or separately downloaded public key is
 part of this trust path.
 The Saturn release bundles the Servitor installer selected by
 [.release/servitor.version](../../.release/servitor.version) and verified against
-[.release/servitor.sha256](../../.release/servitor.sha256).
+[.release/servitor.sha256](../../.release/servitor.sha256). It also carries the
+signed `servitor-backupd` payload from that exact release. Servitor checks the
+payload against the installed release trust before starting the backup worker.
 
 ## First installation
 
@@ -64,8 +66,11 @@ The Saturn release bundles the Servitor installer selected by
    Do not copy or install a release-signing private key on the server.
 5. Run `vaultctl validate`, then `vaultctl install`. Validation materializes the
    owner Access Key as a protected file secret. The latter installs or
-   safely upgrades the bundled Servitor installer and registers the `saturn` head before
-   starting Saturn API and web processes on loopback only. Host secret files
+   safely upgrades the bundled Servitor installer, provisions `servitor-backupd`,
+   and registers the `saturn` head before starting Saturn API and web processes
+   on loopback only. An existing registered backup keeps its client identity,
+   project state and credentials. Use `vaultctl backup` with a one-time setup
+   code for a new registration. Host secret files
    remain `root:root 0600`; a root-only, networkless validation container reads
    them, and a one-shot initializer copies application-readable forms into a
    Docker-owned volume so the long-running containers remain non-root.

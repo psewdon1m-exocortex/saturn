@@ -6,6 +6,7 @@ INSTALL_ROOT=${VAULT_INSTALL_ROOT:-/opt/vault}
 CONFIG_FILE=${VAULT_CONFIG_FILE:-/etc/vault/.env.production}
 COMPOSE_FILE="$INSTALL_ROOT/compose.production.yaml"
 UPDATER_BUNDLE="$INSTALL_ROOT/updater"
+SERVITOR_BACKUP_BUNDLE="$INSTALL_ROOT/helpers/servitor-backup"
 SECRET_ROOT=/etc/vault/secrets
 LEGACY_STORAGE_KEY=/root/saturn-storage-ed25519
 STORAGE_PUBLIC_KEY=/etc/vault/storage_public_key.pub
@@ -207,7 +208,7 @@ verify_updater_bundle() {
 
 prepare() {
   [ "$(id -u)" -eq 0 ] || die "prepare requires root"
-  [ ! -e "$CONFIG_FILE" ] || die "configuration already exists; use the updater/repair workflow"
+  [ ! -e "$CONFIG_FILE" ] || die "configuration already exists; use the Servitor repair workflow"
   verify_updater_bundle
   install -d -m 0700 "$(dirname "$CONFIG_FILE")"
   install -m 0600 "$INSTALL_ROOT/infra/production/.env.production.example" "$CONFIG_FILE"
@@ -216,7 +217,7 @@ prepare() {
   prepare_generated_secrets
   import_kernel_bootstrap_credentials
   printf '%s\n' "Prepared $CONFIG_FILE"
-  printf '%s\n' "Runtime secrets, a dedicated SFTP key, Updater token and socket groups were prepared automatically."
+  printf '%s\n' "Runtime secrets, a dedicated SFTP key, Servitor token and socket groups were prepared automatically."
   printf '%s\n' "Show the SFTP public key with: vaultctl storage-public-key"
   printf '%s\n' "Edit only OPERATOR INPUT, then run: vaultctl install"
 }
@@ -261,10 +262,10 @@ install_release() {
   validate
   "$UPDATER_BUNDLE/install.sh" saturn "$CONFIG_FILE" "$UPDATER_BUNDLE/updater-linux-amd64"
   if [ -f /etc/exocortex/updater-kernel.token ] && [ -n "$(get_config KERNEL_URL)" ]; then
-    updater host configure-kernel --url "$(get_config KERNEL_URL)" --token-file /etc/exocortex/updater-kernel.token
+    servitor host configure-kernel --url "$(get_config KERNEL_URL)" --token-file /etc/exocortex/updater-kernel.token
   fi
-  updater neptune install --bundle "$INSTALL_ROOT/helpers/neptune"
-  updater gryphon install --bundle "$INSTALL_ROOT/helpers/gryphon"
+  servitor backup install --payload "$SERVITOR_BACKUP_BUNDLE"
+  servitor gryphon install --bundle "$INSTALL_ROOT/helpers/gryphon"
   VAULT_APP_IMAGE=$(get_config VAULT_APP_IMAGE)
   VAULT_WEB_IMAGE=$(get_config VAULT_WEB_IMAGE)
   docker pull "$VAULT_APP_IMAGE"
@@ -287,7 +288,7 @@ install_release() {
   until docker compose --env-file "$CONFIG_FILE" -f "$COMPOSE_FILE" exec -T web node -e "fetch('http://127.0.0.1:8080/health/live').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"; do
     attempts=$((attempts+1)); [ "$attempts" -lt 60 ] || { bounded_logs; die "web readiness timed out"; }; sleep 2
   done
-  printf '%s\n' "Saturn API and web are healthy on loopback and registered with updater. Validate and reload the server Nginx configuration, then run vaultctl smoke before loading real data."
+  printf '%s\n' "Saturn API and web are healthy on loopback and registered with Servitor. Validate and reload the server Nginx configuration, then run vaultctl smoke before loading real data."
 }
 
 status() { docker compose --env-file "$CONFIG_FILE" -f "$COMPOSE_FILE" ps; }
@@ -306,13 +307,13 @@ storage_public_key() {
 
 enable_backup() {
   [ "$(id -u)" -eq 0 ] || die "backup setup requires root"
-  need updater; need openssl; [ -f "$CONFIG_FILE" ] || die "missing $CONFIG_FILE"
+  need servitor; need openssl; [ -f "$CONFIG_FILE" ] || die "missing $CONFIG_FILE"
   prepare_agent_mounts
-  updater register-head saturn "$CONFIG_FILE"
-  updater neptune install --head saturn
+  servitor register-head saturn "$CONFIG_FILE"
+  servitor backup install --payload "$SERVITOR_BACKUP_BUNDLE"
   enrollment_code=${NEPTUNE_ENROLLMENT_CODE:-}
   if [ -z "$enrollment_code" ]; then printf 'Saturn one-time setup code: ' >&2; stty -echo; trap 'stty echo' EXIT HUP INT TERM; IFS= read -r enrollment_code; stty echo; trap - EXIT HUP INT TERM; printf '\n' >&2; fi
-  printf '%s\n' "$enrollment_code" | updater neptune enroll --head saturn --project saturn --export-url http://127.0.0.1:3000/api/v1/internal/neptune/backup
+  printf '%s\n' "$enrollment_code" | servitor backup enroll --head saturn --project saturn --export-url http://127.0.0.1:3000/api/v1/internal/neptune/backup
   unset enrollment_code
   printf '%s\n' "Saturn automatic backup is connected. Manage its schedule in Synchronization."
 }

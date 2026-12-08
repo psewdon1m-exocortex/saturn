@@ -319,14 +319,17 @@ try {
     for (const service of ["updater", "neptune", "gryphon"])
         await fs.writeFile(path.join(updaterBundle, "release-trust", `${service}.pem`), updaterPublicKey, { mode: 0o600 });
     const helperFixture = path.join(stageRoot, "host-helpers");
-    for (const helper of ["neptune", "gryphon"]) {
+    const updaterVersion = (await fs.readFile(path.join(root, ".release", "servitor.version"), "utf8")).trim();
+    for (const [helper, manifest, archive] of [
+        ["servitor-backup", "servitor-release-linux-amd64.json", `servitor-${updaterVersion}-linux-amd64.tar.gz`],
+        ["gryphon", "gryphon-linux-release-linux-x64.json", "gryphon-linux-fixture.tar.gz"],
+    ]) {
         const helperDir = path.join(helperFixture, helper);
         await fs.mkdir(helperDir, { recursive: true });
-        await fs.writeFile(path.join(helperDir, `${helper}-linux-release-linux-x64.json`), "{}\n");
-        await fs.writeFile(path.join(helperDir, `${helper}-linux-release-linux-x64.json.sig.json`), "{}\n");
-        await fs.writeFile(path.join(helperDir, `${helper}-linux-fixture.tar.gz`), "signed helper fixture\n");
+        await fs.writeFile(path.join(helperDir, manifest), "{}\n");
+        await fs.writeFile(path.join(helperDir, `${manifest}.sig.json`), "{}\n");
+        await fs.writeFile(path.join(helperDir, archive), "signed helper fixture\n");
     }
-    const updaterVersion = (await fs.readFile(path.join(root, ".release", "servitor.version"), "utf8")).trim();
     const releaseEnvironment = { ...process.env, SATURN_BUNDLE_URL: `https://releases.stage13.test/saturn-${version}.zip`, UPDATER_BUNDLE_DIR: updaterBundle, UPDATER_BUNDLE_VERSION: updaterVersion, HOST_HELPER_BUNDLE_DIR: helperFixture };
     run(process.execPath, [path.join(root, "scripts", "release-bundle.mjs"), "build", version, candidateRevision, appRef, webRef, privateKeyPath, releaseRoot], releaseEnvironment);
     const bundlePath = path.join(releaseRoot, `saturn-${version}.zip`);
@@ -334,16 +337,18 @@ try {
     const manifestPath = path.join(releaseRoot, "release-manifest.json");
     run(process.execPath, [path.join(root, "scripts", "release-bundle.mjs"), "verify", manifestPath, publicKeyPath, bundlePath, sbomPath]);
     const bundle = await fs.readFile(bundlePath);
-    for (const required of ["updater/install.sh", "updater/updater-linux-amd64", "updater/systemd/updater.service", "updater/release-trust/updater.pem", "updater/release-trust/neptune.pem", "updater/release-trust/gryphon.pem", "helpers/neptune/neptune-linux-release-linux-x64.json.sig.json", "helpers/gryphon/gryphon-linux-release-linux-x64.json.sig.json", "infra/production/nginx.saturn.conf.example"])
+    for (const required of ["updater/install.sh", "updater/updater-linux-amd64", "updater/systemd/updater.service", "updater/release-trust/updater.pem", "updater/release-trust/neptune.pem", "updater/release-trust/gryphon.pem", `helpers/servitor-backup/servitor-${updaterVersion}-linux-amd64.tar.gz`, "helpers/servitor-backup/servitor-release-linux-amd64.json.sig.json", "helpers/gryphon/gryphon-linux-release-linux-x64.json.sig.json", "infra/production/nginx.saturn.conf.example"])
         if (!bundle.includes(Buffer.from(required)))
             throw new Error(`Signed release bundle is missing ${required}`);
+    if (bundle.includes(Buffer.from("helpers/neptune/")))
+        throw new Error("Release bundle contains the legacy Linux worker");
     const tampered = path.join(stageRoot, "tampered.zip");
     await fs.writeFile(tampered, Buffer.concat([bundle, Buffer.from("tamper")]), { mode: 0o600 });
     const tamperResult = run(process.execPath, [path.join(root, "scripts", "release-bundle.mjs"), "verify", manifestPath, publicKeyPath, tampered, sbomPath], process.env, true);
     if (tamperResult.status === 0)
         throw new Error("Tampered signed release was accepted");
     const signed = JSON.parse(await fs.readFile(manifestPath, "utf8"));
-    pass("offline signed release format, pinned updater contract and SBOM", { version: signed.payload.version, sourceRevision: candidateRevision, sourceDigest, scope: "synthetic helper/signature fixture; no registry install", appImage: appRef, webImage: webRef, bundleSha256: signed.payload.bundle.sha256, sbomSha256: signed.payload.sbom.sha256, updaterVersion, serverNginxConfig: true, tamperRejected: true });
+    pass("offline signed release format, pinned Servitor payload and SBOM", { version: signed.payload.version, sourceRevision: candidateRevision, sourceDigest, scope: "synthetic helper/signature fixture; no registry install", appImage: appRef, webImage: webRef, bundleSha256: signed.payload.bundle.sha256, sbomSha256: signed.payload.sbom.sha256, updaterVersion, serverNginxConfig: true, tamperRejected: true });
     startDependencies(owner, root, prepared, { network, postgres, sftp, dataVolume: pgDataVolume, subnet: input.internalSubnet });
     run(docker, ["volume", "create", secretVolume]);
     run(docker, ["volume", "create", postgresSecretVolume]);

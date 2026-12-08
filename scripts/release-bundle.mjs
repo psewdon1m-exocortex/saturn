@@ -20,17 +20,17 @@ async function collectFiles(sourceDirectory, archiveDirectory) {
     for (const entry of entries) {
       const relative = path.join(relativeDirectory, entry.name);
       const source = path.join(sourceDirectory, relative);
-      if (entry.isSymbolicLink()) throw new Error(`Updater bundle contains a symbolic link: ${relative}`);
+      if (entry.isSymbolicLink()) throw new Error(`Release input contains a symbolic link: ${relative}`);
       if (entry.isDirectory()) await visit(relative);
       else if (entry.isFile()) collected.push({ source, name: path.posix.join(archiveDirectory, relative.replaceAll("\\", "/")) });
-      else throw new Error(`Updater bundle contains an unsupported member: ${relative}`);
+      else throw new Error(`Release input contains an unsupported member: ${relative}`);
     }
   }
   await visit("");
   return collected;
 }
 
-async function archive(files, updaterDirectory, helperDirectory, output) {
+async function archive(files, updaterDirectory, workerEntries, gryphonDirectory, output) {
   await fs.mkdir(path.dirname(output), { recursive: true });
   const handle = await fs.open(output, "w", 0o600);
   const stream = handle.createWriteStream();
@@ -44,8 +44,8 @@ async function archive(files, updaterDirectory, helperDirectory, output) {
   const entries = [
     ...files.map((file) => ({ source: path.join(root, file), name: file.replaceAll("\\", "/") })),
     ...(await collectFiles(updaterDirectory, "updater")),
-    ...(await collectFiles(path.join(helperDirectory, "neptune"), "helpers/neptune")),
-    ...(await collectFiles(path.join(helperDirectory, "gryphon"), "helpers/gryphon")),
+    ...workerEntries,
+    ...(await collectFiles(gryphonDirectory, "helpers/gryphon")),
   ];
   for (const entry of entries) {
     const bytes = await fs.readFile(entry.source);
@@ -68,13 +68,24 @@ if (command === "build") {
   if (bundleUrl === undefined) throw new Error("SATURN_BUNDLE_URL is required");
   if (updaterDirectoryValue === undefined || updaterVersion === undefined) throw new Error("UPDATER_BUNDLE_DIR and UPDATER_BUNDLE_VERSION are required");
   const pinnedUpdaterVersion = (await fs.readFile(path.join(root, ".release", "servitor.version"), "utf8")).trim();
-  if (updaterVersion !== pinnedUpdaterVersion) throw new Error(`Updater bundle version ${updaterVersion} does not match pin ${pinnedUpdaterVersion}`);
+  if (updaterVersion !== pinnedUpdaterVersion) throw new Error(`Servitor bundle version ${updaterVersion} does not match pin ${pinnedUpdaterVersion}`);
   const updaterDirectory = path.resolve(updaterDirectoryValue);
   const helperDirectory = path.resolve(process.env.HOST_HELPER_BUNDLE_DIR ?? path.join(root, ".release-inputs/helpers"));
   for (const required of ["install.sh", "updater-linux-amd64", "systemd/updater.service", "release-trust/updater.pem", "release-trust/neptune.pem", "release-trust/gryphon.pem"]) {
     const attributes = await fs.stat(path.join(updaterDirectory, required)).catch(() => undefined);
-    if (!attributes?.isFile()) throw new Error(`Verified Updater install bundle is missing ${required}`);
+    if (!attributes?.isFile()) throw new Error(`Verified Servitor install bundle is missing ${required}`);
   }
+  const workerArchivePath = "helpers/servitor-backup";
+  const workerEntries = await collectFiles(path.join(helperDirectory, "servitor-backup"), workerArchivePath);
+  const workerMembers = new Set([
+    `${workerArchivePath}/servitor-${pinnedUpdaterVersion}-linux-amd64.tar.gz`,
+    `${workerArchivePath}/servitor-release-linux-amd64.json`,
+    `${workerArchivePath}/servitor-release-linux-amd64.json.sig.json`,
+  ]);
+  for (const { name } of workerEntries) {
+    if (!workerMembers.delete(name)) throw new Error(`Unexpected Servitor backup payload member ${name}`);
+  }
+  if (workerMembers.size > 0) throw new Error(`Servitor backup payload is missing ${[...workerMembers].join(", ")}`);
 
   const output = path.resolve(outputArgument);
   const pnpm = path.join(root, "node_modules", "pnpm", "bin", "pnpm.cjs");
@@ -100,7 +111,9 @@ if (command === "build") {
     "docs/implementation/STAGE_13_PRODUCTION_HARDENING_DEPLOYMENT.md",
     "docs/implementation/OPERATIONS.md",
     ".release/servitor.version",
-  ], updaterDirectory, helperDirectory, bundlePath);
+  ], updaterDirectory, workerEntries, path.join(helperDirectory, "gryphon"), bundlePath);
+  const bundleSize = (await fs.stat(bundlePath)).size;
+  if (bundleSize > 104857600) throw new Error(`Release bundle exceeds Saturn's 100 MiB bootstrap limit (${bundleSize} bytes)`);
   const bundle = await fs.readFile(bundlePath);
   const payload = {
     schema: "vault.release-manifest.v1",

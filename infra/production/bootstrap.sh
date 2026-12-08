@@ -126,6 +126,11 @@ PY
 for service in updater neptune gryphon; do
   [ -f "$extract_root/updater/release-trust/$service.pem" ] || die "release bundle is missing updater/release-trust/$service.pem"
 done
+servitor_version=$(cat "$extract_root/.release/servitor.version") || die "bundle is missing the Servitor version pin"
+printf '%s\n' "$servitor_version" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$' || die "invalid Servitor version pin"
+for file in "servitor-$servitor_version-linux-amd64.tar.gz" servitor-release-linux-amd64.json servitor-release-linux-amd64.json.sig.json; do
+  [ -f "$extract_root/helpers/servitor-backup/$file" ] || die "release bundle is missing Servitor backup payload member $file"
+done
 if [ "$existing_install" = true ]; then
   backup_root="${INSTALL_ROOT}.previous-$(date -u +%Y%m%dT%H%M%SZ)"
   [ ! -e "$backup_root" ] || die "refresh backup already exists: $backup_root"

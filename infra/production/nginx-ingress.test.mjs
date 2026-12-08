@@ -101,6 +101,10 @@ test("installer prepares independent runtime secrets and a dedicated SFTP key", 
   assert.match(installer, /release-trust\/\$service\.pem/);
   assert.match(installer, /set_config NEPTUNE_CONTROL_TOKEN_FILE \/run\/neptune-control\.token/);
   assert.match(installer, /set_config NEPTUNE_EXPORT_TOKEN_FILE \/run\/neptune-export\.token/);
+  assert.match(installer, /SERVITOR_BACKUP_BUNDLE="\$INSTALL_ROOT\/helpers\/servitor-backup"/);
+  assert.match(installer, /servitor backup install --payload "\$SERVITOR_BACKUP_BUNDLE"/);
+  assert.match(installer, /servitor backup enroll --head saturn --project saturn/);
+  assert.doesNotMatch(installer, /(?:updater|servitor) neptune install/);
   assert.match(bootstrap, /for service in updater neptune gryphon/);
   assert.match(bootstrap, /release-trust\/\$service\.pem/);
   assert.match(installer, /bootstrap-credentials\/saturn\.env/);

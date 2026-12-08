@@ -63,7 +63,7 @@ jobs:
           npm ci --prefix .kernel-contract
           python3 scripts/known-problems-gate.py --record kernel-register-contract \
             --command bash -lc 'cd .kernel-contract && node --test tests/wyvern-machine-enrollment.test.js tests/outdoor-tokens.test.js tests/hyperion-outdoor-transition.test.js'
-      - name: Verify the pinned Servitor compatibility installer
+      - name: Verify the pinned Servitor installer and signed backup payload
         env:
           GH_TOKEN: ${{ secrets.RELEASE_READ_TOKEN || secrets.GITHUB_TOKEN }}
         shell: bash
@@ -81,7 +81,21 @@ jobs:
           printf '%s  %s\n' "$(tr -d '[:space:]' < .release/servitor.sha256)" "updater-${updater_version}-install.tar.gz" > .release-inputs/updater-pinned.sha256
           (cd .release-inputs && sha256sum -c updater-pinned.sha256)
           tar -xzf ".release-inputs/updater-${updater_version}-install.tar.gz" -C .release-inputs
-          bash scripts/fetch-host-helpers.sh neptune gryphon
+          bundle=.release-inputs/updater
+          worker=.release-inputs/helpers/servitor-backup
+          mkdir -p "$worker"
+          gh release view "$servitor_tag" --repo "$SERVITOR_REPOSITORY" \
+            --json isDraft,isPrerelease,tagName --jq 'select(.isDraft == false and .isPrerelease == false) | .tagName' | grep -Fx "$servitor_tag"
+          gh release download "$servitor_tag" \
+            --repo "$SERVITOR_REPOSITORY" --dir "$worker" \
+            --pattern "servitor-${updater_version}-linux-amd64.tar.gz" \
+            --pattern 'servitor-release-linux-amd64.json' \
+            --pattern 'servitor-release-linux-amd64.json.sig.json'
+          "$bundle/updater-linux-amd64" host capabilities | jq -e '.signed_servitor_backup_payload == true'
+          EXOCORTEX_RELEASE_TRUST_DIR="$PWD/$bundle/release-trust" \
+            "$bundle/updater-linux-amd64" verify-release "$worker" --platform linux-amd64 | \
+            jq -e --arg version "$updater_version" '.version == $version'
+          bash scripts/fetch-host-helpers.sh gryphon
       - name: Install Chromium runtime
         run: |
           sudo apt-get update
