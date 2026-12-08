@@ -1,0 +1,78 @@
+name: Qualify scoped Saturn 0.2.21 PostgreSQL suites
+
+on:
+  push:
+    branches: [codex/saturn-021-metadata-contract]
+
+permissions:
+  contents: read
+
+jobs:
+  exact-source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 07a5a945cd504ff858a17fe55e0725cfd6bb861a
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - name: Run the exact candidate against dedicated local PostgreSQL inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 07a5a945cd504ff858a17fe55e0725cfd6bb861a
+          export EVIDENCE="$RUNNER_TEMP/saturn-scoped-migrations"
+          mkdir "$EVIDENCE"
+          git rev-parse HEAD > "$EVIDENCE/source.txt"
+          corepack enable
+          corepack prepare pnpm@11.24.0 --activate
+          pnpm install --frozen-lockfile
+          pnpm -r --filter @saturn/api... --filter @saturn/protection... build
+          cat > "$RUNNER_TEMP/scoped-migrations.sh" <<'SCRIPT'
+          set -euo pipefail
+          set -euo pipefail
+          fixtures="$(jq -er '.fixtureDirectory' "$STAGE3_CHAT_A_FIXTURE")"
+          export SYNC_UPLOAD_RECEIPT_FIXTURE="$STAGE3_CHAT_A_FIXTURE"
+          export SYNC_CATALOG_FOLDER_V2_FIXTURE="$STAGE3_CHAT_A_FIXTURE"
+          export SYNC_JOURNAL_TEST_DATABASE_URL="$(jq -er '.databaseUrl' "$STAGE3_CHAT_A_FIXTURE")"
+          export SYNC_METADATA_TEST_DATABASE_URL="$SYNC_JOURNAL_TEST_DATABASE_URL"
+          export SYNC_METADATA_TEST_AUDIT=/tmp SYNC_JOURNAL_TEST_AUDIT=/tmp
+          export SATURN_METADATA_EVIDENCE_DIR="$(mktemp -d /tmp/saturn-metadata.XXXXXXXX)"
+          export SATURN_ROOT_JOURNAL_EVIDENCE_DIR="$(mktemp -d /tmp/saturn-root-journal.XXXXXXXX)"
+          mkdir "$RUNNER_TEMP/saturn-stable-migrations"
+          git archive f1a587df58681553f430d4de940c69757029e99a packages/database/migrations | tar -xf - -C "$RUNNER_TEMP/saturn-stable-migrations"
+          export SATURN_ROOT_JOURNAL_PUBLISHED_MIGRATIONS="$RUNNER_TEMP/saturn-stable-migrations/packages/database/migrations"
+          node --input-type=module - "$fixtures/http-pinned-inputs.json" <<'SOURCE'
+          import {writeFileSync,readFileSync} from 'node:fs';
+          import {createHash} from 'node:crypto';
+          const paths = [
+            'apps/api/src/catalog-folder-v2.integration.test.ts', 'apps/api/src/guarded-sync-http.ts',
+            'apps/api/src/raw-body-parsers.ts', 'packages/file-core/src/catalog-folder-v2-database.ts',
+            'packages/file-core/src/catalog-upload-database.ts', 'packages/database/migrations/0056_catalog_folder_topology.up.sql'
+          ];
+          const inputs = paths.map(file => ({file,sha256:createHash('sha256').update(readFileSync(file)).digest('hex')}));
+          writeFileSync(process.argv[2], JSON.stringify({inputs}), {mode:0o600,flag:'wx'});
+          SOURCE
+          result=0
+          qualify() {
+            local name="$1" package="$2" status=0
+            pnpm --filter "$package" exec vitest run "src/$name.integration.test.ts" \
+              --maxWorkers=1 --reporter=json --outputFile "$EVIDENCE/$name.json" || status="$?"
+            printf '%s\n' "$status" > "$EVIDENCE/$name.exit"
+            if (( status != 0 )); then result=1; fi
+          }
+          qualify sync-metadata @saturn/api
+          exit "$result"
+          SCRIPT
+          node scripts/ci-workspace-inputs.mjs -- bash "$RUNNER_TEMP/scoped-migrations.sh"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: saturn-metadata-contract-07a5a94
+          path: ${{ runner.temp }}/saturn-scoped-migrations/
+          if-no-files-found: error
+          retention-days: 30
