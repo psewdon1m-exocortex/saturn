@@ -81,6 +81,47 @@ jobs:
           if (( progress_status != 0 )); then result=1; fi
           metadata="$STAGE3_CHAT_A_EVIDENCE/completion-progress-scale/result.json"
           if test -f "$metadata"; then cp "$metadata" "$EVIDENCE/completion-progress-measurement.json"; fi
+          absent_name="saturn_absent_part_$suffix"
+          docker exec "$id" psql -XAt -U postgres -d postgres -v ON_ERROR_STOP=1 -c "CREATE DATABASE $absent_name"
+          absent_url="${DATABASE_URL%/*}/$absent_name"
+          DATABASE_URL="$absent_url" pnpm --filter @saturn/database migrate
+          absent_root="$(mktemp -d "$RUNNER_TEMP/saturn-absent-part.XXXXXXXX")"
+          chmod 0700 "$absent_root"
+          service="$(node -p 'crypto.randomUUID()')"
+          run="$(node -p 'crypto.randomUUID()')"
+          task="$(node -p 'crypto.randomUUID()')"
+          owner="$(node -p 'crypto.randomUUID()')"
+          fence="$(node -p 'crypto.randomUUID()')"
+          generation="$(node -p 'crypto.randomUUID()')"
+          part="_system/incoming/backups/$service/$run.part"
+          docker exec -i "$id" psql -XAt -U postgres -d "$absent_name" -v ON_ERROR_STOP=1 \
+            -v service="$service" -v run="$run" -v task="$task" -v owner="$owner" -v fence="$fence" \
+            -v generation="$generation" -v part="$part" <<'SQL'
+          INSERT INTO backup_services (id,slug,name,token_hash,state,require_encryption,max_backup_bytes,
+            daily_quota_bytes,stored_quota_bytes,max_concurrent_runs,freshness_sla_ms,retention_daily,
+            retention_weekly,retention_monthly,retention_yearly,created_at,updated_at)
+          VALUES (:'service','scoped-test','Scoped test',repeat('a',64),'active',true,1024,4096,4096,1,60000,
+            1,0,0,0,now(),now());
+          INSERT INTO service_backup_runs (id,service_id,client_key_hash,filename,source_created_at,backup_type,
+            expected_size,expected_sha256,source_version,encrypted,state,temp_path,final_path,created_at,updated_at)
+          VALUES (:'run',:'service',repeat('b',64),'fixture.zip',now(),'zip',1024,repeat('c',64),'0.0.1',
+            true,'pending',:'part','_system/backup-fixture.zip',now(),now());
+          INSERT INTO sync_backend_executor (backend_identity,generation,owner_id,fencing_token,state,writer_login,writer_owner)
+          VALUES ('absent-part',:'generation',:'owner',:'fence','DRAINING','postgres','postgres');
+          INSERT INTO sync_backend_tasks (id,backend_identity,generation,command,payload,payload_hash,state,owner_id,fencing_token,error_code)
+          VALUES (:'task','absent-part',:'generation','delete',jsonb_build_object('path',:'part'),repeat('d',64),
+            'UNKNOWN',:'owner',:'fence','fixture_transport_stop');
+          SQL
+          (
+            umask 077
+            printf '%s\n' "$absent_url" > "$absent_root/database-url"
+            mkdir "$absent_root/storage"
+            jq -n --arg url "$absent_root/database-url" --arg dir "$absent_root/storage" --arg generation "$generation" --arg task "$task" \
+              '{schema:"saturn.absent-backup-part-test.v1",databaseUrlFile:$url,testDirectory:$dir,backendIdentity:"absent-part",generation:$generation,taskId:$task}' \
+              > "$absent_root/fixture.json"
+          )
+          export ABSENT_BACKUP_PART_TEST_FIXTURE_FILE="$absent_root/fixture.json"
+          run_suite @saturn/recovery absent-backup-part-reconciliation
           exit "$result"
           SCRIPT
           node scripts/ci-workspace-inputs.mjs -- bash "$RUNNER_TEMP/scoped-postgres.sh"
