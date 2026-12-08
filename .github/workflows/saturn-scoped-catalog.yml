@@ -1,0 +1,66 @@
+name: Qualify scoped Saturn 0.2.21 PostgreSQL suites
+
+on:
+  push:
+    branches: [codex/saturn-021-scoped-catalog]
+
+permissions:
+  contents: read
+
+jobs:
+  exact-source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 491408fafd18de4f9d2c4d50c82e03c4c559f70c
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - name: Run the exact candidate against dedicated local PostgreSQL inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 491408fafd18de4f9d2c4d50c82e03c4c559f70c
+          export EVIDENCE="$RUNNER_TEMP/saturn-scoped-catalog"
+          mkdir "$EVIDENCE"
+          git rev-parse HEAD > "$EVIDENCE/source.txt"
+          corepack enable
+          corepack prepare pnpm@11.24.0 --activate
+          pnpm install --frozen-lockfile
+          pnpm -r --filter @saturn/api... --filter @saturn/protection... build
+          cat > "$RUNNER_TEMP/scoped-catalog.sh" <<'SCRIPT'
+          set -euo pipefail
+          result=0
+          qualify() {
+            local name="$1" fixture="$2" status=0
+            env "$fixture=$STAGE3_CHAT_A_FIXTURE" pnpm --filter @saturn/api exec vitest run "src/$name.integration.test.ts" \
+              --maxWorkers=1 --reporter=json --outputFile "$EVIDENCE/$name.json" || status="$?"
+            printf '%s\n' "$status" > "$EVIDENCE/$name.exit"
+            if (( status != 0 )); then result=1; fi
+          }
+          qualify small-batch-registry SYNC_SMALL_BATCH_FIXTURE
+          qualify catalog-role SYNC_CATALOG_G1_FIXTURE
+          qualify catalog-guard SYNC_CATALOG_G1B_FIXTURE
+          qualify catalog-commit SYNC_CATALOG_CJ01_FIXTURE
+          qualify current-namespace SYNC_CATALOG_CJ02_FIXTURE
+          qualify catalog-upload SYNC_CATALOG_CJ04_FIXTURE
+          qualify catalog-folder SYNC_CATALOG_FOLDER_FIXTURE
+          qualify sync-snapshot-stage SYNC_SNAPSHOT_STAGE_FIXTURE
+          qualify sync-snapshot-read SYNC_SNAPSHOT_READ_FIXTURE
+          qualify catalog-runtime-fair-admission SYNC_FAIR_ADMISSION_FIXTURE
+          qualify guarded-runtime-read-admission SYNC_GUARDED_RUNTIME_FIXTURE
+          qualify guarded-runtime-active SYNC_GUARDED_RUNTIME_FIXTURE
+          qualify migration-cutoffs SYNC_MIGRATION_CUTOFF_FIXTURE
+          exit "$result"
+          SCRIPT
+          node scripts/ci-workspace-inputs.mjs -- bash "$RUNNER_TEMP/scoped-catalog.sh"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: saturn-scoped-catalog-491408f
+          path: ${{ runner.temp }}/saturn-scoped-catalog/
+          if-no-files-found: error
+          retention-days: 30
