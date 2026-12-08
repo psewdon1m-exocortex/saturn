@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "build": "Release",
+  "saturn": "eb8aa8d62e211013ce3459b58820bd1e1e13abc5",
+  "hyperion": "d02feb77dbd8b897e01d7bd146ec508cea3a62fb",
+  "postgresMigration": 126,
+  "saturnTests": 1,
+  "hyperionInitialExit": 0,
+  "hyperionResumeExit": 0,
+  "nativeCount": 1024,
+  "verifiedAfterRestart": 1040,
+  "filesPerSecond": 53.01765489461243,
+  "threshold": 50,
+  "fullPhysicalSha": true,
+  "afterCommitResponseLost": 1,
+  "originalsUnchanged": true,
+  "actualProcessRestart": true,
+  "postgresFixture": "0b0c17a94656bebadb1bcff0d230f32027b6921e19a6e694bfaf03a61938167b",
+  "releasePublished": false
+}

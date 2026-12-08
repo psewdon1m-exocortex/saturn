@@ -1,0 +1,17 @@
+{
+  "status": "PASS_OWNED_BOOTSTRAP_PREPARE_REFRESH",
+  "saturn": "0.2.21",
+  "servitor": "0.6.31",
+  "tamperedArchiveRefused": true,
+  "ed25519AndRsaAccepted": true,
+  "workerSignatureAccepted": true,
+  "refreshedPreparedHost": true,
+  "operatorOriginPreserved": true,
+  "controlAndExportTokenBytesPreserved": true,
+  "storageKeyBytesPreserved": true,
+  "network": "none",
+  "fixtureSigningKeys": true,
+  "productionDeployed": false,
+  "sourceRevision": "0a626dcfd86ca79625d1892cf899b0e5053eb465",
+  "fixtureBundleSha256": "10a4a8244c0ffbcbe5242b16906f54480f08d3fc5c6ca5c60d9f20f6e25c3dbb"
+}

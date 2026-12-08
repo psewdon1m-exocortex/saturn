@@ -1,0 +1,53 @@
+{
+  "count": 256,
+  "bytesPerFile": 49152,
+  "elapsedMs": 3482.5720380000002,
+  "filesPerSecond": 73.508888604934,
+  "fullShaReadback": true,
+  "replayUnchangedVersions": true,
+  "scope": "real HTTP + PostgreSQL + durable local storage; excludes native client",
+  "commandTimings": {
+    "backend:claim": {
+      "calls": 321,
+      "totalMs": 508.0337420000003,
+      "p50Ms": 1.2866549999998824,
+      "p95Ms": 2.6198850000000675
+    },
+    "phase:prepare-small": {
+      "calls": 256,
+      "totalMs": 1961.1883089999988,
+      "p50Ms": 6.318287000000055,
+      "p95Ms": 9.732538000000204
+    },
+    "backend:submit-once": {
+      "calls": 256,
+      "totalMs": 618.3284539999984,
+      "p50Ms": 2.2329500000000735,
+      "p95Ms": 3.9112740000000485
+    },
+    "backend:complete": {
+      "calls": 320,
+      "totalMs": 391.5451629999943,
+      "p50Ms": 1.0525590000002012,
+      "p95Ms": 1.8099060000004101
+    },
+    "backend:submit": {
+      "calls": 64,
+      "totalMs": 81.83381400000258,
+      "p50Ms": 1.0731340000002092,
+      "p95Ms": 2.320455999999922
+    },
+    "phase:complete-small": {
+      "calls": 256,
+      "totalMs": 9503.362176999997,
+      "p50Ms": 36.446848000000045,
+      "p95Ms": 41.28426099999979
+    }
+  },
+  "groups": [
+    {
+      "files": 4,
+      "groups": 64
+    }
+  ]
+}
