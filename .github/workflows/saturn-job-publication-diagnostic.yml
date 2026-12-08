@@ -1,0 +1,52 @@
+name: Repeat the exact Saturn SQL job publication case
+
+on:
+  push:
+    branches: [codex/saturn-021-job-publication-diagnostic]
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - name: Bind exact source and run the unchanged isolated PostgreSQL assertion
+        shell: bash
+        run: |
+          set -euo pipefail
+          revision=afc3b939af12a64d5727c07792f5568b198bcb32
+          test "$(git rev-parse HEAD^)" = "$revision"
+          test "$(git diff --name-only "$revision" HEAD)" = .github/workflows/saturn-job-publication-diagnostic.yml
+          corepack enable
+          corepack prepare pnpm@11.24.0 --activate
+          pnpm install --frozen-lockfile
+          pnpm -r --filter @saturn/api... --filter @saturn/protection... build
+          mkdir "$RUNNER_TEMP/job-publication"
+          node scripts/ci-workspace-inputs.mjs -- bash -c '
+            result=0
+            for repeat in 1 2 3; do
+              pnpm --filter @saturn/api exec vitest run src/small-file-job-pipeline.integration.test.ts \
+                -t "keeps progressing sibling jobs in separate complete publication sets" \
+                --maxWorkers=1 --reporter=json --outputFile "$RUNNER_TEMP/job-publication/$repeat.json"
+              status=$?
+              printf "%s\n" "$status" > "$RUNNER_TEMP/job-publication/$repeat.exit"
+              if [[ "$status" != 0 ]]; then result=1; fi
+            done
+            exit "$result"
+          '
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: saturn-exact-publication-job-diagnostic
+          path: ${{ runner.temp }}/job-publication/
+          if-no-files-found: error
+          retention-days: 14
