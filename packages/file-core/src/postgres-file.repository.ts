@@ -374,9 +374,12 @@ export class PostgresFileRepository implements FileRepository {
   }
 
   getUploadLimits(): Promise<UploadLimits | undefined> {
+    // Legacy upload recovery also reads these limits on pre-0132 schemas.
     return this.#database.withSql(async (sql) => {
       const rows = await sql<{ upload_buffer_gib: number; maximum_upload_file_gib: number; maximum_transfer_items: number }[]>`
-        SELECT upload_buffer_gib, maximum_upload_file_gib, maximum_transfer_items FROM owner_preferences WHERE owner_id = 'owner'
+        SELECT upload_buffer_gib, maximum_upload_file_gib,
+          COALESCE((to_jsonb(preferences)->>'maximum_transfer_items')::integer, 10000) AS maximum_transfer_items
+        FROM owner_preferences AS preferences WHERE owner_id = 'owner'
       `;
       const row = rows[0];
       if (row === undefined) return undefined;
