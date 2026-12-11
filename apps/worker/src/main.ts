@@ -81,9 +81,9 @@ const recovery = new SaturnBackupService({
   repository: new PostgresRecoveryRepository(database),
   storage,
 });
-const shareRepository = new PostgresShareRepository(database);
-const dropRepository = new PostgresDropRepository(database);
 const fileService = guarded.legacyFiles;
+const shareRepository = new PostgresShareRepository(database, fileService);
+const dropRepository = new PostgresDropRepository(database);
 const shares = new ShareService({ repository: shareRepository, files: fileService, storage, audit,
   pepper: (await fs.readFile(config.share.pepperFile, "utf8")).replace(/[\r\n]+$/, ""), options: { ...config.share, publicOrigin: config.publicOrigin } });
 const dropBuffer = new DropBufferStore({

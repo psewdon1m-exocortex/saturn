@@ -6,6 +6,7 @@ import type { StorageAdapter } from "@saturn/storage";
 import { ensureStorageDirectory, joinStoragePath, normalizeStorageName, SATURN_BUSINESS_ROOT_DIRECTORIES, SATURN_LAYOUT_V2_ROOT_DIRECTORIES, SATURN_SYSTEM_DIRECTORIES } from "@saturn/storage";
 import type { CopiedResourceRecord, FileRepository, UploadLimits } from "./repository.js";
 import { detectContentType } from "./content-type.js";
+import { FolderArchiveLimitError } from "./folder-archive-limit.js";
 import { VERSION_RETENTION } from "./retention.js";
 import { validSyncMetadataIds, validSyncMetadataPaths, type ScopedSyncMetadata, type ScopedSyncMetadataRequest, type ScopedSyncPathMetadata, type ScopedSyncPathMetadataRequest } from "./sync-metadata.js";
 import { uploadIntentHash, uploadPublicationIntentSchema, type UploadPublicationAuthorization } from "./upload-publication.js";
@@ -266,10 +267,11 @@ export class FileService {
 
   async getUploadLimits(): Promise<UploadLimits> {
     const configured = await this.#repository.getUploadLimits();
-    const limits = configured ?? { bufferMaxBytes: this.#uploadBufferMaxBytes, maximumFileBytes: this.#uploadMaxBytes };
+    const limits = configured ?? { bufferMaxBytes: this.#uploadBufferMaxBytes, maximumFileBytes: this.#uploadMaxBytes, maximumItems: 10_000 };
     if (!Number.isSafeInteger(limits.bufferMaxBytes) || limits.bufferMaxBytes < 1
       || !Number.isSafeInteger(limits.maximumFileBytes) || limits.maximumFileBytes < 1
-      || limits.maximumFileBytes * 10 > limits.bufferMaxBytes * 9) {
+      || limits.maximumFileBytes * 10 > limits.bufferMaxBytes * 9
+      || !Number.isSafeInteger(limits.maximumItems) || limits.maximumItems < 1 || limits.maximumItems > 10_000) {
       throw new Error("Upload limits are invalid");
     }
     return limits;
@@ -303,12 +305,12 @@ export class FileService {
         if (parentId === undefined) throw Error("Folder tree parent is missing");
         for (let offset = 0;; offset += 500) {
           const page = await this.listChildren(parentId, offset, 500); collected.push(...page);
-          if (entries.length + collected.length > maximumEntries) throw Error("Folder archive exceeds the configured item limit");
+          if (entries.length + collected.length > maximumEntries) throw new FolderArchiveLimitError("item");
           if (page.length < 500) break;
         }
         children = collected;
       }
-      if (entries.length + children.length > maximumEntries) throw Error("Folder archive exceeds the configured item limit");
+      if (entries.length + children.length > maximumEntries) throw new FolderArchiveLimitError("item");
       for (const row of children) {
         if (row.parentId === undefined || !parents.includes(row.parentId) || row.status !== "active" || seen.has(row.id)) throw Error("Folder tree changed");
         seen.add(row.id); entries.push(row); if (row.type === "folder") queue.push(row.id);

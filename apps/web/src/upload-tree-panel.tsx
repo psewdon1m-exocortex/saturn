@@ -6,6 +6,7 @@ import {uploadTreeHttp,uploadTreeTransport,parseUploadTreeCapability} from "./up
 import {runUploadTree,type UploadTreeQueueState} from "./upload-tree-queue.js";
 import {uploadTreeStreamHttp} from "./upload-tree-stream-http.js";
 import {uploadTreeStreamTransport,parseUploadTreeStreamCapability} from "./upload-tree-stream-transport.js";
+import {uploadSelectionLimit,type TransferLimits} from "./transfer-limits.js";
 import "./upload-tree-panel.css";
 
 const scopeIdentity=(scope:UploadTreeScope)=>scope.kind+":"+(scope.kind==="owner"?scope.rootId:scope.channelId);
@@ -14,8 +15,8 @@ const text=(error:unknown)=>error instanceof Error?error.message:"The upload out
 /** Product entry point for the real picker/drag manifest, including empty
  * directories. Server capability gates new work; retained originals remain
  * visible even when execution is temporarily unavailable. */
-export function UploadTreePanel({scope,disabled=false,onBusy,onStored}:{
- readonly scope:UploadTreeScope;readonly disabled?:boolean;readonly onBusy?:(value:boolean)=>void;readonly onStored?:()=>void;
+export function UploadTreePanel({scope,limits,disabled=false,onBusy,onStored}:{
+ readonly scope:UploadTreeScope;readonly limits?:TransferLimits;readonly disabled?:boolean;readonly onBusy?:(value:boolean)=>void;readonly onStored?:()=>void;
 }){
  const identity=scopeIdentity(scope),current=useRef(identity);current.current=identity;
  const [available,setAvailable]=useState(false),[storageReady,setStorageReady]=useState(false),[trees,setTrees]=useState<readonly UploadTreeSummary[]>([]);
@@ -59,7 +60,9 @@ export function UploadTreePanel({scope,disabled=false,onBusy,onStored}:{
  const start=async(source:Promise<readonly UploadTreeSource[]>,signal:AbortSignal)=>{
   if(!available||!storageReady)throw Error("Folder upload is not available yet");
   setMessage("Reading selected folder entries…");setProgress(undefined);
-  const items=await enumerateUploadTree(await source,{signal}),prepared=await planUploadTree(crypto.randomUUID(),items,signal);
+  const items=await enumerateUploadTree(await source,{signal,...(limits===undefined?{}:{maxItems:limits.maxFiles})}),prepared=await planUploadTree(crypto.randomUUID(),items,signal);
+  const limit=limits===undefined?undefined:uploadSelectionLimit(limits,items.length,prepared.sources.values());
+  if(limit!==undefined)throw Error(limit);
   // No plan/body/operation is admitted for an unsupported mixed tree.
   if(!streamAvailable&&prepared.plan.jobs.some(job=>job.kind==="stream"))throw Error("This folder contains files over 256 KiB. Folder streaming is not available yet. No items were sent; use Upload files for those files.");
   signal.throwIfAborted();await durableUploadTrees.savePlan(scope,prepared.plan);handles.current.set(prepared.plan.treeId,prepared.sources);

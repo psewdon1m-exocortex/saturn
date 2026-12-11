@@ -10,7 +10,7 @@ describe("buffered Drop completion retry", () => {
     const digest = vi.fn().mockRejectedValue(new Error("Local buffer was already removed"));
     const markBuffered = vi.fn().mockRejectedValue(new Error("Already past buffering"));
     const repository = { getDropUpload: async () => upload, markUploadBuffered: markBuffered } as unknown as DropRepository;
-    const service = new DropService({ repository, files: {} as DropFileGateway, buffer: { digest } as unknown as DropBufferStore, pepper: "test-pepper-at-least-thirty-two-characters", options: { publicOrigin: "https://saturn.test", codeTtlMs: 60_000, sessionTtlMs: 60_000, maxFiles: 10, maxBytes: 1000, failureLimit: 5, globalFailureLimit: 20, failureWindowMs: 60_000 } });
+    const service = new DropService({ repository, files: {} as DropFileGateway, buffer: { digest } as unknown as DropBufferStore, pepper: "test-pepper-at-least-thirty-two-characters", options: { publicOrigin: "https://saturn.test", codeTtlMs: 60_000, sessionTtlMs: 60_000, failureLimit: 5, globalFailureLimit: 20, failureWindowMs: 60_000 } });
     await expect(service.completeUpload(session, upload.id)).resolves.toMatchObject({ sha256: upload.actualSha256, sizeBytes: 100, upload: { state } });
     expect(digest).not.toHaveBeenCalled();
     expect(markBuffered).not.toHaveBeenCalled();

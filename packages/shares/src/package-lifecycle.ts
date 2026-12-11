@@ -18,10 +18,11 @@ export class PackageCustodyCapacityError extends Error {
 /** Durable ownership of immutable ZIP paths. Unknown handles are retained and
  * count against admission; expiration never certifies physical handle closure. */
 export class PostgresPackageLifecycle {
-  constructor(private readonly database: Database, private readonly budgetBytes = 5 * 1024 ** 3, private readonly maximumGenerations = 128) {}
+  constructor(private readonly database: Database, private readonly budgetBytes: () => Promise<number>, private readonly maximumGenerations = 128) {}
 
-  begin(packageId: string, reservedBytes: number, leaseMs: number): Promise<PackageWriterClaim> {
-    if (!Number.isSafeInteger(reservedBytes) || reservedBytes < 1 || reservedBytes > this.budgetBytes || !Number.isSafeInteger(leaseMs) || leaseMs < 1 || leaseMs > 3_600_000) throw new Error("Invalid package reservation");
+  async begin(packageId: string, reservedBytes: number, leaseMs: number): Promise<PackageWriterClaim> {
+    if (!Number.isSafeInteger(reservedBytes) || reservedBytes < 1 || !Number.isSafeInteger(leaseMs) || leaseMs < 1 || leaseMs > 3_600_000) throw new Error("Invalid package reservation");
+    const budget = await this.budgetBytes();
     return this.database.transaction(async sql => {
       await sql`SELECT pg_advisory_xact_lock(1399677208)`;
       const [value] = await sql<{ share_id: string; generation_id: string | null }[]>`SELECT share_id,generation_id FROM share_packages WHERE id=${packageId} AND state='preparing' AND expires_at>clock_timestamp() FOR UPDATE`;
@@ -31,7 +32,7 @@ export class PostgresPackageLifecycle {
         if (current) throw new Error("Package writer is still active");
       }
       const [usage] = await sql<{ count: number; bytes: string }[]>`SELECT count(*)::int count,coalesce(sum(reserved_bytes),0)::text bytes FROM share_package_generations`;
-      if (!usage || usage.count >= this.maximumGenerations || BigInt(usage.bytes) + BigInt(reservedBytes) > BigInt(this.budgetBytes)) throw new PackageCustodyCapacityError();
+      if (!usage || usage.count >= this.maximumGenerations || BigInt(usage.bytes) + BigInt(reservedBytes) > BigInt(budget)) throw new PackageCustodyCapacityError();
       const id = randomUUID(), token = randomUUID(), storagePath = `_system/packages/${value.share_id}/${packageId}-${id}.zip`;
       if (value.generation_id) await sql`UPDATE share_package_generations SET state='retired' WHERE id=${value.generation_id} AND state='writing'`;
       await sql`INSERT INTO share_package_generations(id,package_id,storage_path,state,writer_token,writer_state,writer_expires_at,reserved_bytes)
@@ -107,13 +108,14 @@ export class PostgresPackageLifecycle {
     return this.database.withSql(async sql => { await sql`DELETE FROM share_package_read_leases WHERE id=${id} AND generation_id=${generationId}`; });
   }
 
-  claimCleanup(limit: number): Promise<readonly PackageCleanupClaim[]> {
+  async claimCleanup(limit: number): Promise<readonly PackageCleanupClaim[]> {
     if (!Number.isSafeInteger(limit) || limit < 1 || limit > 100) throw new Error("Invalid cleanup batch");
+    const budget = await this.budgetBytes();
     return this.database.transaction(async sql => {
       await sql`SELECT pg_advisory_xact_lock(1399677208)`;
       const [usage] = await sql<{ count: number; bytes: string }[]>`SELECT count(*)::int count,coalesce(sum(reserved_bytes),0)::text bytes FROM share_package_generations`;
       let retainedBytes = BigInt(usage?.bytes ?? "0"), retainedCount = usage?.count ?? 0;
-      const softBytes = BigInt(Math.floor(this.budgetBytes * 0.75)), softCount = Math.floor(this.maximumGenerations * 0.75);
+      const softBytes = BigInt(Math.floor(budget * 0.75)), softCount = Math.floor(this.maximumGenerations * 0.75);
       if (retainedBytes > softBytes || retainedCount > softCount) {
         const idle = await sql<(Generation & { reserved_bytes: string })[]>`SELECT g.* FROM share_package_generations g JOIN share_packages p ON p.id=g.package_id AND p.generation_id=g.id
           WHERE g.state='ready' AND g.writer_state='CLOSED_RECLAIMABLE' AND p.state='ready' AND p.ready_at<clock_timestamp()-interval '30 seconds'

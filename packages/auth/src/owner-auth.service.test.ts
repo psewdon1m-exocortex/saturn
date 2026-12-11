@@ -15,6 +15,7 @@ class MemoryRepository implements OwnerAuthRepository {
     trashRetentionDays: 30,
     uploadBufferGiB: 110,
     maximumUploadFileGiB: 20,
+    maximumTransferItems: 10_000,
     updatedAt: new Date(0),
   };
 
@@ -199,6 +200,7 @@ describe("OwnerAuthService", () => {
       trashRetentionDays: 45,
       uploadBufferGiB: 220,
       maximumUploadFileGiB: 40,
+      maximumTransferItems: 5000,
     })).resolves.toMatchObject({ accentColor: "#22bbff", sidebarMode: "auto-hide", trashRetentionDays: 45 });
     await expect(service.updatePreferences({
       accentColor: "#111111",
@@ -209,6 +211,7 @@ describe("OwnerAuthService", () => {
       trashRetentionDays: 30,
       uploadBufferGiB: 110,
       maximumUploadFileGiB: 20,
+      maximumTransferItems: 10_000,
     })).resolves.toMatchObject({ accentColor: "#111111" });
     expect(() => service.updatePreferences({
       accentColor: "#11111",
@@ -219,6 +222,7 @@ describe("OwnerAuthService", () => {
       trashRetentionDays: 30,
       uploadBufferGiB: 110,
       maximumUploadFileGiB: 20,
+      maximumTransferItems: 10_000,
     })).toThrow(/invalid/);
     expect(() => service.updatePreferences({
       ...repository.preferences,

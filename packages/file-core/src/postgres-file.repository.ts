@@ -375,8 +375,8 @@ export class PostgresFileRepository implements FileRepository {
 
   getUploadLimits(): Promise<UploadLimits | undefined> {
     return this.#database.withSql(async (sql) => {
-      const rows = await sql<{ upload_buffer_gib: number; maximum_upload_file_gib: number }[]>`
-        SELECT upload_buffer_gib, maximum_upload_file_gib FROM owner_preferences WHERE owner_id = 'owner'
+      const rows = await sql<{ upload_buffer_gib: number; maximum_upload_file_gib: number; maximum_transfer_items: number }[]>`
+        SELECT upload_buffer_gib, maximum_upload_file_gib, maximum_transfer_items FROM owner_preferences WHERE owner_id = 'owner'
       `;
       const row = rows[0];
       if (row === undefined) return undefined;
@@ -387,6 +387,7 @@ export class PostgresFileRepository implements FileRepository {
       return {
         bufferMaxBytes: row.upload_buffer_gib * 1024 ** 3,
         maximumFileBytes: row.maximum_upload_file_gib * 1024 ** 3,
+        maximumItems: row.maximum_transfer_items,
       };
     });
   }

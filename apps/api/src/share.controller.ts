@@ -344,7 +344,7 @@ export class PublicShareController {
 
   @Get(":token/package/status")
   async packageStatus(@Param("token") token: string, @Req() request: FastifyRequest) {
-    const value = (await this.shares.packageMetadata(token, accessInput(this.config, request))).package;
+    const value = (await this.shares.packageMetadata(token, { ...accessInput(this.config, request), includeFailed: true })).package;
     return { state: value.state, sizeBytes: value.sizeBytes };
   }
 }

@@ -922,7 +922,7 @@ button.share-status--active:active { transform: scale(.985); }
 .gryphon-unlink-action { margin: 16px 20px 20px; width: calc(100% - 40px); color: var(--danger); border-color: var(--danger); }
 @media (max-width: 620px) { .gryphon-choice-layout { grid-template-columns: 1fr; } .gryphon-adapter-config { min-height: 180px; } .dialog.gryphon-choice-dialog { min-height: 0; } }
 .reauth-form { display: grid; grid-template-columns: minmax(220px, 1fr) auto; align-items: end; gap: 10px; max-width: 760px; }
-.upload-limits-form { display: grid; grid-template-columns: minmax(180px, 1fr) minmax(220px, 1fr) auto; align-items: end; gap: 12px; max-width: 900px; margin-top: 18px; }
+.upload-limits-form { display: grid; grid-template-columns: repeat(3, minmax(150px, 1fr)) auto; align-items: end; gap: 12px; max-width: 900px; margin-top: 18px; }
 .trash-retention-form { margin-top: 18px; grid-template-columns: minmax(220px, 326px) auto; }
 .kernel-url-form { margin-top: 10px; display: grid; grid-template-columns: minmax(220px, 326px) minmax(260px, 1fr); align-items: center; gap: 20px; }
 .kernel-url-form > input { width: 100%; height: 40px; }

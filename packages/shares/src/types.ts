@@ -1,5 +1,5 @@
 import type { Readable } from "node:stream";
-import type { Resource, SecurityClassification } from "@saturn/file-core";
+import type { Resource, SecurityClassification, UploadLimits } from "@saturn/file-core";
 import type { PostgresPackageLifecycle } from "./package-lifecycle.js";
 
 export type ShareMode = "view" | "download" | "browse" | "download_folder";
@@ -88,8 +88,6 @@ export interface ShareOptions {
   readonly passwordFailureLimit: number;
   readonly passwordFailureWindowMs: number;
   readonly passwordFailureDelayMs?: number;
-  readonly packageMaxFiles: number;
-  readonly packageMaxBytes: number;
   readonly packageMaxDurationMs: number;
   readonly streamRevalidateBytes: number;
 }
@@ -117,7 +115,7 @@ export interface ShareRepository {
   finishPasswordAttempt(sequence: string, outcome: "success" | "failure", occurredAt: Date): Promise<void>;
   writeAccessEvent(input: { readonly id: string; readonly shareId?: string; readonly sourceIpHash: string; readonly action: "metadata" | "unlock" | "browse" | "thumbnail" | "content" | "package_create" | "package_content"; readonly outcome: "success" | "denied" | "failure"; readonly statusCode: number; readonly rangeStart?: number; readonly rangeLength?: number; readonly occurredAt: Date; readonly details?: Readonly<Record<string, unknown>> }): Promise<void>;
   createPackage(input: Omit<SharePackage, "state" | "fileCount" | "sizeBytes">): Promise<{ readonly value: SharePackage; readonly created: boolean }>;
-  getCurrentPackage(shareId: string): Promise<SharePackage | undefined>;
+  getCurrentPackage(shareId: string, includeFailed?: boolean): Promise<SharePackage | undefined>;
   setPackageReady(id: string, input: { readonly fileCount: number; readonly sizeBytes: number; readonly sha256: string; readonly readyAt: Date; readonly sourceFingerprint?: string }): Promise<SharePackage>;
   setPackageFailed(id: string, errorCode: string, expectedGenerationId?: string): Promise<void>;
   claimExpiredPackages(now: Date, limit: number): Promise<readonly SharePackage[]>;
@@ -127,6 +125,7 @@ export interface ShareRepository {
 
 export interface ShareFileGateway {
   getResource(id: string): Promise<Resource>;
+  getUploadLimits(): Promise<Pick<UploadLimits, "maximumFileBytes" | "maximumItems">>;
   listChildren(parentId: string, offset?: number, limit?: number): Promise<readonly Resource[]>;
   openDownload(id: string, offset?: number | ((resource: Resource) => ShareDownloadRange), length?: number): Promise<{ readonly resource: Resource; readonly stream: Readable }>;
   setSecurityClassification(id: string, classification: SecurityClassification): Promise<Resource>;

@@ -256,7 +256,8 @@ export class OwnerAuthService {
     }
     if (!Number.isSafeInteger(input.uploadBufferGiB) || input.uploadBufferGiB < 1 || input.uploadBufferGiB > 8_192
       || !Number.isSafeInteger(input.maximumUploadFileGiB) || input.maximumUploadFileGiB < 1 || input.maximumUploadFileGiB > 4_096
-      || input.maximumUploadFileGiB * 10 > input.uploadBufferGiB * 9) {
+      || input.maximumUploadFileGiB * 10 > input.uploadBufferGiB * 9
+      || !Number.isSafeInteger(input.maximumTransferItems) || input.maximumTransferItems < 1 || input.maximumTransferItems > 10_000) {
       throw new Error("Upload limits are invalid");
     }
     return this.#repository.updatePreferences(input);

@@ -9,7 +9,7 @@ const preferences: Omit<OwnerPreferences, "updatedAt"> = {
   navigationOrder: ["dashboard", "files", "inbox", "shared", "synchronization", "trash", "settings"],
   dashboardOrder: ["cpu", "ram", "disk", "uptime", "storage", "drop", "reachability", "tasks"],
   settingsOrder: ["appearance", "security", "storage", "backup", "gryphon", "updates", "logs"],
-  trashRetentionDays: 30, uploadBufferGiB: 110, maximumUploadFileGiB: 20,
+  trashRetentionDays: 30, uploadBufferGiB: 110, maximumUploadFileGiB: 20, maximumTransferItems: 10_000,
 };
 
 function fixture() {
@@ -49,10 +49,10 @@ describe("Settings card preferences", () => {
     const { controller } = fixture();
     await expect(controller.updatePreferences({
       ...preferences, settingsOrder: ["logs", "backup", "security", "updates", "appearance", "gryphon"],
-      trashRetentionDays: 45, uploadBufferGiB: 64, maximumUploadFileGiB: 8,
+      trashRetentionDays: 45, uploadBufferGiB: 64, maximumUploadFileGiB: 8, maximumTransferItems: 42,
     })).resolves.toMatchObject({
       settingsOrder: ["logs", "backup", "security", "storage", "updates", "appearance", "gryphon"],
-      trashRetentionDays: 45, uploadBufferGiB: 64, maximumUploadFileGiB: 8,
+      trashRetentionDays: 45, uploadBufferGiB: 64, maximumUploadFileGiB: 8, maximumTransferItems: 42,
     });
   });
 

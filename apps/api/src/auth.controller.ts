@@ -47,6 +47,7 @@ const appearanceSchema = z.object({
   trashRetentionDays: z.number().int().min(1).max(365).optional(),
   uploadBufferGiB: z.number().int().min(1).max(8_192).optional(),
   maximumUploadFileGiB: z.number().int().min(1).max(4_096).optional(),
+  maximumTransferItems: z.number().int().min(1).max(10_000).optional(),
 }).strict();
 
 function requestCookies(request: FastifyRequest): Record<string, string> {
@@ -217,6 +218,7 @@ export class AuthController {
       trashRetentionDays: parsed.data.trashRetentionDays ?? current.trashRetentionDays,
       uploadBufferGiB: parsed.data.uploadBufferGiB ?? current.uploadBufferGiB,
       maximumUploadFileGiB: parsed.data.maximumUploadFileGiB ?? current.maximumUploadFileGiB,
+      maximumTransferItems: parsed.data.maximumTransferItems ?? current.maximumTransferItems,
     });
   }
 }

@@ -55,6 +55,7 @@ function preferences(overrides: Record<string, unknown> = {}) {
     trashRetentionDays: 30,
     uploadBufferGiB: 110,
     maximumUploadFileGiB: 20,
+    maximumTransferItems: 10_000,
     updatedAt: new Date().toISOString(),
     ...overrides,
   };
@@ -1314,7 +1315,7 @@ describe("owner Saturn UI", () => {
     const securityElement = screen.getByRole("heading", { name: "Security" }).closest<HTMLElement>(".settings-card");
     if (!securityElement) throw new Error("Security card is missing");
     const securityCard = within(securityElement);
-    expect(securityCard.getByRole("heading", { name: "Drop upload buffer" })).toBeTruthy();
+    expect(securityCard.getByRole("heading", { name: "Transfer limits" })).toBeTruthy();
     expect(securityCard.getByRole("heading", { name: "Trash retention" })).toBeTruthy();
     expect(securityCard.getByLabelText("Upload buffer capacity, GiB").closest("details")).toBeNull();
     expect(securityCard.getByLabelText("Trash retention, days").closest("details")).toBeNull();
@@ -1364,16 +1365,19 @@ describe("owner Saturn UI", () => {
       expect(request).toBeTruthy();
     });
     const uploadBuffer = screen.getByLabelText("Upload buffer capacity, GiB");
-    const maximumFile = screen.getByLabelText("Maximum upload file size, GiB");
+    const maximumFile = screen.getByLabelText("Maximum transfer size, GiB");
+    const maximumItems = screen.getByLabelText("Maximum transfer items");
     expect(uploadBuffer).toHaveProperty("value", "110");
     expect(maximumFile).toHaveProperty("value", "20");
+    expect(maximumItems).toHaveProperty("value", "10000");
     fireEvent.change(uploadBuffer, { target: { value: "64" } });
     fireEvent.change(maximumFile, { target: { value: "8" } });
-    fireEvent.click(screen.getByRole("button", { name: "Save upload limits" }));
-    expect(await screen.findByText("Upload limits updated.")).toBeTruthy();
+    fireEvent.change(maximumItems, { target: { value: "5000" } });
+    fireEvent.click(screen.getByRole("button", { name: "Save transfer limits" }));
+    expect(await screen.findByText("Transfer limits updated.")).toBeTruthy();
     await waitFor(() => {
       const request = fetchMock.mock.calls.find((call) => requestUrl(call[0]).endsWith("/auth/preferences") && call[1]?.method === "PUT" && jsonRequestBody(call[1]).uploadBufferGiB === 64);
-      expect(jsonRequestBody(request?.[1])).toMatchObject({ uploadBufferGiB: 64, maximumUploadFileGiB: 8 });
+      expect(jsonRequestBody(request?.[1])).toMatchObject({ uploadBufferGiB: 64, maximumUploadFileGiB: 8, maximumTransferItems: 5_000 });
     });
     const trashRetention = screen.getByLabelText("Trash retention, days");
     expect(trashRetention).toHaveProperty("value", "30");

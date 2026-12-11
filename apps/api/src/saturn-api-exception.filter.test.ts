@@ -1,8 +1,16 @@
 import { describe, expect, it, vi } from "vitest";
 import type { ArgumentsHost } from "@nestjs/common";
+import { FolderArchiveLimitError } from "@saturn/file-core";
 import { SaturnApiExceptionFilter } from "./saturn-api-exception.filter.js";
 
 describe("inactive resource HTTP refusal", () => {
+  it("reports folder archive bounds as 413", () => {
+    const reply = { status: vi.fn().mockReturnThis(), send: vi.fn() };
+    const error = new FolderArchiveLimitError("item");
+    new SaturnApiExceptionFilter().catch(error, { switchToHttp: () => ({ getResponse: () => reply }) } as unknown as ArgumentsHost);
+    expect(reply.status).toHaveBeenCalledWith(413);
+    expect(reply.send).toHaveBeenCalledWith({ statusCode: 413, code: "package_limit", message: error.message });
+  });
   it("returns a bounded policy refusal for managed backup mutation", () => {
     const message = "Managed backup artifacts are immutable; use the backup retention policy";
     const reply = { status: vi.fn().mockReturnThis(), send: vi.fn() };

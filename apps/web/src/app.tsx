@@ -1,5 +1,7 @@
 import { PlutoPipelineCard } from "./pluto-pipeline-card.js";
 import { runUploadQueue, type UploadQueueState } from "./upload-queue.js";
+import { uploadSelectionLimit, type TransferLimits } from "./transfer-limits.js";
+import { formatBytes } from "./format.js";
 import { DropRecoveryAccessHint, UploadRecoveryPanel } from "./upload-recovery-panel.js";
 import { UploadTreePanel } from "./upload-tree-panel.js";
 import { hydrateUploadRecovery } from "./upload-recovery-durable.js";
@@ -164,6 +166,7 @@ const defaultPreferences: Omit<OwnerPreferences, "updatedAt"> = {
   trashRetentionDays: 30,
   uploadBufferGiB: 110,
   maximumUploadFileGiB: 20,
+  maximumTransferItems: 10_000,
 };
 
 function ownerPreferences(value: OwnerPreferences | Omit<OwnerPreferences, "updatedAt">): Omit<OwnerPreferences, "updatedAt"> {
@@ -214,19 +217,8 @@ function ownerPreferences(value: OwnerPreferences | Omit<OwnerPreferences, "upda
       : 30,
     uploadBufferGiB: validUploadLimits ? uploadBufferGiB : 110,
     maximumUploadFileGiB: validUploadLimits ? maximumUploadFileGiB : 20,
+    maximumTransferItems: Number.isSafeInteger(value.maximumTransferItems) && value.maximumTransferItems >= 1 && value.maximumTransferItems <= 10_000 ? value.maximumTransferItems : 10_000,
   };
-}
-
-function formatBytes(bytes: number): string {
-  if (bytes < 1024) return `${String(bytes)} B`;
-  const units = ["KiB", "MiB", "GiB", "TiB"];
-  let value = bytes / 1024;
-  let unit = units[0] ?? "KiB";
-  for (let index = 1; index < units.length && value >= 1024; index += 1) {
-    value /= 1024;
-    unit = units[index] ?? unit;
-  }
-  return `${value.toFixed(value >= 10 ? 1 : 2)} ${unit}`;
 }
 
 function formatStorageBytes(bytes: number): string {
@@ -1017,13 +1009,13 @@ function DropView({ health }: { readonly health: GatewayState }) {
           <DropReachability state={health} />
           <div className={`drop-upload-stage ${jobs.length > 0 ? "drop-upload-stage--with-jobs" : ""}`}>
             <button className="drop-target" type="button" disabled={dropBlocked} onClick={() => input.current?.click()}>
-              <span>Drop and drag files here</span><small>or choose files - up to {formatStorageBytes(session?.maxFileBytes ?? session?.maxBytes ?? 0)}</small>
+              <span>Drop and drag files here</span><small>{session === undefined ? "or choose files" : `Up to ${session.maxFiles.toLocaleString()} items and ${formatBytes(session.maxBytes)} total`}</small>
             </button>
             <input ref={input} aria-label="Choose files for Drop" className="visually-hidden-input" type="file" multiple onChange={(event) => void upload([...event.target.files ?? []])} />
             {queue === undefined ? null : <p role="status">{queue.active} active · {queue.queued} queued <button type="button" onClick={() => batchController.current?.abort()}>Stop uploads</button></p>}
             <DropUploadJobs jobs={jobs} label="Shared Drop upload queue" cancelling={cancelling} canRemove={job => !expired && ["reserved", "uploading", "buffered"].includes(job.state) && (!pending || uploadControllers.current.has(job.id) || job.state === "buffered")} onRemove={id => void cancel(id)} />
             {session === undefined ? null : <UploadRecoveryPanel channel="drop" scopeId={session.channelId} disabled={pending} onBusy={setPending} onRecovered={() => { void dropApi.uploads().then(applyUploads).catch(() => undefined); }} />}
-            {session === undefined ? null : <UploadTreePanel scope={{kind:"drop",channelId:session.channelId}} disabled={pending||expired} onBusy={setPending} onStored={() => { void dropApi.uploads().then(applyUploads).catch(() => undefined); }} />}
+            {session === undefined ? null : <UploadTreePanel scope={{kind:"drop",channelId:session.channelId}} limits={session} disabled={pending||expired} onBusy={setPending} onStored={() => { void dropApi.uploads().then(applyUploads).catch(() => undefined); }} />}
           </div>
           {session?.buffer === undefined || session.buffer.state === "available" ? null : <p className={`buffer-state buffer-state--${session.buffer.state}`}>Local buffer {session.buffer.state.toUpperCase()} · {formatBytes(session.buffer.reservedBytes)} reserved of {formatBytes(session.buffer.maxBytes)}</p>}
           {message ? <p className="drop-message" role="alert">{message}</p> : null}
@@ -1047,7 +1039,12 @@ function NoticeStack({ notices, dismiss }: { readonly notices: readonly Notice[]
   );
 }
 
-function FilesView({ initialFolderId, title, routeSegments, onPathChange, shareCapabilities, onShareCapabilityCreated, onShareCapabilityRevoked, addNotice, onUnauthorized, embeddedInHouse = false, refreshKey = 0, presentation = "original", storageHistory }: {
+function preferenceTransferLimits(preferences: Pick<OwnerPreferences, "maximumTransferItems" | "maximumUploadFileGiB">): TransferLimits {
+  return { maxFiles: preferences.maximumTransferItems, maxBytes: preferences.maximumUploadFileGiB * 1024 ** 3 };
+}
+
+function FilesView({ preferences, initialFolderId, title, routeSegments, onPathChange, shareCapabilities, onShareCapabilityCreated, onShareCapabilityRevoked, addNotice, onUnauthorized, embeddedInHouse = false, refreshKey = 0, presentation = "original", storageHistory }: {
+  readonly preferences: Pick<OwnerPreferences, "maximumTransferItems" | "maximumUploadFileGiB">;
   readonly initialFolderId: string;
   readonly title: string;
   readonly routeSegments: readonly string[];
@@ -1063,6 +1060,7 @@ function FilesView({ initialFolderId, title, routeSegments, onPathChange, shareC
   readonly storageHistory?: StorageHistoryNavigation;
 }) {
   const modern = presentation === "new";
+  const limits = preferenceTransferLimits(preferences);
   const [pathAttempt, setPathAttempt] = useState(0);
   const [folderId, setFolderId] = useState(initialFolderId);
   const [folder, setFolder] = useState<Resource | undefined>();
@@ -1307,6 +1305,13 @@ function FilesView({ initialFolderId, title, routeSegments, onPathChange, shareC
     }
     if (overwrite !== undefined && files.some((file) => file.name !== overwrite.name)) {
       addNotice("error", `Overwrite file must be named ${overwrite.name}.`);
+      return;
+    }
+    const limit = uploadSelectionLimit(limits, files.length, files);
+    if (limit !== undefined) {
+      if (uploadInput.current !== null) uploadInput.current.value = "";
+      if (overwriteInput.current !== null) overwriteInput.current.value = "";
+      addNotice("error", limit);
       return;
     }
     const controller = new AbortController();
@@ -1604,7 +1609,7 @@ function FilesView({ initialFolderId, title, routeSegments, onPathChange, shareC
       <nav aria-label="Folder pages" className="storage-folder-pages"><button type="button" disabled={pending || loading || childPage.offset === 0} onClick={() => void changePage("previous")}>Previous page</button><span>Page {Math.floor(childPage.offset / 500) + 1} · {items.length} items shown</span><button type="button" disabled={pending || loading || childPage.nextOffset === null} onClick={() => void changePage("next")}>Next page</button>{childPage.nextOffset !== null || childPage.offset > 0 ? <small>Search and sorting apply to this page.</small> : null}</nav>
       <input ref={overwriteInput} aria-label="Choose replacement file" className="visually-hidden-input" type="file" onChange={(event) => { if (single !== undefined) void performUpload([...event.target.files ?? []], single); }} />
       <UploadRecoveryPanel channel="owner" scopeId={folderId} disabled={pending || loading || folderUnavailable} onBusy={setPending} onRecovered={() => { void reload(); }} />
-      <UploadTreePanel scope={{kind:"owner",rootId:folderId}} disabled={pending || loading || folderUnavailable} onBusy={setPending} onStored={() => { void reload(); }} />
+      <UploadTreePanel scope={{kind:"owner",rootId:folderId}} limits={limits} disabled={pending || loading || folderUnavailable} onBusy={setPending} onStored={() => { void reload(); }} />
       {modern ? null : <div className="selection-bar storage-selection-bar" role="toolbar" aria-label="Selection actions">
         <span>{clipboard === undefined ? selectedItems.length === 0 ? "No selection" : `${String(selectedItems.length)} selected` : `${clipboard.operation === "copy" ? "Copy" : "Cut"}: ${clipboard.resource.name}`}</span>
         <button type="button" disabled={single === undefined} onClick={() => { if (single?.type === "folder") openFolder(single); }}>Open</button>
@@ -1698,7 +1703,7 @@ function FilesView({ initialFolderId, title, routeSegments, onPathChange, shareC
   );
 }
 
-function InternalDropUploader({ health, addNotice, onUnauthorized, onStored }: { readonly health: GatewayState; readonly addNotice: (kind: Notice["kind"], message: string) => void; readonly onUnauthorized: () => void; readonly onStored: () => void }) {
+function InternalDropUploader({ health, limits, addNotice, onUnauthorized, onStored }: { readonly health: GatewayState; readonly limits: TransferLimits; readonly addNotice: (kind: Notice["kind"], message: string) => void; readonly onUnauthorized: () => void; readonly onStored: () => void }) {
   const [jobs, setJobs] = useState<DropUploadJob[]>([]);
   const batchController = useRef<AbortController | undefined>(undefined);
   const [queue, setQueue] = useState<UploadQueueState | undefined>();
@@ -1824,17 +1829,18 @@ function InternalDropUploader({ health, addNotice, onUnauthorized, onStored }: {
     <div className="drop-session-status"><span>Drop code status:</span><strong>none</strong></div>
     <DropReachability state={health} />
     <div className={`drop-upload-stage ${jobs.length > 0 ? "drop-upload-stage--with-jobs" : ""}`}>
-      <button className="drop-target" type="button" disabled={pending} onClick={() => input.current?.click()}><span>{dragging ? "Release to upload" : "Drop and drag files here"}</span><small>or choose files - up to {formatStorageBytes(session?.maxFileBytes ?? session?.maxBytes ?? 20 * 1024 ** 3).replace(".0 ", " ")}</small></button>
+      <button className="drop-target" type="button" disabled={pending} onClick={() => input.current?.click()}><span>{dragging ? "Release to upload" : "Drop and drag files here"}</span><small>Up to {limits.maxFiles.toLocaleString()} items and {formatBytes(limits.maxBytes)} total</small></button>
       <input ref={input} className="visually-hidden-input" type="file" multiple aria-label="Choose files for in-house Drop" onChange={(event) => void upload([...event.target.files ?? []])} />
       {queue === undefined ? null : <p role="status">{queue.active} active · {queue.queued} queued <button type="button" onClick={() => batchController.current?.abort()}>Stop uploads</button></p>}
       <DropUploadJobs jobs={jobs} label="In-house upload queue" cancelling={cancelling} canRemove={job => ["reserved", "uploading", "buffered"].includes(job.state) && (!pending || uploadControllers.current.has(job.id) || job.state === "buffered")} onRemove={id => void cancel(id)} />
       {session === undefined ? null : <UploadRecoveryPanel channel="drop" scopeId={session.channelId} disabled={pending} onBusy={setPending} onRecovered={onStored} />}
-      {session === undefined ? null : <UploadTreePanel scope={{kind:"drop",channelId:session.channelId}} disabled={pending} onBusy={setPending} onStored={onStored} />}
+      {session === undefined ? null : <UploadTreePanel scope={{kind:"drop",channelId:session.channelId}} limits={session} disabled={pending} onBusy={setPending} onStored={onStored} />}
     </div>
   </aside>;
 }
 
-function InHouseDropView({ health, routeSegments, onPathChange, shareCapabilities, onShareCapabilityCreated, onShareCapabilityRevoked, addNotice, onUnauthorized }: {
+function InHouseDropView({ preferences, health, routeSegments, onPathChange, shareCapabilities, onShareCapabilityCreated, onShareCapabilityRevoked, addNotice, onUnauthorized }: {
+  readonly preferences: Pick<OwnerPreferences, "maximumTransferItems" | "maximumUploadFileGiB">;
   readonly health: GatewayState;
   readonly routeSegments: readonly string[];
   readonly onPathChange: (segments: readonly string[], replace?: boolean) => void;
@@ -1848,8 +1854,8 @@ function InHouseDropView({ health, routeSegments, onPathChange, shareCapabilitie
   return <section className="workspace in-house-drop" aria-labelledby="in-house-drop-title">
     <header className="workspace__head"><h1 id="in-house-drop-title" className="page-title">drop point</h1></header>
     <div className="in-house-drop__body">
-      <FilesView embeddedInHouse refreshKey={storageRevision} initialFolderId={DROP_POINT_RESOURCE_ID} title="Drop Point" routeSegments={routeSegments} onPathChange={onPathChange} shareCapabilities={shareCapabilities} onShareCapabilityCreated={onShareCapabilityCreated} onShareCapabilityRevoked={onShareCapabilityRevoked} addNotice={addNotice} onUnauthorized={onUnauthorized} />
-      <InternalDropUploader health={health} addNotice={addNotice} onUnauthorized={onUnauthorized} onStored={() => setStorageRevision((current) => current + 1)} />
+      <FilesView preferences={preferences} embeddedInHouse refreshKey={storageRevision} initialFolderId={DROP_POINT_RESOURCE_ID} title="Drop Point" routeSegments={routeSegments} onPathChange={onPathChange} shareCapabilities={shareCapabilities} onShareCapabilityCreated={onShareCapabilityCreated} onShareCapabilityRevoked={onShareCapabilityRevoked} addNotice={addNotice} onUnauthorized={onUnauthorized} />
+      <InternalDropUploader health={health} limits={preferenceTransferLimits(preferences)} addNotice={addNotice} onUnauthorized={onUnauthorized} onStored={() => setStorageRevision((current) => current + 1)} />
     </div>
   </section>;
 }
@@ -2143,8 +2149,10 @@ function PublicShareView({ token }: { readonly token: string }) {
       document.body.append(download);
       download.click();
       download.remove();
-    } catch {
-      setMessage("The folder package could not be prepared within its limits.");
+    } catch (error) {
+      setMessage(error instanceof ApiError && error.code === "package_limit"
+        ? "This folder exceeds the archive limits. Try downloading smaller folders or individual files."
+        : "The folder download could not be prepared. Try again. If it still fails, contact the share owner.");
     } finally {
       setPending(false);
     }
@@ -2842,6 +2850,7 @@ function SettingsView({ preferences, setPreferences, addNotice, onAnonymous }: {
   const [trashRetentionDraft, setTrashRetentionDraft] = useState(preferences.trashRetentionDays);
   const [uploadBufferDraft, setUploadBufferDraft] = useState(preferences.uploadBufferGiB);
   const [maximumUploadFileDraft, setMaximumUploadFileDraft] = useState(preferences.maximumUploadFileGiB);
+  const [maximumTransferItemsDraft, setMaximumTransferItemsDraft] = useState(preferences.maximumTransferItems);
   const [pending, setPending] = useState(false);
   const [accessKeyDialog, setAccessKeyDialog] = useState(false);
   const [accessKeyChange, setAccessKeyChange] = useState({ currentAccessKey: "", newAccessKey: "", confirmation: "" });
@@ -2880,6 +2889,7 @@ function SettingsView({ preferences, setPreferences, addNotice, onAnonymous }: {
   useEffect(() => { setTrashRetentionDraft(preferences.trashRetentionDays); }, [preferences.trashRetentionDays]);
   useEffect(() => { setUploadBufferDraft(preferences.uploadBufferGiB); }, [preferences.uploadBufferGiB]);
   useEffect(() => { setMaximumUploadFileDraft(preferences.maximumUploadFileGiB); }, [preferences.maximumUploadFileGiB]);
+  useEffect(() => { setMaximumTransferItemsDraft(preferences.maximumTransferItems); }, [preferences.maximumTransferItems]);
   useEffect(() => {
     document.documentElement.style.setProperty("--accent", /^#[0-9a-fA-F]{6}$/.test(accentDraft) ? accentDraft : preferences.accentColor);
     return () => { document.documentElement.style.setProperty("--accent", preferences.accentColor); };
@@ -2930,23 +2940,27 @@ function SettingsView({ preferences, setPreferences, addNotice, onAnonymous }: {
     try { await persistPreferences({ ...preferences, trashRetentionDays: trashRetentionDraft }, "Trash retention updated."); }
     finally { setPending(false); }
   };
-  const applyUploadLimits = async (event: SyntheticEvent<HTMLFormElement>) => {
+  const applyTransferLimits = async (event: SyntheticEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (!Number.isSafeInteger(uploadBufferDraft) || uploadBufferDraft < 1 || uploadBufferDraft > 8_192) {
       addNotice("error", "Upload buffer must be a whole number from 1 to 8192 GiB.");
       return;
     }
     if (!Number.isSafeInteger(maximumUploadFileDraft) || maximumUploadFileDraft < 1 || maximumUploadFileDraft > 4_096) {
-      addNotice("error", "Maximum file size must be a whole number from 1 to 4096 GiB.");
+      addNotice("error", "Maximum transfer size must be a whole number from 1 to 4096 GiB.");
+      return;
+    }
+    if (!Number.isSafeInteger(maximumTransferItemsDraft) || maximumTransferItemsDraft < 1 || maximumTransferItemsDraft > 10_000) {
+      addNotice("error", "Maximum items must be a whole number from 1 to 10000.");
       return;
     }
     if (maximumUploadFileDraft * 10 > uploadBufferDraft * 9) {
-      addNotice("error", "Maximum file size must not exceed 90% of the upload buffer.");
+      addNotice("error", "Maximum transfer size must not exceed 90% of the upload buffer.");
       return;
     }
     setPending(true);
     try {
-      await persistPreferences({ ...preferences, uploadBufferGiB: uploadBufferDraft, maximumUploadFileGiB: maximumUploadFileDraft }, "Upload limits updated.");
+      await persistPreferences({ ...preferences, uploadBufferGiB: uploadBufferDraft, maximumUploadFileGiB: maximumUploadFileDraft, maximumTransferItems: maximumTransferItemsDraft }, "Transfer limits updated.");
       await loadDropBuffer();
     } finally { setPending(false); }
   };
@@ -3150,7 +3164,19 @@ function SettingsView({ preferences, setPreferences, addNotice, onAnonymous }: {
     security: <div className="settings-groups">
       <section className="settings-group settings-group--access"><h3>Changing Access Key</h3><p>Replacement is atomic and revokes every other active browser session.</p><button className="button settings-action" type="button" disabled={pending} onClick={() => setAccessKeyDialog(true)}>Start Access Key change</button></section>
       <section className="settings-group settings-group--kernel"><h3>Connection with Kernel</h3><form className="kernel-url-form" onSubmit={(event) => { event.preventDefault(); void changeKernelUrl(); }}><input aria-label="Kernel URL" title="Press Enter or leave the field to validate a changed endpoint" type="url" value={kernelUrl} onChange={(event) => setKernelUrl(event.target.value)} onBlur={() => void changeKernelUrl()} placeholder="https://kernel.example.net" /><StatusRow label={`${kernel?.identity ?? "Kernel Core"} · revision ${String(kernel?.revision ?? 0)}`} state={kernel === undefined ? "busy" : kernel.reachability === "ready" ? "ready" : "unavailable"} detail={kernel === undefined ? "Checking" : kernel.reachability === "ready" ? "Service Reachability" : kernel.configured ? "Unreachable" : "Not configured"} /></form><button className="button button--wide" type="button" disabled={pending || !kernelUrl} onClick={() => setKernelTokenDialog(true)}>Change secure Kernel access token</button></section>
-      <section className="settings-group settings-group--upload-buffer"><h3>Drop upload buffer</h3><p>Public, in-house and owner uploads share one maximum file size. Drop uploads are accepted locally, verified and drained to Storage Box by bounded workers.</p><StatusRow label="Local upload buffer" state={dropBuffer?.capacity?.state === "available" || dropBuffer?.capacity?.state === "warning" ? "ready" : "unavailable"} detail={dropBuffer?.capacity === undefined ? "Unavailable" : `${dropBuffer.capacity.state} · ${formatBytes(dropBuffer.capacity.reservedBytes)} / ${formatBytes(dropBuffer.capacity.maxBytes)}`} /><form className="upload-limits-form" onSubmit={(event) => void applyUploadLimits(event)}><label>Buffer capacity, GiB<input aria-label="Upload buffer capacity, GiB" type="number" min={1} max={8_192} step={1} value={uploadBufferDraft} onChange={(event) => setUploadBufferDraft(Number(event.target.value))} required /></label><label>Maximum file size, GiB<input aria-label="Maximum upload file size, GiB" type="number" min={1} max={4_096} step={1} value={maximumUploadFileDraft} onChange={(event) => setMaximumUploadFileDraft(Number(event.target.value))} required /></label><button className="button" type="submit" disabled={pending || (uploadBufferDraft === preferences.uploadBufferGiB && maximumUploadFileDraft === preferences.maximumUploadFileGiB)}>Save upload limits</button></form><p className="setting-meta">Maximum file size must remain at or below 90% of buffer capacity. New limits apply without restarting Saturn.{dropBuffer === undefined ? " Runtime status is unavailable." : ` ${String(dropBuffer.workers)} workers · ${String(Math.round(dropBuffer.sessionTtlMs / 60_000))} min absolute session · ${formatBytes(dropBuffer.maximumFileBytes)} maximum file.`}</p><button className="button settings-action" type="button" onClick={() => void loadDropBuffer()} disabled={pending}>Refresh buffer</button></section>
+      <section className="settings-group settings-group--upload-buffer">
+        <h3>Transfer limits</h3>
+        <p>Uploads and downloads use the same total size and item limits. Each file and subfolder counts as one item.</p>
+        <StatusRow label="Local upload buffer" state={dropBuffer?.capacity?.state === "available" || dropBuffer?.capacity?.state === "warning" ? "ready" : "unavailable"} detail={dropBuffer?.capacity === undefined ? "Unavailable" : `${dropBuffer.capacity.state} · ${formatBytes(dropBuffer.capacity.reservedBytes)} / ${formatBytes(dropBuffer.capacity.maxBytes)}`} />
+        <form className="upload-limits-form" onSubmit={(event) => void applyTransferLimits(event)}>
+          <label>Buffer capacity, GiB<input aria-label="Upload buffer capacity, GiB" type="number" min={1} max={8_192} step={1} value={uploadBufferDraft} onChange={(event) => setUploadBufferDraft(Number(event.target.value))} required /></label>
+          <label>Maximum transfer size, GiB<input aria-label="Maximum transfer size, GiB" type="number" min={1} max={4_096} step={1} value={maximumUploadFileDraft} onChange={(event) => setMaximumUploadFileDraft(Number(event.target.value))} required /></label>
+          <label>Maximum items<input aria-label="Maximum transfer items" type="number" min={1} max={10_000} step={1} value={maximumTransferItemsDraft} onChange={(event) => setMaximumTransferItemsDraft(Number(event.target.value))} required /></label>
+          <button className="button" type="submit" disabled={pending || (uploadBufferDraft === preferences.uploadBufferGiB && maximumUploadFileDraft === preferences.maximumUploadFileGiB && maximumTransferItemsDraft === preferences.maximumTransferItems)}>Save transfer limits</button>
+        </form>
+        <p className="setting-meta">Maximum transfer size must remain at or below 90% of buffer capacity. New limits apply without restarting Saturn.{dropBuffer === undefined ? " Runtime status is unavailable." : ` ${String(dropBuffer.workers)} workers · ${String(Math.round(dropBuffer.sessionTtlMs / 60_000))} min absolute session.`}</p>
+        <button className="button settings-action" type="button" onClick={() => void loadDropBuffer()} disabled={pending}>Refresh buffer</button>
+      </section>
       <section className="settings-group"><h3>Trash retention</h3><p>Sets how many days a newly trashed file or folder remains recoverable before automatic permanent deletion.</p><form className="reauth-form trash-retention-form" onSubmit={(event) => void applyTrashRetention(event)}><label>Retention period, days<input aria-label="Trash retention, days" type="number" min={1} max={365} step={1} value={trashRetentionDraft} onChange={(event) => setTrashRetentionDraft(Number(event.target.value))} required /></label><button className="button" type="submit" disabled={pending || trashRetentionDraft === preferences.trashRetentionDays}>Save retention</button></form><p className="setting-meta">Applies to items moved to Trash after saving. Existing deletion deadlines remain unchanged.</p></section>
     </div>,
     storage: <div className="settings-groups">
@@ -3337,6 +3363,12 @@ function AuthenticatedApp({ health, onAnonymous, initialAccentColor }: { readonl
   }, []);
   const runQuickUpload = async (files: readonly File[]) => {
     if (files.length === 0) return;
+    const limit = uploadSelectionLimit(preferenceTransferLimits(preferences), files.length, files);
+    if (limit !== undefined) {
+      if (quickUpload.current !== null) quickUpload.current.value = "";
+      addNotice("error", limit);
+      return;
+    }
     setQuickPending(true);
     try { for (const file of files) await uploadFile(file, DROP_POINT_RESOURCE_ID, undefined, () => undefined); addNotice("success", "Quick upload committed to Drop Point."); }
     catch (error) { if (error instanceof ApiError && error.status === 401) onAnonymous(); else addNotice("error", "Quick upload failed before commit."); }
@@ -3424,9 +3456,9 @@ function AuthenticatedApp({ health, onAnonymous, initialAccentColor }: { readonl
       <main className={`content${route.view === "documentation" ? " content--documentation" : ""}`} id="main-content">
         {route.view !== "documentation" ? null : <div className="global-actions"><button className="button button--primary" type="button" disabled={quickPending} onClick={() => quickUpload.current?.click()}>{quickPending ? "Uploading…" : "Quick upload"}</button><input ref={quickUpload} aria-label="Choose files for quick upload" className="visually-hidden-input" type="file" multiple onChange={(event) => void runQuickUpload([...event.target.files ?? []])} /></div>}
         {route.view === "dashboard" ? <DashboardView preferences={preferences} setPreferences={setPreferences} addNotice={addNotice} /> : null}
-        {route.view === "files" ? <FilesView initialFolderId={ROOT_RESOURCE_ID} title="Storage" routeSegments={route.folderSegments} onPathChange={navigateFilesPath} shareCapabilities={shareCapabilities} onShareCapabilityCreated={rememberShareCapability} onShareCapabilityRevoked={forgetShareCapability} addNotice={addNotice} onUnauthorized={onAnonymous} /> : null}
-        {route.view === "storage-new" ? <FilesView initialFolderId={ROOT_RESOURCE_ID} title="Storage" presentation="new" routeSegments={route.folderSegments} onPathChange={navigateNewStoragePath} storageHistory={{ canBack: ownerHistory.routes[ownerHistory.index - 1]?.view === "storage-new", canForward: ownerHistory.routes[ownerHistory.index + 1]?.view === "storage-new", onBack: () => window.history.back(), onForward: () => window.history.forward() }} shareCapabilities={shareCapabilities} onShareCapabilityCreated={rememberShareCapability} onShareCapabilityRevoked={forgetShareCapability} addNotice={addNotice} onUnauthorized={onAnonymous} /> : null}
-        {route.view === "inbox" ? <InHouseDropView health={health.gateway} routeSegments={route.folderSegments} onPathChange={navigateInboxPath} shareCapabilities={shareCapabilities} onShareCapabilityCreated={rememberShareCapability} onShareCapabilityRevoked={forgetShareCapability} addNotice={addNotice} onUnauthorized={onAnonymous} /> : null}
+        {route.view === "files" ? <FilesView preferences={preferences} initialFolderId={ROOT_RESOURCE_ID} title="Storage" routeSegments={route.folderSegments} onPathChange={navigateFilesPath} shareCapabilities={shareCapabilities} onShareCapabilityCreated={rememberShareCapability} onShareCapabilityRevoked={forgetShareCapability} addNotice={addNotice} onUnauthorized={onAnonymous} /> : null}
+        {route.view === "storage-new" ? <FilesView preferences={preferences} initialFolderId={ROOT_RESOURCE_ID} title="Storage" presentation="new" routeSegments={route.folderSegments} onPathChange={navigateNewStoragePath} storageHistory={{ canBack: ownerHistory.routes[ownerHistory.index - 1]?.view === "storage-new", canForward: ownerHistory.routes[ownerHistory.index + 1]?.view === "storage-new", onBack: () => window.history.back(), onForward: () => window.history.forward() }} shareCapabilities={shareCapabilities} onShareCapabilityCreated={rememberShareCapability} onShareCapabilityRevoked={forgetShareCapability} addNotice={addNotice} onUnauthorized={onAnonymous} /> : null}
+        {route.view === "inbox" ? <InHouseDropView preferences={preferences} health={health.gateway} routeSegments={route.folderSegments} onPathChange={navigateInboxPath} shareCapabilities={shareCapabilities} onShareCapabilityCreated={rememberShareCapability} onShareCapabilityRevoked={forgetShareCapability} addNotice={addNotice} onUnauthorized={onAnonymous} /> : null}
         {route.view === "shared" ? <SharedView shareCapabilities={shareCapabilities} onShareCapabilityCreated={rememberShareCapability} onShareCapabilityRevoked={forgetShareCapability} addNotice={addNotice} onAnonymous={onAnonymous} /> : null}
         {route.view === "synchronization" ? <SynchronizationView addNotice={addNotice} /> : null}
         {route.view === "trash" ? <TrashView retentionDays={preferences.trashRetentionDays} addNotice={addNotice} onUnauthorized={onAnonymous} /> : null}

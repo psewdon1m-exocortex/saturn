@@ -61,7 +61,7 @@ export const DOCUMENTATION_SECTIONS: readonly DocumentationSection[] = [
       <p>Uploads use exact offsets and checksum verification. A file becomes available only after commit. Transfer progress reaching 100% is not by itself evidence that stored bytes have been published.</p>
       <p>If a recoverable owner upload is interrupted, keep the original file unchanged and use the offered resume flow. Reselect the matching file when requested; Saturn checks its identity and the server offset. A changed file, expired upload or conflicting destination may require a fresh upload.</p>
       <p>Cancel stops the pending transfer; it does not delete a file already committed. Check the result and current folder before retrying a request whose final response was lost. A browser reload does not retain the actual local file handle.</p>
-      <p>Settings → Security → Drop upload buffer configures the shared local capacity and maximum file size for owner and Drop uploads. The maximum must fit below the 90% refusal watermark. Quota or insufficient-space refusal preserves existing files; free capacity or change the configured limit before retrying.</p>
+      <p>Settings → Security → Transfer limits sets the maximum total size and item count for uploads and downloads in Storage, Drop Point and shared downloads. Files and nested folders each count as one item. ZIP downloads use the total size of their original files. The maximum transfer size is capped at 90% of the local upload buffer.</p>
     </>,
   },
   {

@@ -3,12 +3,12 @@ import { ZipFile } from "yazl";
 import { PassThrough, Readable } from "node:stream";
 import { createHash } from "node:crypto";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import type { Resource } from "@saturn/file-core";
+import { FolderArchiveLimitError, type Resource } from "@saturn/file-core";
 import { ShareService } from "./share.service.js";
 import type { SharePackage, ShareRecord, ShareRepository, ShareSession } from "./types.js";
 import * as reservation from "./package-reservation.js";
 
-function fixture(overrides: { readonly failureLimit?: number; readonly downloadSource?: (id: string) => Readable | Promise<Readable>; readonly beforeOpen?: (resource: Resource) => Resource; readonly deleteError?: () => Error | undefined; readonly packageDurationMs?: number; readonly lifecycle?: (packages: Map<string, SharePackage>) => ShareRepository["packageLifecycle"]; readonly packageReadSource?: () => Readable | undefined; readonly readClosure?: (source: Readable) => Promise<void> | undefined } = {}) {
+function fixture(overrides: { readonly failureLimit?: number; readonly maximumItems?: number; readonly maximumFileBytes?: number; readonly readPackageTree?: NonNullable<ShareRepository["readPackageTree"]>; readonly downloadSource?: (id: string) => Readable | Promise<Readable>; readonly beforeOpen?: (resource: Resource) => Resource; readonly deleteError?: () => Error | undefined; readonly packageDurationMs?: number; readonly lifecycle?: (packages: Map<string, SharePackage>) => ShareRepository["packageLifecycle"]; readonly packageReadSource?: () => Readable | undefined; readonly readClosure?: (source: Readable) => Promise<void> | undefined } = {}) {
   const shares = new Map<string, ShareRecord>();
   const sessions = new Map<string, ShareSession>();
   const attempts: Array<{ id: string; source: string; outcome: string; at: Date }> = [];
@@ -38,9 +38,10 @@ function fixture(overrides: { readonly failureLimit?: number; readonly downloadS
     finishPasswordAttempt: (id: string, outcome: string, at: Date) => { const value = attempts.find((item) => item.id === id); if (value !== undefined) Object.assign(value, { outcome, at }); return Promise.resolve(); },
     writeAccessEvent: () => Promise.resolve(),
     createPackage: (input: Omit<SharePackage, "state" | "fileCount" | "sizeBytes">) => { const existing = [...packages.values()].find((value) => value.shareId === input.shareId && ["preparing", "ready"].includes(value.state)); if (existing !== undefined) return Promise.resolve({ value: existing, created: false }); const value: SharePackage = { ...input, state: "preparing", fileCount: 0, sizeBytes: 0 }; packages.set(value.id, value); return Promise.resolve({ value, created: true }); },
-    getCurrentPackage: (shareId: string) => Promise.resolve([...packages.values()].find((value) => value.shareId === shareId && ["preparing", "ready"].includes(value.state))),
+    getCurrentPackage: (shareId: string, includeFailed = false) => Promise.resolve([...packages.values()].reverse().find((value) => value.shareId === shareId && (["preparing", "ready"].includes(value.state) || includeFailed && value.state === "failed"))),
+    ...(overrides.readPackageTree === undefined ? {} : { readPackageTree: overrides.readPackageTree }),
     setPackageReady: (id: string, input: { fileCount: number; sizeBytes: number; sha256: string; readyAt: Date }) => { const current = packages.get(id); if (current === undefined) return Promise.reject(new Error("missing")); const value = { ...current, ...input, state: "ready" as const }; packages.set(id, value); return Promise.resolve(value); },
-    setPackageFailed: async (id: string) => { const value = packages.get(id); if (value) packages.set(id, { ...value, state: "failed" }); },
+    setPackageFailed: async (id: string, errorCode: string) => { const value = packages.get(id); if (value) packages.set(id, { ...value, state: "failed", errorCode }); },
     claimExpiredPackages: async (now: Date, limit: number) => [...packages.values()].filter(value => ["failed", "expired"].includes(value.state) || value.state === "ready" && value.expiresAt <= now).slice(0, limit),
     markPackageExpired: async (id: string) => { const value = packages.get(id); if (value) packages.set(id, { ...value, state: "expired" }); },
     deleteExpiredPackage: async (id: string) => { if (packages.get(id)?.state === "expired") packages.delete(id); },
@@ -54,6 +55,7 @@ function fixture(overrides: { readonly failureLimit?: number; readonly downloadS
   ]);
   const bytes = new Map([["file", Buffer.from("abcdef")]]);
   const files = {
+    getUploadLimits: vi.fn(async () => ({ maximumItems: overrides.maximumItems ?? 100, maximumFileBytes: overrides.maximumFileBytes ?? 1024 })),
     getResource: (id: string) => { const value = resources.get(id); return value === undefined ? Promise.reject(new Error("missing")) : Promise.resolve(value); },
     listChildren: (id: string, offset = 0, limit = 500) => Promise.resolve([...resources.values()].filter((value) => value.parentId === id).slice(offset, offset + limit)),
     openDownload: async (id: string, offset: number | ((resource: Resource) => { offset: number; length?: number }) = 0, length?: number) => { const stored = resources.get(id); const value = bytes.get(id); if (stored === undefined || value === undefined) throw new Error("missing"); const resource = overrides.beforeOpen?.(stored) ?? stored; if (typeof offset === "function") { const selected = offset(resource); offset = selected.offset; length = selected.length; } return { resource, stream: await overrides.downloadSource?.(id) ?? Readable.from(value.subarray(offset, length === undefined ? undefined : offset + length)) }; },
@@ -77,9 +79,9 @@ function fixture(overrides: { readonly failureLimit?: number; readonly downloadS
       delete: async path => { const error = overrides.deleteError?.(); if (error) throw error; storedPackages.delete(path); },
     },
     pepper: "share-pepper-that-is-at-least-thirty-two-characters",
-    options: { enabled: true, publicOrigin: "https://vault.test", defaultExpiryMs: 604_800_000, maxExpiryMs: 31_536_000_000, sessionTtlMs: 1_800_000, passwordFailureLimit: overrides.failureLimit ?? 5, passwordFailureWindowMs: 900_000, passwordFailureDelayMs: 0, packageMaxFiles: 100, packageMaxBytes: 1024, packageMaxDurationMs: overrides.packageDurationMs ?? 60_000, streamRevalidateBytes: 65_536 },
+    options: { enabled: true, publicOrigin: "https://vault.test", defaultExpiryMs: 604_800_000, maxExpiryMs: 31_536_000_000, sessionTtlMs: 1_800_000, passwordFailureLimit: overrides.failureLimit ?? 5, passwordFailureWindowMs: 900_000, passwordFailureDelayMs: 0, packageMaxDurationMs: overrides.packageDurationMs ?? 60_000, streamRevalidateBytes: 65_536 },
   });
-  return { service, shares, sessions, resources, bytes, packages, storedPackages, writtenChunks };
+  return { service, shares, sessions, resources, bytes, packages, storedPackages, writtenChunks, files };
 }
 
 function lifecycleFixture() {
@@ -102,6 +104,44 @@ function lifecycleFixture() {
 afterEach(() => vi.restoreAllMocks());
 
 describe("ShareService", () => {
+
+  it.each([false, true])("counts files and folders against the live item limit (SQL snapshot=%s)", async (useSnapshot) => {
+    const snapshot = vi.fn<NonNullable<ShareRepository["readPackageTree"]>>();
+    const { service, resources, files } = fixture({ maximumItems: 3, ...(useSnapshot ? { readPackageTree: snapshot } : {}) });
+    const folder = requireTestValue(resources.get("child-folder"));
+    const file = requireTestValue(resources.get("file"));
+    const empty = { ...folder, id: "empty", name: "Empty", storagePath: "drive/folder/Empty" };
+    resources.set(empty.id, empty);
+    snapshot.mockResolvedValue([{ path: "file.txt", resource: file }, { path: "Child/", resource: folder }, { path: "Empty/", resource: empty }]);
+    const share = await service.createShare({ resourceId: "root", mode: "download_folder" });
+    const result = await service.preparePackage(share.token, { sourceIp: "192.0.2.1", userAgent: "browser" });
+    expect(result).toMatchObject({ state: "ready", fileCount: 1 });
+    if (useSnapshot) expect(snapshot).toHaveBeenCalledWith("root", "internal", 3);
+    files.getUploadLimits.mockResolvedValue({ maximumItems: 2, maximumFileBytes: 1024 });
+    await expect(service.packageMetadata(share.token, { sourceIp: "192.0.2.1", userAgent: "browser" })).rejects.toMatchObject({ code: "package_limit" });
+  });
+
+  it("limits individual file shares and folder members before serving a range", async () => {
+    const { service } = fixture({ maximumFileBytes: 1 });
+    const single = await service.createShare({ resourceId: "file", mode: "download" });
+    const folder = await service.createShare({ resourceId: "root", mode: "download_folder" });
+    const input = { sourceIp: "192.0.2.1", userAgent: "browser" };
+    await expect(service.contentMetadata(single.token, input)).rejects.toMatchObject({ code: "payload_too_large" });
+    await expect(service.openContent(single.token, { offset: 0, length: 1 }, input)).rejects.toMatchObject({ code: "payload_too_large" });
+    await expect(service.openChildContent(folder.token, "file", { offset: 0, length: 1 }, input)).rejects.toMatchObject({ code: "payload_too_large" });
+    await expect(service.preparePackage(folder.token, input)).rejects.toMatchObject({ code: "package_limit" });
+  });
+
+  it("reports a failed archive limit in polling without making the package downloadable", async () => {
+    const snapshot = vi.fn<NonNullable<ShareRepository["readPackageTree"]>>().mockRejectedValue(new FolderArchiveLimitError("item"));
+    const { service } = fixture({ readPackageTree: snapshot });
+    const share = await service.createShare({ resourceId: "root", mode: "download_folder" });
+    const input = { sourceIp: "192.0.2.1", userAgent: "browser" };
+    await expect(service.preparePackage(share.token, input)).rejects.toMatchObject({ code: "package_limit" });
+    await expect(service.packageMetadata(share.token, { ...input, includeFailed: true })).rejects.toMatchObject({ code: "package_limit" });
+    await expect(service.packageMetadata(share.token, input)).rejects.toMatchObject({ code: "package_unavailable" });
+  });
+
   it("reserves the produced ZIP before writing and publishes only after write closure", async () => {
     const lifecycle = lifecycleFixture(), { service, storedPackages } = fixture({ lifecycle: lifecycle.factory });
     const share = await service.createShare({ resourceId: "root", mode: "download_folder" });

@@ -26,9 +26,11 @@ export class ShareApiExceptionFilter implements ExceptionFilter {
       const status = exception.code === "not_found" ? 404
         : exception.code === "rate_limited" ? 429
           : exception.code === "locked" || exception.code === "denied" ? 401
-            : exception.code === "package_limit" ? 413
+            : exception.code === "package_limit" || exception.code === "payload_too_large" ? 413
               : exception.code === "package_unavailable" ? 409 : 400;
-      reply.status(status).send({ code: exception.code === "locked" ? "share_locked" : exception.code === "not_found" ? "not_found" : "share_denied" });
+      const code = exception.code === "locked" ? "share_locked"
+        : exception.code === "not_found" || exception.code === "package_limit" || exception.code === "payload_too_large" ? exception.code : "share_denied";
+      reply.status(status).send({ code });
       return;
     }
     if (exception instanceof ShareThumbnailError) {

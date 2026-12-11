@@ -30,8 +30,10 @@ download count and immediate revocation.
 - `STREAMING`: Gateway revalidates policy, claims at most one download per
   share session, opens a bounded SFTP range and streams with backpressure.
 - `PACKAGING`: a bounded folder tree is turned into a prepared ZIP under
-  `_system/packages/<share-id>`; file count, declared bytes and duration are
-  checked before and during work.
+  `_system/packages/<share-id>`. Both owner and shared folder downloads use
+  the transfer limits in Settings → Security. Each visible descendant file
+  and folder counts as one item. The byte limit applies to the sum of the
+  files' original sizes. Share packages also have a preparation deadline.
 - `PACKAGE_READY`: the prepared package has an exact size and SHA-256 and can
   be downloaded with Range.
 - `REVOKED_OR_BLOCKED`: manual revoke, expiry, download exhaustion, trash,

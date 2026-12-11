@@ -27,14 +27,12 @@ describe("Gryphon Saturn adapter", () => {
     const createDropChallenge = vi.fn().mockResolvedValue(true);
     const drop = new DropService({
       repository: { createDropChallenge } as unknown as DropRepository,
-      files: {} as DropFileGateway,
+      files: { getUploadLimits: async () => ({ bufferMaxBytes: 2048, maximumFileBytes: 1024, maximumItems: 20 }) } as DropFileGateway,
       pepper: "drop-pepper-that-is-at-least-thirty-two-characters",
       options: {
         publicOrigin: "https://vault.test",
         codeTtlMs: 1_800_000,
         sessionTtlMs: 1_800_000,
-        maxFiles: 20,
-        maxBytes: 1024,
         failureLimit: 5,
         globalFailureLimit: 100,
         failureWindowMs: 900_000,

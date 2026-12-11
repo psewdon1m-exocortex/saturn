@@ -24,6 +24,7 @@ interface PreferencesRow {
   trash_retention_days: number;
   upload_buffer_gib: number;
   maximum_upload_file_gib: number;
+  maximum_transfer_items: number;
   updated_at: Date;
 }
 
@@ -64,6 +65,7 @@ function preferences(row: PreferencesRow): OwnerPreferences {
     trashRetentionDays: row.trash_retention_days,
     uploadBufferGiB: row.upload_buffer_gib,
     maximumUploadFileGiB: row.maximum_upload_file_gib,
+    maximumTransferItems: row.maximum_transfer_items,
     updatedAt: row.updated_at,
   };
 }
@@ -240,7 +242,8 @@ export class PostgresOwnerAuthRepository implements OwnerAuthRepository {
           settings_order = ${sql.json(input.settingsOrder)},
           trash_retention_days = ${input.trashRetentionDays},
           upload_buffer_gib = ${input.uploadBufferGiB},
-          maximum_upload_file_gib = ${input.maximumUploadFileGiB}, updated_at = now()
+          maximum_upload_file_gib = ${input.maximumUploadFileGiB},
+          maximum_transfer_items = ${input.maximumTransferItems}, updated_at = now()
         WHERE owner_id = 'owner'
         RETURNING *
       `;

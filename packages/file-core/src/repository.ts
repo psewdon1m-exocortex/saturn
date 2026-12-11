@@ -50,6 +50,7 @@ export interface AdoptExistingFileRecord {
 export interface UploadLimits {
   readonly bufferMaxBytes: number;
   readonly maximumFileBytes: number;
+  readonly maximumItems: number;
 }
 
 export interface FileRepository {

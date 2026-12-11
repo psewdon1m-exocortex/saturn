@@ -1464,7 +1464,7 @@ describe("FileService upload state machine", () => {
     try {
       await storage.initialize();
       await service.initializeStorage();
-      repository.uploadLimits = { bufferMaxBytes: 10, maximumFileBytes: 2 };
+      repository.uploadLimits = { bufferMaxBytes: 10, maximumFileBytes: 2, maximumItems: 5 };
       await expect(service.createUpload({
         parentId: SYNC_RESOURCE_ID,
         filename: "runtime-too-large.bin",

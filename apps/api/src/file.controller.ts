@@ -13,6 +13,7 @@ import {
   Inject,
   Optional,
   Param,
+  PayloadTooLargeException,
   Patch,
   Post,
   Query,
@@ -21,7 +22,7 @@ import {
   UseFilters,
   UseGuards,
 } from "@nestjs/common";
-import { detectContentType, ROOT_RESOURCE_ID, type FileService, type Resource } from "@saturn/file-core";
+import { detectContentType, FolderArchiveLimitError, ROOT_RESOURCE_ID, type FileService, type Resource, type UploadLimits } from "@saturn/file-core";
 import type { SaturnConfig } from "@saturn/config";
 import type { FastifyReply, FastifyRequest } from "fastify";
 import { z } from "zod";
@@ -152,11 +153,17 @@ export class FileController {
     }
   }
 
-  async #folderArchiveEntries(folder: Resource): Promise<{ readonly entries: readonly { readonly resource: Resource; readonly path: string }[]; readonly totalBytes: number }> {
+  #assertDownloadSize(resource: Resource, maximumBytes: number): void {
+    if (resource.sizeBytes > maximumBytes) {
+      throw new PayloadTooLargeException({ code: "payload_too_large", message: "The file exceeds the configured transfer size limit." });
+    }
+  }
+
+  async #folderArchiveEntries(folder: Resource, { maximumItems, maximumFileBytes }: UploadLimits): Promise<{ readonly entries: readonly { readonly resource: Resource; readonly path: string }[]; readonly totalBytes: number }> {
     const entries: Array<{ readonly resource: Resource; readonly path: string }> = [];
     let totalBytes = 0;
     const children = new Map<string, Resource[]>();
-    for (const resource of await this.files.readFolderDescendants(folder.id, this.config.share.packageMaxFiles)) {
+    for (const resource of await this.files.readFolderDescendants(folder.id, maximumItems)) {
       const parent = resource.parentId;
       if (parent === undefined) throw new Error("Archive member has no parent");
       const page = children.get(parent) ?? []; page.push(resource); children.set(parent, page);
@@ -165,10 +172,9 @@ export class FileController {
         for (const resource of children.get(parentId) ?? []) {
           const archivePath = `${prefix}${resource.name}${resource.type === "folder" ? "/" : ""}`;
           entries.push({ resource, path: archivePath });
-          if (entries.length > this.config.share.packageMaxFiles) throw new Error("Folder archive exceeds the configured item limit");
           if (resource.type === "file") {
             totalBytes += resource.sizeBytes;
-            if (totalBytes > this.config.share.packageMaxBytes) throw new Error("Folder archive exceeds the configured size limit");
+            if (totalBytes > maximumFileBytes) throw new FolderArchiveLimitError("size");
           } else {
             visit(resource.id, archivePath);
           }
@@ -292,6 +298,8 @@ export class FileController {
     const resource = await this.files.getResource(id);
     if (resource.type !== "file" || resource.status !== "active") throw new Error("Resource is not an active file");
     this.#requireRecentProof(resource, request);
+    const { maximumFileBytes } = await this.files.getUploadLimits();
+    this.#assertDownloadSize(resource, maximumFileBytes);
     let range: ReturnType<typeof parseRange>;
     try { range = parseRange(validatedRange(rawRange, request.headers["if-range"], downloadEtag(resource)), resource.sizeBytes); }
     catch { reply.status(416).header("Content-Range", `bytes */${String(resource.sizeBytes)}`).send(); return; }
@@ -322,6 +330,8 @@ export class FileController {
     if (transferId !== undefined) this.transfers.assertDownloadAvailable(transferId);
     const resource = await this.files.getResource(id);
     this.#requireRecentProof(resource, request);
+    const { maximumFileBytes } = await this.files.getUploadLimits();
+    this.#assertDownloadSize(resource, maximumFileBytes);
     let range: ReturnType<typeof parseRange>;
     try { range = parseRange(validatedRange(rawRange, request.headers["if-range"], downloadEtag(resource)), resource.sizeBytes); }
     catch { reply.status(416).header("Content-Range", `bytes */${String(resource.sizeBytes)}`).send({ code: "range_not_satisfiable" }); return; }
@@ -329,6 +339,7 @@ export class FileController {
     const download = await this.files.openDownload(id, current => {
       // Recheck both authority and representation under the FileService resource lock.
       this.#requireRecentProof(current, request);
+      this.#assertDownloadSize(current, maximumFileBytes);
       try { range = parseRange(validatedRange(rawRange, request.headers["if-range"], downloadEtag(current)), current.sizeBytes); }
       catch (error) { invalidRangeSize = current.sizeBytes; throw error; }
       return range;
@@ -355,7 +366,8 @@ export class FileController {
     const folder = await this.files.getResource(id);
     if (folder.type !== "folder" || folder.status !== "active") throw new Error("Resource is not an active folder");
     this.#requireRecentProof(folder, request);
-    const prepared = await this.#folderArchiveEntries(folder);
+    const limits = await this.files.getUploadLimits();
+    const prepared = await this.#folderArchiveEntries(folder, limits);
     const fingerprint = downloadTreeFingerprint(prepared.entries);
     const archive = createDownloadArchive({
       entries: prepared.entries,
@@ -369,7 +381,7 @@ export class FileController {
         const current = await this.files.getResource(id);
         this.#requireRecentProof(current, request);
         if (current.status !== "active" || current.type !== "folder" || current.storagePath !== folder.storagePath
-          || fingerprint !== downloadTreeFingerprint((await this.#folderArchiveEntries(current)).entries)) throw new Error("Archive source tree changed");
+          || fingerprint !== downloadTreeFingerprint((await this.#folderArchiveEntries(current, limits)).entries)) throw new Error("Archive source tree changed");
       },
     });
     archive.once("error", error => reply.raw.destroy(error));

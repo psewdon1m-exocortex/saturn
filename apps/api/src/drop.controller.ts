@@ -59,15 +59,16 @@ export class DropController {
 
   async #sessionPayload(session: DropSession, includeCapacity = false) {
     const serverNow = new Date();
+    const { maximumItems, maximumFileBytes } = await this.drop.uploadLimits();
     return {
       state: "upload_only" as const,
       channelId: session.channelId,
       expiresAt: session.expiresAt,
       serverNow,
       remainingMs: Math.max(0, session.expiresAt.getTime() - serverNow.getTime()),
-      maxFiles: session.maxFiles,
-      maxBytes: session.maxBytes,
-      maxFileBytes: (await this.drop.uploadLimits()).maximumFileBytes,
+      maxFiles: maximumItems,
+      maxBytes: maximumFileBytes,
+      maxFileBytes: maximumFileBytes,
       ...(includeCapacity ? {
         reservedFiles: session.reservedFiles,
         reservedBytes: session.reservedBytes,

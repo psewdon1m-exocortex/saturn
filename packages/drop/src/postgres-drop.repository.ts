@@ -263,17 +263,17 @@ export class PostgresDropRepository implements DropRepository {
     });
   }
 
-  reserveUpload(input: { readonly id: string; readonly sessionId: string; readonly channelId: string; readonly clientKeyHash: string; readonly filename: string; readonly expectedSize: number; readonly expectedSha256?: string; readonly now: Date; readonly continuationUntil?: Date; readonly globalMaxBytes?: number; readonly refuseNewReservation?: boolean }): Promise<{ readonly value: DropUpload; readonly created: boolean }> {
+  reserveUpload(input: Parameters<DropRepository["reserveUpload"]>[0]): ReturnType<DropRepository["reserveUpload"]> {
     return this.#database.transaction(async (sql) => {
       if (input.globalMaxBytes !== undefined) {
         await sql`SELECT pg_advisory_xact_lock(hashtextextended('saturn-drop-buffer-reservation', 0))`;
       }
-      const sessions = await sql<SessionRow[]>`SELECT * FROM drop_sessions WHERE id = ${input.sessionId} FOR UPDATE`;
-      const active = sessions[0];
-      if (active === undefined || active.channel_id !== input.channelId || active.state !== "active" || active.expires_at <= input.now) throw new Error("Drop session is not active");
       const channels = await sql<ChannelRow[]>`SELECT * FROM drop_channels WHERE id = ${input.channelId} FOR UPDATE`;
       const channel = channels[0];
       if (channel === undefined || channel.state !== "active" || channel.expires_at <= input.now) throw new Error("Drop channel is not active");
+      const sessions = await sql<SessionRow[]>`SELECT * FROM drop_sessions WHERE id = ${input.sessionId} FOR UPDATE`;
+      const active = sessions[0];
+      if (active === undefined || active.channel_id !== input.channelId || active.state !== "active" || active.expires_at <= input.now) throw new Error("Drop session is not active");
       const existing = await sql<UploadRow[]>`
         SELECT * FROM drop_uploads WHERE channel_id = ${input.channelId} AND client_key_hash = ${input.clientKeyHash} LIMIT 1
       `;
@@ -284,12 +284,15 @@ export class PostgresDropRepository implements DropRepository {
         }
         return { value, created: false };
       }
+      const maxFiles = input.transferLimits?.maximumItems ?? channel.max_files;
+      const maxBytes = input.transferLimits?.maximumFileBytes ?? Number(channel.max_bytes);
+      if (input.expectedSize > maxBytes) throw new Error("Drop file exceeds the transfer size limit");
       if (input.refuseNewReservation) throw new Error("Drop buffer quota is exhausted");
       if (input.globalMaxBytes !== undefined) {
         const totals = await sql<{ bytes: string }[]>`SELECT COALESCE(sum(expected_size), 0)::text AS bytes FROM drop_uploads WHERE local_path IS NOT NULL OR state='reserved'`;
         if (Number(totals[0]?.bytes ?? 0) + input.expectedSize > input.globalMaxBytes) throw new Error("Drop global buffer quota is exhausted");
       }
-      if (channel.reserved_files + 1 > channel.max_files || Number(channel.reserved_bytes) + input.expectedSize > Number(channel.max_bytes)) {
+      if (channel.reserved_files + 1 > maxFiles || Number(channel.reserved_bytes) + input.expectedSize > maxBytes) {
         throw new Error("Drop channel quota is exhausted");
       }
       const rows = await sql<UploadRow[]>`
@@ -301,13 +304,15 @@ export class PostgresDropRepository implements DropRepository {
         ) RETURNING *
       `;
       const updatedChannels = await sql<ChannelRow[]>`
-        UPDATE drop_channels SET reserved_files = reserved_files + 1, reserved_bytes = reserved_bytes + ${input.expectedSize}
+        UPDATE drop_channels SET reserved_files = reserved_files + 1, reserved_bytes = reserved_bytes + ${input.expectedSize},
+          max_files = ${maxFiles}, max_bytes = ${maxBytes}
         WHERE id = ${input.channelId} RETURNING *
       `;
       const updatedChannel = updatedChannels[0];
       if (updatedChannel === undefined) throw new Error("Drop channel quota update failed");
       await sql`
-        UPDATE drop_sessions SET reserved_files = ${updatedChannel.reserved_files}, reserved_bytes = ${updatedChannel.reserved_bytes}
+        UPDATE drop_sessions SET reserved_files = ${updatedChannel.reserved_files}, reserved_bytes = ${updatedChannel.reserved_bytes},
+          max_files = ${maxFiles}, max_bytes = ${maxBytes}
         WHERE channel_id = ${input.channelId}
       `;
       const row = rows[0];

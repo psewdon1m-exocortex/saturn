@@ -10,6 +10,13 @@ function deflateReservation(bytes: bigint): bigint {
   return (fixed > stored ? fixed : stored) + 6n;
 }
 
+export function packageCacheBudget(maximumBytes: number, maximumItems: number): number {
+  const pathAndHeaderBytes = 2n * 65_535n + 1536n;
+  const maxArchive = 4096n + deflateReservation(BigInt(maximumBytes)) + BigInt(maximumItems) * (pathAndHeaderBytes + deflateReservation(0n));
+  // One archive at the transfer limit fits below the cache's 75% cleanup watermark.
+  return Number((maxArchive * 4n + 2n) / 3n);
+}
+
 /** Physical admission bound including independent ZIP64/header allowance and
  * both UTF8 path copies. Custody limits and produced-byte enforcement remain. */
 export function packageArchiveReservation(entries: readonly SharePackageEntry[]): number {

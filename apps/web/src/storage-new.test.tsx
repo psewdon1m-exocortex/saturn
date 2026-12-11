@@ -16,7 +16,7 @@ const ownerPreferences = {
   navigationOrder: ["inbox", "files", "dashboard", "shared", "synchronization", "trash", "settings"] as const,
   dashboardOrder: ["cpu", "ram", "disk", "uptime", "storage", "drop", "reachability", "tasks"] as const,
   settingsOrder: ["appearance", "security", "storage", "backup", "gryphon", "updates", "logs"] as const,
-  trashRetentionDays: 30, uploadBufferGiB: 110, maximumUploadFileGiB: 20, updatedAt: now,
+  trashRetentionDays: 30, uploadBufferGiB: 110, maximumUploadFileGiB: 20, maximumTransferItems: 10_000, updatedAt: now,
 };
 
 function fixture(path = "/storage-new") {
@@ -169,6 +169,23 @@ describe("Storage new", () => {
     else { const workspace = document.querySelector(".storage-new"); if (workspace) fireEvent.drop(workspace, { dataTransfer: { types: ["Files"], items: [], files: [chosen] } }); }
     await waitFor(() => expect(upload).toHaveBeenCalledWith(chosen, folder.id, undefined, expect.any(Function), { signal: expect.any(AbortSignal) as unknown }));
     expect(await screen.findByText("Upload committed and verified.")).toBeTruthy();
+  });
+
+  it("checks the saved item count and total size before starting uploads", async () => {
+    fixture(`/storage-new/${encodeURIComponent(folder.name)}`);
+    vi.mocked(api.preferences).mockResolvedValue({ ...ownerPreferences, maximumTransferItems: 2, maximumUploadFileGiB: 1 });
+    render(<App />);
+    await screen.findByRole("article", { name: file.name });
+    const picker = screen.getByLabelText("Choose files to upload");
+    const files = ["one", "two", "three"].map(name => new File(["data"], name + ".txt"));
+    fireEvent.change(picker, { target: { files } });
+    expect(await screen.findByText("This upload exceeds the limit of 2 items.")).toBeTruthy();
+
+    const largeFiles = files.slice(0, 2);
+    for (const source of largeFiles) Object.defineProperty(source, "size", { value: 600 * 1024 ** 2 });
+    fireEvent.change(picker, { target: { files: largeFiles } });
+    expect(await screen.findByText("This upload exceeds the total size limit of 1.00 GiB.")).toBeTruthy();
+    expect(uploadFile).not.toHaveBeenCalled();
   });
 
   it("admits four uploads and stops queued files without claiming committed peers were removed", async () => {

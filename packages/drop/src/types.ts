@@ -64,8 +64,6 @@ export interface DropOptions {
   readonly publicOrigin: string;
   readonly codeTtlMs: number;
   readonly sessionTtlMs: number;
-  readonly maxFiles: number;
-  readonly maxBytes: number;
   readonly failureLimit: number;
   readonly globalFailureLimit: number;
   readonly failureWindowMs: number;
@@ -123,7 +121,7 @@ export interface DropRepository {
   getContinuationSession?(tokenHash: string, userAgentHash: string, uploadId: string, now: Date): Promise<DropSession | undefined>;
   revokeDropSession(tokenHash: string, now: Date): Promise<void>;
   revokeDropAccess(identity: TelegramIdentity, now: Date): Promise<{ readonly sessions: number; readonly challenges: number }>;
-  reserveUpload(input: { readonly id: string; readonly sessionId: string; readonly channelId: string; readonly clientKeyHash: string; readonly filename: string; readonly expectedSize: number; readonly expectedSha256?: string; readonly now: Date; readonly continuationUntil?: Date; readonly globalMaxBytes?: number; readonly refuseNewReservation?: boolean }): Promise<{ readonly value: DropUpload; readonly created: boolean }>;
+  reserveUpload(input: { readonly id: string; readonly sessionId: string; readonly channelId: string; readonly clientKeyHash: string; readonly filename: string; readonly expectedSize: number; readonly expectedSha256?: string; readonly now: Date; readonly continuationUntil?: Date; readonly globalMaxBytes?: number; readonly transferLimits?: { readonly maximumItems: number; readonly maximumFileBytes: number }; readonly refuseNewReservation?: boolean }): Promise<{ readonly value: DropUpload; readonly created: boolean }>;
   attachUpload(channelId: string, id: string, uploadId: string): Promise<DropUpload>;
   releaseUploadReservation(channelId: string, id: string): Promise<void>;
   getDropUpload(channelId: string, id: string): Promise<DropUpload | undefined>;
@@ -147,7 +145,7 @@ export interface DropNotificationSink {
 }
 
 export interface DropFileGateway {
-  getUploadLimits(): Promise<{ readonly bufferMaxBytes: number; readonly maximumFileBytes: number }>;
+  getUploadLimits(): Promise<{ readonly bufferMaxBytes: number; readonly maximumFileBytes: number; readonly maximumItems: number }>;
   listChildren(parentId: string, offset?: number, limit?: number): Promise<readonly { readonly id: string; readonly type: "file" | "folder"; readonly name: string }[]>;
   createFolder(parentId: string, name: string, auditActor?: { readonly type: string; readonly id: string }): Promise<{ readonly id: string; readonly type: "file" | "folder"; readonly name: string }>;
   createUpload(input: {

@@ -136,6 +136,7 @@ export class DropService {
   }
 
   async #issueDropCode(identity: TelegramIdentity | undefined, now: Date): Promise<DropChallenge> {
+    const { maximumItems, maximumFileBytes } = await this.#files.getUploadLimits();
     const raw = code(8);
     const expiresAt = new Date(now.getTime() + this.#options.codeTtlMs);
     const created = await this.#repository.createDropChallenge({
@@ -144,8 +145,8 @@ export class DropService {
       ...(identity === undefined ? {} : { identity }),
       createdAt: now,
       expiresAt,
-      maxFiles: this.#options.maxFiles,
-      maxBytes: this.#options.maxBytes,
+      maxFiles: maximumItems,
+      maxBytes: maximumFileBytes,
     });
     if (!created) throw new DropServiceError("not_bound");
     await this.#auditEvent("drop.challenge.created", "success", `drop-code:${uuidv7()}`, {
@@ -177,6 +178,7 @@ export class DropService {
     }
     const token = randomBytes(32).toString("base64url");
     const csrfToken = randomBytes(32).toString("base64url");
+    const { maximumItems, maximumFileBytes } = await this.#files.getUploadLimits();
     const value = await this.#repository.redeemDropChallenge({
       codeHash: this.#hmac("drop-code", normalized),
       tokenHash: sha256(token),
@@ -185,8 +187,8 @@ export class DropService {
       sessionId: uuidv7(),
       now,
       expiresAt: new Date(now.getTime() + this.#options.sessionTtlMs),
-      maxFiles: this.#options.maxFiles,
-      maxBytes: this.#options.maxBytes,
+      maxFiles: maximumItems,
+      maxBytes: maximumFileBytes,
     });
     if (value === undefined) {
       await this.#failedRedeem(attempt, now);
@@ -254,7 +256,6 @@ export class DropService {
     const expectedSha256 = input.expectedSha256?.toLowerCase();
     const limits = await this.#files.getUploadLimits();
     if (!Number.isSafeInteger(input.expectedSize) || input.expectedSize < 0) throw new Error("Drop upload size is invalid");
-    if (input.expectedSize > Math.min(this.#options.maxBytes, limits.maximumFileBytes)) throw new DropServiceError("payload_too_large");
     if (expectedSha256 !== undefined && !/^[a-f0-9]{64}$/.test(expectedSha256)) throw new Error("Drop upload checksum is invalid");
     const now = input.now ?? new Date();
     let refuseNewReservation = false;
@@ -273,11 +274,13 @@ export class DropService {
       ...(expectedSha256 === undefined ? {} : { expectedSha256 }),
       now,
       refuseNewReservation,
+      transferLimits: limits,
       ...(this.#buffer === undefined ? {} : {
         continuationUntil: new Date(now.getTime() + (this.#options.continuationTtlMs ?? 24 * 60 * 60 * 1_000)),
         globalMaxBytes: await this.#buffer.reservationLimitBytes(),
       }),
     }).catch((error: unknown) => {
+      if (error instanceof Error && error.message === "Drop file exceeds the transfer size limit") throw new DropServiceError("payload_too_large");
       if (error instanceof Error && /quota/i.test(error.message)) throw new DropServiceError("quota_exhausted");
       throw error;
     });

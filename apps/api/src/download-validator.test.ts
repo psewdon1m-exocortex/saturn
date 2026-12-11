@@ -10,6 +10,7 @@ function fixture(staleMetadata = false) {
   const metadata = staleMetadata ? { ...current, name: "old.bin", sizeBytes: 4, sha256: "a".repeat(64), currentVersionId: "version-a" } : current;
   const files = {
     getResource: vi.fn().mockResolvedValue(metadata),
+    getUploadLimits: vi.fn(async () => ({ maximumFileBytes: 256 })),
     openDownload: vi.fn(async (_id: string, range: number | ((value: Resource) => { offset: number; length?: number }) = 0, length?: number) => {
       const selected = typeof range === "function" ? range(current) : { offset: range, length };
       const bytes = Buffer.from("abcdef");
@@ -24,6 +25,13 @@ function fixture(staleMetadata = false) {
 }
 
 describe("owner download representation validators", () => {
+  it("applies the limit to the full file before opening even a one-byte range", async () => {
+    const f = fixture();
+    f.files.getUploadLimits.mockResolvedValue({ maximumFileBytes: 5 });
+    await expect(f.controller.downloadHead("file", "bytes=0-0", { headers: {} } as never, f.reply as never)).rejects.toMatchObject({ status: 413 });
+    await expect(f.controller.download("file", "bytes=0-0", { headers: {} } as never, f.reply as never)).rejects.toMatchObject({ status: 413 });
+    expect(f.files.openDownload).not.toHaveBeenCalled();
+  });
   it("clamps a satisfiable requested end to the current representation length", async () => {
     const f = fixture();
     await f.controller.download("file", "bytes=2-999", { headers: {} } as never, f.reply as never);

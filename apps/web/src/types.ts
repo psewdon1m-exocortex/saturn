@@ -46,6 +46,7 @@ export interface OwnerPreferences {
   readonly trashRetentionDays: number;
   readonly uploadBufferGiB: number;
   readonly maximumUploadFileGiB: number;
+  readonly maximumTransferItems: number;
   readonly updatedAt: string;
 }
 

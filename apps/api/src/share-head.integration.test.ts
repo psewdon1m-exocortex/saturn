@@ -26,10 +26,10 @@ it.skipIf(!databaseUrl)("HEAD checks file, child and package headers without con
   const isolated = await isolatedTestDatabase(databaseUrl, undefined, root);
   const database = new Database(isolated.url);
   const storage = new LocalStorageAdapter(root), files = new FileService(new PostgresFileRepository(database), storage);
-  const shares = new ShareService({ repository: new PostgresShareRepository(database), files, storage,
+  const shares = new ShareService({ repository: new PostgresShareRepository(database, files), files, storage,
     pepper: "share-head-test-pepper-with-at-least-32-characters",
     options: { enabled: true, publicOrigin: "https://saturn.test", defaultExpiryMs: 3600000, maxExpiryMs: 86400000, sessionTtlMs: 1800000,
-      passwordFailureLimit: 5, passwordFailureWindowMs: 900000, packageMaxFiles: 100, packageMaxBytes: 1048576, packageMaxDurationMs: 60000, streamRevalidateBytes: 65536 } });
+      passwordFailureLimit: 5, passwordFailureWindowMs: 900000, packageMaxDurationMs: 60000, streamRevalidateBytes: 65536 } });
   let streamCount = 0;
   @Module({ controllers: [PublicShareController], providers: [
     { provide: APP_CONFIG, useValue: { environment: "test", publicOrigin: "https://saturn.test" } },

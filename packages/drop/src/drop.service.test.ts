@@ -62,16 +62,19 @@ class MemoryRepository implements DropRepository {
     for (const value of this.drops.values()) if (value.state === "active" && value.identity?.userId === identity.userId && value.identity.chatId === identity.chatId) { value.state = "revoked"; challenges += 1; }
     return Promise.resolve({ sessions, challenges });
   }
-  reserveUpload(input: { readonly id: string; readonly sessionId: string; readonly channelId: string; readonly clientKeyHash: string; readonly filename: string; readonly expectedSize: number; readonly expectedSha256?: string; readonly now: Date; readonly globalMaxBytes?: number; readonly refuseNewReservation?: boolean }): Promise<{ readonly value: DropUpload; readonly created: boolean }> {
+  reserveUpload(input: Parameters<DropRepository["reserveUpload"]>[0]): ReturnType<DropRepository["reserveUpload"]> {
     const session = this.sessionById.get(input.sessionId);
     const challenge = [...this.drops.values()].find((value) => value.id === input.channelId);
     if (session === undefined || session.channelId !== input.channelId || session.state !== "active" || challenge === undefined) return Promise.reject(new Error("not active"));
     const existing = [...this.uploads.values()].find((value) => value.channelId === input.channelId && value.clientKeyHash === input.clientKeyHash);
     if (existing !== undefined) return Promise.resolve({ value: existing, created: false });
+    const maxItems = input.transferLimits?.maximumItems ?? challenge.maxFiles;
+    const maxBytes = input.transferLimits?.maximumFileBytes ?? challenge.maxBytes;
+    if (input.expectedSize > maxBytes) return Promise.reject(new Error("Drop file exceeds the transfer size limit"));
     if (input.refuseNewReservation) return Promise.reject(new Error("buffer quota exhausted"));
     const globalReserved = [...this.uploads.values()].filter((value) => value.localPath !== undefined || value.state === "reserved").reduce((sum, value) => sum + value.expectedSize, 0);
     if (input.globalMaxBytes !== undefined && globalReserved + input.expectedSize > input.globalMaxBytes) return Promise.reject(new Error("global quota exhausted"));
-    if (challenge.reservedFiles + 1 > challenge.maxFiles || challenge.reservedBytes + input.expectedSize > challenge.maxBytes) return Promise.reject(new Error("quota exhausted"));
+    if (challenge.reservedFiles + 1 > maxItems || challenge.reservedBytes + input.expectedSize > maxBytes) return Promise.reject(new Error("quota exhausted"));
     challenge.reservedFiles += 1; challenge.reservedBytes += input.expectedSize;
     for (const item of this.sessions.values()) if (item.channelId === input.channelId) Object.assign(item, { reservedFiles: challenge.reservedFiles, reservedBytes: challenge.reservedBytes });
     const value: DropUpload = { id: input.id, sessionId: input.sessionId, channelId: input.channelId, clientKeyHash: input.clientKeyHash, filename: input.filename, expectedSize: input.expectedSize, ...(input.expectedSha256 === undefined ? {} : { expectedSha256: input.expectedSha256 }), state: "reserved", createdAt: input.now };
@@ -120,7 +123,8 @@ class MemoryFiles {
   uploads = new Map<string, { expectedSize: number; receivedSize: number; expiresAt: Date; status: string; filename: string; chunks: Buffer[] }>();
   bufferMaxBytes = 1_000;
   maximumFileBytes = 1_000;
-  getUploadLimits(): Promise<{ readonly bufferMaxBytes: number; readonly maximumFileBytes: number }> { return Promise.resolve({ bufferMaxBytes: this.bufferMaxBytes, maximumFileBytes: this.maximumFileBytes }); }
+  maximumItems = 20;
+  getUploadLimits() { return Promise.resolve({ bufferMaxBytes: this.bufferMaxBytes, maximumFileBytes: this.maximumFileBytes, maximumItems: this.maximumItems }); }
   listChildren(): Promise<readonly { readonly id: string; readonly type: "file" | "folder"; readonly name: string }[]> { return Promise.resolve(this.folders); }
   createFolder(_parentId: string, name: string): Promise<{ readonly id: string; readonly type: "folder"; readonly name: string }> { const value = { id: `folder-${name}`, type: "folder" as const, name }; this.folders.push(value); return Promise.resolve(value); }
   createUpload(input: { readonly filename: string; readonly expectedSize: number; readonly idempotencyKey: string }): Promise<{ readonly id: string }> {
@@ -133,7 +137,8 @@ class MemoryFiles {
 
 function fixture(options: { maxFiles?: number; maxBytes?: number; failureLimit?: number } = {}) {
   const repository = new MemoryRepository(); const files = new MemoryFiles();
-  const service = new DropService({ repository, files, pepper: "drop-pepper-that-is-at-least-thirty-two-characters", options: { publicOrigin: "https://vault.test", codeTtlMs: 1_800_000, sessionTtlMs: 1_800_000, maxFiles: options.maxFiles ?? 20, maxBytes: options.maxBytes ?? 1024, failureLimit: options.failureLimit ?? 5, globalFailureLimit: 100, failureWindowMs: 900_000, failureDelayMs: 0 } });
+  files.maximumItems = options.maxFiles ?? 20; files.maximumFileBytes = options.maxBytes ?? 1024;
+  const service = new DropService({ repository, files, pepper: "drop-pepper-that-is-at-least-thirty-two-characters", options: { publicOrigin: "https://vault.test", codeTtlMs: 1_800_000, sessionTtlMs: 1_800_000, failureLimit: options.failureLimit ?? 5, globalFailureLimit: 100, failureWindowMs: 900_000, failureDelayMs: 0 } });
   return { repository, files, service };
 }
 
@@ -152,7 +157,7 @@ function bufferedFixture(maxBytes = 100) {
       reservedBytes, maxBytes, freeBytes: maxBytes, ratio: (reservedBytes + additionalBytes) / maxBytes,
     }),
   } as unknown as DropBufferStore;
-  const service = new DropService({ repository, files, buffer, pepper: "drop-pepper-that-is-at-least-thirty-two-characters", options: { publicOrigin: "https://vault.test", codeTtlMs: 1_800_000, sessionTtlMs: 1_800_000, maxFiles: 20, maxBytes: 1_000, failureLimit: 5, globalFailureLimit: 100, failureWindowMs: 900_000, failureDelayMs: 0 } });
+  const service = new DropService({ repository, files, buffer, pepper: "drop-pepper-that-is-at-least-thirty-two-characters", options: { publicOrigin: "https://vault.test", codeTtlMs: 1_800_000, sessionTtlMs: 1_800_000, failureLimit: 5, globalFailureLimit: 100, failureWindowMs: 900_000, failureDelayMs: 0 } });
   return { repository, files, service, staged, buffer };
 }
 

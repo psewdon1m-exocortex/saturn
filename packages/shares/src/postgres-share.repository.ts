@@ -1,7 +1,8 @@
 import type { Database } from "@saturn/database";
-import type { Resource } from "@saturn/file-core";
-import type { SharePackage, SharePackageEntry, ShareRecord, ShareRepository, ShareSession } from "./types.js";
+import { FolderArchiveLimitError, type Resource } from "@saturn/file-core";
+import type { ShareFileGateway, SharePackage, SharePackageEntry, ShareRecord, ShareRepository, ShareSession } from "./types.js";
 import { PostgresPackageLifecycle } from "./package-lifecycle.js";
+import { packageCacheBudget } from "./package-reservation.js";
 
 interface PackageTreeRow {
   id: string; type: Resource["type"]; parent_id: string | null; name: string; storage_path: string;
@@ -116,7 +117,13 @@ export class PostgresShareRepository implements ShareRepository {
   readonly #database: Database;
 
   readonly packageLifecycle: PostgresPackageLifecycle;
-  constructor(database: Database) { this.#database = database; this.packageLifecycle = new PostgresPackageLifecycle(database); }
+  constructor(database: Database, files: Pick<ShareFileGateway, "getUploadLimits">) {
+    this.#database = database;
+    this.packageLifecycle = new PostgresPackageLifecycle(database, async () => {
+      const { maximumFileBytes, maximumItems } = await files.getUploadLimits();
+      return packageCacheBudget(maximumFileBytes, maximumItems);
+    });
+  }
 
   createShare(input: Omit<ShareRecord, "downloadCount" | "state" | "updatedAt">): Promise<ShareRecord> {
     return this.#database.withSql(async (sql) => {
@@ -258,7 +265,7 @@ export class PostgresShareRepository implements ShareRepository {
           status, security_classification, created_at, updated_at, member_path FROM tree LIMIT ${maxEntries + 2}
       `;
       if (!rows.some(row => row.id === rootId && row.member_path === "")) throw new Error("Share package root is unavailable");
-      if (rows.length > maxEntries + 1) throw new Error("Share package entry limit exceeded");
+      if (rows.length > maxEntries + 1) throw new FolderArchiveLimitError("item");
       return rows.filter(row => row.id !== rootId).map(row => ({
         path: row.member_path + (row.type === "folder" ? "/" : ""),
         resource: {
@@ -448,9 +455,11 @@ export class PostgresShareRepository implements ShareRepository {
     });
   }
 
-  getCurrentPackage(shareId: string): Promise<SharePackage | undefined> {
+  getCurrentPackage(shareId: string, includeFailed = false): Promise<SharePackage | undefined> {
     return this.#database.withSql(async (sql) => {
-      const rows = await sql<PackageRow[]>`SELECT * FROM share_packages WHERE share_id = ${shareId} AND state IN ('preparing', 'ready') ORDER BY created_at DESC LIMIT 1`;
+      const rows = await sql<PackageRow[]>`SELECT * FROM share_packages
+        WHERE share_id = ${shareId} AND (state IN ('preparing', 'ready') OR ${includeFailed} AND state = 'failed')
+        ORDER BY created_at DESC, id DESC LIMIT 1`;
       return rows[0] === undefined ? undefined : packageValue(rows[0]);
     });
   }

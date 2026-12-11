@@ -1,8 +1,10 @@
 import { Catch, HttpException, Injectable, Logger, type ArgumentsHost, type ExceptionFilter } from "@nestjs/common";
 import type { FastifyReply } from "fastify";
+import { FolderArchiveLimitError } from "@saturn/file-core";
 import { ZodError } from "zod";
 
 function safeError(error: Error): { readonly statusCode: number; readonly code: string; readonly message: string } {
+  if (error instanceof FolderArchiveLimitError) return { statusCode: 413, code: "package_limit", message: error.message };
   const message = error.message;
   const code='code'in error?String(error.code):message;
   if(['guarded_write_refused','private_owner_unknown','unsupported'].includes(code))return {statusCode:409,code:'guarded_write_refused',message:'This operation is unsupported for the guarded root'};

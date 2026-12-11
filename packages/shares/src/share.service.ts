@@ -2,7 +2,7 @@ import { argon2, createCipheriv, createDecipheriv, createHash, createHmac, rando
 import { Readable, Transform } from "node:stream";
 import { pipeline } from "node:stream/promises";
 import type { AuditSink } from "@saturn/audit";
-import type { Resource, SecurityClassification } from "@saturn/file-core";
+import { FolderArchiveLimitError, type Resource, type SecurityClassification } from "@saturn/file-core";
 import { ensureStorageDirectory } from "@saturn/storage";
 import { v7 as uuidv7 } from "uuid";
 import { ZipFile } from "yazl";
@@ -33,7 +33,7 @@ const classificationRank: Readonly<Record<SecurityClassification, number>> = {
 const inlineTypes = new Set(["image/png", "image/jpeg", "image/gif", "image/webp", "application/pdf", "text/plain", "text/markdown", "audio/mpeg", "audio/ogg", "audio/wav", "video/mp4", "video/webm"]);
 
 export class ShareServiceError extends Error {
-  readonly code: "not_found" | "locked" | "denied" | "rate_limited" | "invalid_mode" | "package_limit" | "package_unavailable";
+  readonly code: "not_found" | "locked" | "denied" | "rate_limited" | "invalid_mode" | "payload_too_large" | "package_limit" | "package_unavailable";
 
   constructor(code: ShareServiceError["code"]) {
     super(code === "not_found" ? "Share not found" : code === "rate_limited" ? "Share access is temporarily unavailable" : "Share access was denied");
@@ -304,7 +304,7 @@ export class ShareService {
     const parent = await this.#files.getResource(selectedParent);
     if (parent.type !== "folder" || parent.status !== "active" || classificationRank[parent.securityClassification ?? "internal"] > classificationRank[access.share.classificationCeiling]) throw new ShareServiceError("not_found");
     // Retain the legacy endpoint contract; the current browser opts into the bounded page endpoint.
-    const children = page === undefined ? await this.#allChildren(parent.id, Number.MAX_SAFE_INTEGER) : await this.#files.listChildren(parent.id, page.offset, page.limit);
+    const children = page === undefined ? await this.#visibleChildren(parent.id, access.share.classificationCeiling, Number.MAX_SAFE_INTEGER) : await this.#files.listChildren(parent.id, page.offset, page.limit);
     const visible = children.filter((child) => child.status === "active" && classificationRank[child.securityClassification ?? "internal"] <= classificationRank[access.share.classificationCeiling]);
     await this.#access(access.share.id, input.sourceIp, "browse", "success", 200, now);
     return { nextOffset: page !== undefined && children.length === page.limit ? page.offset + children.length : null, items: visible.map((child) => ({
@@ -322,6 +322,7 @@ export class ShareService {
   async childMetadata(token: string, resourceId: string, input: { readonly sourceIp: string; readonly userAgent: string; readonly sessionToken?: string }, now = new Date()) {
     const access = await this.#authorize(token, input, now, false);
     const resource = await this.#sharedChild(access.share, resourceId);
+    this.#assertDownloadSize(resource, (await this.#files.getUploadLimits()).maximumFileBytes);
     return { share: access.share, resource, session: access.newSession };
   }
 
@@ -329,7 +330,8 @@ export class ShareService {
     const access = await this.#authorize(token, input, now, false);
     if (access.share.mode !== "download_folder") throw new ShareServiceError("invalid_mode");
     const resource = await this.#sharedChild(access.share, resourceId);
-    const opened = await this.#openContentResource(access.share, resource, range);
+    const { maximumFileBytes } = await this.#files.getUploadLimits();
+    const opened = await this.#openContentResource(access.share, resource, range, maximumFileBytes);
     await this.#repository.claimDownload(access.share.id, access.session.id, now, input.transferId === undefined ? undefined : { id: input.transferId, resourceId, kind: "content" })
       .catch(() => { opened.stream.destroy(); throw new ShareServiceError("denied"); });
     await this.#access(access.share.id, input.sourceIp, "content", "success", opened.range.length === undefined && opened.range.offset === 0 ? 200 : 206, now, opened.range);
@@ -358,12 +360,14 @@ export class ShareService {
     if (access.locked) throw new ShareServiceError("locked");
     if (access.share.resourceType !== "file" || !["view", "download"].includes(access.share.mode)) throw new ShareServiceError("invalid_mode");
     if (access.share.mode === "view" && !inlineTypes.has(access.resource.mimeType ?? "application/octet-stream")) throw new ShareServiceError("invalid_mode");
+    this.#assertDownloadSize(access.resource, (await this.#files.getUploadLimits()).maximumFileBytes);
     return access;
   }
 
   async openContent(token: string, range: ShareRangeSelection, input: { readonly sourceIp: string; readonly userAgent: string; readonly sessionToken?: string; readonly transferId?: string }, now = new Date()) {
     const access = await this.contentMetadata(token, input, now);
-    const opened = await this.#openContentResource(access.share, access.resource, range);
+    const { maximumFileBytes } = await this.#files.getUploadLimits();
+    const opened = await this.#openContentResource(access.share, access.resource, range, maximumFileBytes);
     if (access.share.mode !== "view") await this.#repository.claimDownload(access.share.id, access.session.id, now, input.transferId === undefined ? undefined : { id: input.transferId, resourceId: access.resource.id, kind: "content" })
       .catch(() => { opened.stream.destroy(); throw new ShareServiceError("denied"); });
     await this.#access(access.share.id, input.sourceIp, "content", "success", opened.range.length === undefined && opened.range.offset === 0 ? 200 : 206, now, opened.range);
@@ -600,11 +604,13 @@ export class ShareService {
     }
   }
 
-  async packageMetadata(token: string, input: { readonly sourceIp: string; readonly userAgent: string; readonly sessionToken?: string }, now = new Date()) {
+  async packageMetadata(token: string, input: { readonly sourceIp: string; readonly userAgent: string; readonly sessionToken?: string; readonly includeFailed?: boolean }, now = new Date()) {
     const access = await this.#authorize(token, input, now, false);
     if (access.locked || access.share.mode !== "download_folder") throw new ShareServiceError(access.locked ? "locked" : "invalid_mode");
-    const value = await this.#repository.getCurrentPackage(access.share.id);
-    if (value === undefined || !["preparing", "ready"].includes(value.state) || value.expiresAt <= now) throw new ShareServiceError("package_unavailable");
+    const value = await this.#repository.getCurrentPackage(access.share.id, input.includeFailed);
+    if (value === undefined || value.expiresAt <= now) throw new ShareServiceError("package_unavailable");
+    if (value.state === "failed" && value.errorCode === "package_limit") throw new ShareServiceError("package_limit");
+    if (!["preparing", "ready"].includes(value.state)) throw new ShareServiceError("package_unavailable");
     if (value.state === "preparing") return { share: access.share, resource: access.resource, package: value, session: access.newSession };
     await this.#validatePackage(access.share, access.resource, value);
     return { share: access.share, resource: access.resource, package: value, session: access.newSession };
@@ -695,13 +701,18 @@ export class ShareService {
     }
   }
 
-  async #openContentResource(share: ShareRecord, expected: Resource, selection: ShareRangeSelection) {
+  #assertDownloadSize(resource: Resource, maximumBytes: number): void {
+    if (resource.sizeBytes > maximumBytes) throw new ShareServiceError("payload_too_large");
+  }
+
+  async #openContentResource(share: ShareRecord, expected: Resource, selection: ShareRangeSelection, maximumBytes?: number) {
     let range: ShareDownloadRange | undefined;
     const opened = await this.#files.openDownload(expected.id, current => {
       if (current.status !== "active" || current.type !== "file"
         || current.parentId !== expected.parentId || current.storagePath !== expected.storagePath
         || classificationRank[current.securityClassification ?? "internal"] > classificationRank[share.classificationCeiling]
         || share.mode === "view" && !inlineTypes.has(current.mimeType ?? "application/octet-stream")) throw new ShareServiceError("not_found");
+      if (maximumBytes !== undefined) this.#assertDownloadSize(current, maximumBytes);
       range = typeof selection === "function" ? selection(current) : selection;
       return range;
     });
@@ -709,11 +720,11 @@ export class ShareService {
     return { ...opened, range };
   }
 
-  async #allChildren(parentId: string, maximum: number): Promise<readonly Resource[]> {
+  async #visibleChildren(parentId: string, classificationCeiling: SecurityClassification, maximum: number): Promise<readonly Resource[]> {
     const values: Resource[] = [];
     for (let offset = 0; ; offset += 500) {
       const page = await this.#files.listChildren(parentId, offset, 500);
-      values.push(...page);
+      values.push(...page.filter(child => child.status === "active" && classificationRank[child.securityClassification ?? "internal"] <= classificationRank[classificationCeiling]));
       if (values.length > maximum) throw new ShareServiceError("package_limit");
       if (page.length < 500) break;
     }
@@ -731,26 +742,27 @@ export class ShareService {
 
   async #packageEntries(share: ShareRecord, root: Resource, startedAt: Date): Promise<readonly { readonly resource: Resource; readonly path: string }[]> {
     const entries: Array<{ readonly resource: Resource; readonly path: string }> = [];
-    let fileCount = 0;
     let totalBytes = 0;
+    const { maximumItems: maxEntries, maximumFileBytes: maxBytes } = await this.#files.getUploadLimits();
     if (this.#repository.readPackageTree !== undefined) {
-      const snapshot = await this.#repository.readPackageTree(root.id, share.classificationCeiling, this.#options.packageMaxFiles);
-      for (const entry of snapshot) if (entry.resource.type === "file") { fileCount++; totalBytes += entry.resource.sizeBytes; }
-      if (Date.now() - startedAt.getTime() > this.#options.packageMaxDurationMs || fileCount > this.#options.packageMaxFiles || totalBytes > this.#options.packageMaxBytes) throw new ShareServiceError("package_limit");
+      const snapshot = await this.#repository.readPackageTree(root.id, share.classificationCeiling, maxEntries).catch((error: unknown) => {
+        if (error instanceof FolderArchiveLimitError) throw new ShareServiceError("package_limit");
+        throw error;
+      });
+      for (const entry of snapshot) if (entry.resource.type === "file") totalBytes += entry.resource.sizeBytes;
+      if (Date.now() - startedAt.getTime() > this.#options.packageMaxDurationMs || snapshot.length > maxEntries || totalBytes > maxBytes) throw new ShareServiceError("package_limit");
       return snapshot;
     }
     const visit = async (folder: Resource, prefix: string): Promise<void> => {
       if (Date.now() - startedAt.getTime() > this.#options.packageMaxDurationMs) throw new ShareServiceError("package_limit");
-      for (const child of await this.#allChildren(folder.id, this.#options.packageMaxFiles - entries.length)) {
-        if (child.status !== "active" || classificationRank[child.securityClassification ?? "internal"] > classificationRank[share.classificationCeiling]) continue;
+      for (const child of await this.#visibleChildren(folder.id, share.classificationCeiling, maxEntries - entries.length)) {
         const childPath = prefix ? `${prefix}/${child.name}` : child.name;
         entries.push({ resource: child, path: child.type === "folder" ? `${childPath}/` : childPath });
-        if (entries.length > this.#options.packageMaxFiles) throw new ShareServiceError("package_limit");
+        if (entries.length > maxEntries) throw new ShareServiceError("package_limit");
         if (child.type === "folder") await visit(child, childPath);
         else {
-          fileCount += 1;
           totalBytes += child.sizeBytes;
-          if (fileCount > this.#options.packageMaxFiles || totalBytes > this.#options.packageMaxBytes) throw new ShareServiceError("package_limit");
+          if (totalBytes > maxBytes) throw new ShareServiceError("package_limit");
         }
       }
     };
