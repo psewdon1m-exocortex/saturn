@@ -16,7 +16,7 @@ it.skipIf(!databaseUrl)("adds the transfer item limit to existing preferences an
       ) ON COMMIT DROP`;
       await transaction`INSERT INTO owner_preferences VALUES ('owner', 60, 50)`;
       await transaction.unsafe(up);
-      expect(await transaction`SELECT * FROM owner_preferences`).toEqual([
+      expect((await transaction<{ data: Record<string, unknown> }[]>`SELECT to_jsonb(p) AS data FROM owner_preferences p`).map(row => row.data)).toEqual([
         { owner_id: "owner", upload_buffer_gib: 60, maximum_upload_file_gib: 50, maximum_transfer_items: 10_000 },
       ]);
       await expect(transaction.savepoint(async savepoint => {
@@ -24,7 +24,7 @@ it.skipIf(!databaseUrl)("adds the transfer item limit to existing preferences an
       })).rejects.toMatchObject({ code: "23514" });
       await transaction`UPDATE owner_preferences SET maximum_transfer_items = 5000`;
       await transaction.unsafe(down);
-      expect(await transaction`SELECT * FROM owner_preferences`).toEqual([
+      expect((await transaction<{ data: Record<string, unknown> }[]>`SELECT to_jsonb(p) AS data FROM owner_preferences p`).map(row => row.data)).toEqual([
         { owner_id: "owner", upload_buffer_gib: 60, maximum_upload_file_gib: 50 },
       ]);
     });
