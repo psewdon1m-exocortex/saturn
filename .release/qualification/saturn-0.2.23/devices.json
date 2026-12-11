@@ -1,0 +1,280 @@
+{
+  "numTotalTestSuites": 2,
+  "numPassedTestSuites": 2,
+  "numFailedTestSuites": 0,
+  "numPendingTestSuites": 0,
+  "numTotalTests": 20,
+  "numPassedTests": 20,
+  "numFailedTests": 0,
+  "numPendingTests": 0,
+  "numTodoTests": 0,
+  "snapshot": {
+    "added": 0,
+    "failure": false,
+    "filesAdded": 0,
+    "filesRemoved": 0,
+    "filesRemovedList": [],
+    "filesUnmatched": 0,
+    "filesUpdated": 0,
+    "matched": 0,
+    "total": 0,
+    "unchecked": 0,
+    "uncheckedKeysByFile": [],
+    "unmatched": 0,
+    "updated": 0,
+    "didUpdate": false
+  },
+  "startTime": 1797000800797,
+  "success": true,
+  "testResults": [
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [
+            "DeviceService"
+          ],
+          "fullName": "DeviceService keeps windows_sync path metadata inside its live assigned root and preserves result ordinals",
+          "status": "passed",
+          "title": "keeps windows_sync path metadata inside its live assigned root and preserves result ordinals",
+          "duration": 21.458499999999958,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "DeviceService"
+          ],
+          "fullName": "DeviceService keeps pluto path metadata inside its live assigned root and preserves result ordinals",
+          "status": "passed",
+          "title": "keeps pluto path metadata inside its live assigned root and preserves result ordinals",
+          "duration": 4.308800000000019,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "DeviceService"
+          ],
+          "fullName": "DeviceService bounds concurrent path metadata reads and releases credits after completion and failure",
+          "status": "passed",
+          "title": "bounds concurrent path metadata reads and releases credits after completion and failure",
+          "duration": 2.500400000000127,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "DeviceService"
+          ],
+          "fullName": "DeviceService resolves windows_sync paths in a wide folder without enumerating siblings",
+          "status": "passed",
+          "title": "resolves windows_sync paths in a wide folder without enumerating siblings",
+          "duration": 15.529099999999971,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "DeviceService"
+          ],
+          "fullName": "DeviceService resolves pluto paths in a wide folder without enumerating siblings",
+          "status": "passed",
+          "title": "resolves pluto paths in a wide folder without enumerating siblings",
+          "duration": 14.69990000000007,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "DeviceService"
+          ],
+          "fullName": "DeviceService enrolls Pluto once into its named folder, isolates peers, caps versions and preserves files on revoke",
+          "status": "passed",
+          "title": "enrolls Pluto once into its named folder, isolates peers, caps versions and preserves files on revoke",
+          "duration": 10.681800000000067,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "DeviceService"
+          ],
+          "fullName": "DeviceService normalizes one decoded logical path and rejects traversal variants",
+          "status": "passed",
+          "title": "normalizes one decoded logical path and rejects traversal variants",
+          "duration": 0.7817000000000007,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "DeviceService"
+          ],
+          "fullName": "DeviceService discloses a 256-bit token once, stores only HMAC and supports revoke",
+          "status": "passed",
+          "title": "discloses a 256-bit token once, stores only HMAC and supports revoke",
+          "duration": 1.9400000000000546,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "DeviceService"
+          ],
+          "fullName": "DeviceService exchanges a Windows setup code once and records heartbeat presence",
+          "status": "passed",
+          "title": "exchanges a Windows setup code once and records heartbeat presence",
+          "duration": 2.4003999999999905,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "DeviceService"
+          ],
+          "fullName": "DeviceService reports windows_sync online using Saturn time, independently of registration and copying",
+          "status": "passed",
+          "title": "reports windows_sync online using Saturn time, independently of registration and copying",
+          "duration": 2.266600000000153,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "DeviceService"
+          ],
+          "fullName": "DeviceService reports pluto online using Saturn time, independently of registration and copying",
+          "status": "passed",
+          "title": "reports pluto online using Saturn time, independently of registration and copying",
+          "duration": 1.108699999999999,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "DeviceService"
+          ],
+          "fullName": "DeviceService does not report an expired credential online even when its heartbeat is recent",
+          "status": "passed",
+          "title": "does not report an expired credential online even when its heartbeat is recent",
+          "duration": 0.8865000000000691,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "DeviceService"
+          ],
+          "fullName": "DeviceService isolates two Windows connections, including every DAV mutation and their root folders",
+          "status": "passed",
+          "title": "isolates two Windows connections, including every DAV mutation and their root folders",
+          "duration": 6.498500000000149,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "DeviceService"
+          ],
+          "fullName": "DeviceService fails closed for legacy Windows credentials and rejects unsafe folder names",
+          "status": "passed",
+          "title": "fails closed for legacy Windows credentials and rejects unsafe folder names",
+          "duration": 1.7076999999999316,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "DeviceService"
+          ],
+          "fullName": "DeviceService contains DAV enumeration to stable scoped roots",
+          "status": "passed",
+          "title": "contains DAV enumeration to stable scoped roots",
+          "duration": 0.8109000000001743,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "DeviceService"
+          ],
+          "fullName": "DeviceService coalesces fragmented DAV bodies without changing bytes or acknowledged offsets",
+          "status": "passed",
+          "title": "coalesces fragmented DAV bodies without changing bytes or acknowledged offsets",
+          "duration": 2.325700000000097,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "DeviceService"
+          ],
+          "fullName": "DeviceService abandons an oversized fragmented body before committing a resource",
+          "status": "passed",
+          "title": "abandons an oversized fragmented body before committing a resource",
+          "duration": 2.488399999999956,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "DeviceService"
+          ],
+          "fullName": "DeviceService reports an authoritative payload limit for pluto without creating a partial upload",
+          "status": "passed",
+          "title": "reports an authoritative payload limit for pluto without creating a partial upload",
+          "duration": 1.8201000000001386,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "DeviceService"
+          ],
+          "fullName": "DeviceService reports an authoritative payload limit for windows_sync without creating a partial upload",
+          "status": "passed",
+          "title": "reports an authoritative payload limit for windows_sync without creating a partial upload",
+          "duration": 1.5244000000000142,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "DeviceService"
+          ],
+          "fullName": "DeviceService keeps the current resource and records a conflict copy for stale If-Match",
+          "status": "passed",
+          "title": "keeps the current resource and records a conflict copy for stale If-Match",
+          "duration": 1.9479999999998654,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1797000802404,
+      "endTime": 1797000802501.948,
+      "status": "passed",
+      "message": "",
+      "name": "packages/sync/src/device.service.test.ts"
+    }
+  ]
+}

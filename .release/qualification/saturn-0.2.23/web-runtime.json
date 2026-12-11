@@ -1,0 +1,1512 @@
+{
+  "numTotalTestSuites": 12,
+  "numPassedTestSuites": 12,
+  "numFailedTestSuites": 0,
+  "numPendingTestSuites": 0,
+  "numTotalTests": 120,
+  "numPassedTests": 120,
+  "numFailedTests": 0,
+  "numPendingTests": 0,
+  "numTodoTests": 0,
+  "snapshot": {
+    "added": 0,
+    "failure": false,
+    "filesAdded": 0,
+    "filesRemoved": 0,
+    "filesRemovedList": [],
+    "filesUnmatched": 0,
+    "filesUpdated": 0,
+    "matched": 0,
+    "total": 0,
+    "unchecked": 0,
+    "uncheckedKeysByFile": [],
+    "unmatched": 0,
+    "updated": 0,
+    "didUpdate": false
+  },
+  "startTime": 1797000800831,
+  "success": true,
+  "testResults": [
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [
+            "startup appearance"
+          ],
+          "fullName": "startup appearance shows the selected accent without resetting it when the existing session is authenticated=false",
+          "status": "passed",
+          "title": "shows the selected accent without resetting it when the existing session is authenticated=false",
+          "duration": 266.05369999999994,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "startup appearance"
+          ],
+          "fullName": "startup appearance shows the selected accent without resetting it when the existing session is authenticated=true",
+          "status": "passed",
+          "title": "shows the selected accent without resetting it when the existing session is authenticated=true",
+          "duration": 52.14639999999963,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "startup appearance"
+          ],
+          "fullName": "startup appearance keeps the login available when public appearance is invalid or unavailable (HTTP 200)",
+          "status": "passed",
+          "title": "keeps the login available when public appearance is invalid or unavailable (HTTP 200)",
+          "duration": 10.698100000000522,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "startup appearance"
+          ],
+          "fullName": "startup appearance keeps the login available when public appearance is invalid or unavailable (HTTP 503)",
+          "status": "passed",
+          "title": "keeps the login available when public appearance is invalid or unavailable (HTTP 503)",
+          "duration": 7.994300000000294,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "startup appearance"
+          ],
+          "fullName": "startup appearance opens the login after a stalled appearance request and ignores its late response",
+          "status": "passed",
+          "title": "opens the login after a stalled appearance request and ignores its late response",
+          "duration": 7.716400000000249,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "owner Saturn UI"
+          ],
+          "fullName": "owner Saturn UI pages owner storage without accumulating rows, preserves full folder downloads and resets after mutation",
+          "status": "passed",
+          "title": "pages owner storage without accumulating rows, preserves full folder downloads and resets after mutation",
+          "duration": 5256.8014,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "owner Saturn UI"
+          ],
+          "fullName": "owner Saturn UI keeps the selected context-menu action focused across storage rerenders",
+          "status": "passed",
+          "title": "keeps the selected context-menu action focused across storage rerenders",
+          "duration": 88.14770000000135,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "owner Saturn UI"
+          ],
+          "fullName": "owner Saturn UI renders an empty credential field and exchanges it for a session",
+          "status": "passed",
+          "title": "renders an empty credential field and exchanges it for a session",
+          "duration": 98.07760000000053,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "owner Saturn UI"
+          ],
+          "fullName": "owner Saturn UI submits pasted opaque key text exactly and clears rejected proof (0)",
+          "status": "passed",
+          "title": "submits pasted opaque key text exactly and clears rejected proof (0)",
+          "duration": 29.500200000000405,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "owner Saturn UI"
+          ],
+          "fullName": "owner Saturn UI submits pasted opaque key text exactly and clears rejected proof (1)",
+          "status": "passed",
+          "title": "submits pasted opaque key text exactly and clears rejected proof (1)",
+          "duration": 29.823499999998603,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "owner Saturn UI"
+          ],
+          "fullName": "owner Saturn UI submits pasted opaque key text exactly and clears rejected proof (2)",
+          "status": "passed",
+          "title": "submits pasted opaque key text exactly and clears rejected proof (2)",
+          "duration": 22.454799999999523,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "owner Saturn UI"
+          ],
+          "fullName": "owner Saturn UI keeps the normative login composition stable and refocuses a rejected Access Key",
+          "status": "passed",
+          "title": "keeps the normative login composition stable and refocuses a rejected Access Key",
+          "duration": 88.00849999999991,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "owner Saturn UI"
+          ],
+          "fullName": "owner Saturn UI reports the storage readiness check independently from degraded gateway readiness",
+          "status": "passed",
+          "title": "reports the storage readiness check independently from degraded gateway readiness",
+          "duration": 44.690200000000914,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "owner Saturn UI"
+          ],
+          "fullName": "owner Saturn UI marks unavailable storage reachability in red",
+          "status": "passed",
+          "title": "marks unavailable storage reachability in red",
+          "duration": 30.920599999999467,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "owner Saturn UI"
+          ],
+          "fullName": "owner Saturn UI creates and copies a Drop point code directly from the dashboard",
+          "status": "passed",
+          "title": "creates and copies a Drop point code directly from the dashboard",
+          "duration": 67.10599999999977,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "owner Saturn UI"
+          ],
+          "fullName": "owner Saturn UI pauses, resumes and cancels a transfer from dashboard Tasks",
+          "status": "passed",
+          "title": "pauses, resumes and cancels a transfer from dashboard Tasks",
+          "duration": 118.27909999999974,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "owner Saturn UI"
+          ],
+          "fullName": "owner Saturn UI reattaches the original file and resumes a paused upload after refresh",
+          "status": "passed",
+          "title": "reattaches the original file and resumes a paused upload after refresh",
+          "duration": 62.66749999999956,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "owner Saturn UI"
+          ],
+          "fullName": "owner Saturn UI renders the authenticated collection toolbar and empty recovery state",
+          "status": "passed",
+          "title": "renders the authenticated collection toolbar and empty recovery state",
+          "duration": 59.718800000000556,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "owner Saturn UI"
+          ],
+          "fullName": "owner Saturn UI renders the in-house Drop Point as a confined storage browser and an always-open upload channel",
+          "status": "passed",
+          "title": "renders the in-house Drop Point as a confined storage browser and an always-open upload channel",
+          "duration": 108.67759999999907,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "owner Saturn UI"
+          ],
+          "fullName": "owner Saturn UI renders searchable expandable Trash records and restores only after confirmation",
+          "status": "passed",
+          "title": "renders searchable expandable Trash records and restores only after confirmation",
+          "duration": 87.6164000000008,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "owner Saturn UI"
+          ],
+          "fullName": "owner Saturn UI permanently deletes a trashed file only after an irreversible-action warning",
+          "status": "passed",
+          "title": "permanently deletes a trashed file only after an irreversible-action warning",
+          "duration": 52.03030000000035,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "owner Saturn UI"
+          ],
+          "fullName": "owner Saturn UI restores the owner navigation order and persists keyboard reordering",
+          "status": "passed",
+          "title": "restores the owner navigation order and persists keyboard reordering",
+          "duration": 79.70639999999912,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "owner Saturn UI"
+          ],
+          "fullName": "owner Saturn UI persists all dashboard card positions and recomputes their ordinals",
+          "status": "passed",
+          "title": "persists all dashboard card positions and recomputes their ordinals",
+          "duration": 91.51829999999973,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "owner Saturn UI"
+          ],
+          "fullName": "owner Saturn UI keeps preinstalled roots immutable while ordinary root folders remain editable",
+          "status": "passed",
+          "title": "keeps preinstalled roots immutable while ordinary root folders remain editable",
+          "duration": 124.93159999999989,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "owner Saturn UI"
+          ],
+          "fullName": "owner Saturn UI selects an inclusive visible range with Shift",
+          "status": "passed",
+          "title": "selects an inclusive visible range with Shift",
+          "duration": 114.28080000000045,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "owner Saturn UI"
+          ],
+          "fullName": "owner Saturn UI queues ZIP actions for the current selection and opens image Quick Preview with Space",
+          "status": "passed",
+          "title": "queues ZIP actions for the current selection and opens image Quick Preview with Space",
+          "duration": 234.8700000000008,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "owner Saturn UI"
+          ],
+          "fullName": "owner Saturn UI keeps one PDF document loaded while paging and renders long Markdown from its top edge",
+          "status": "passed",
+          "title": "keeps one PDF document loaded while paging and renders long Markdown from its top edge",
+          "duration": 217.14210000000094,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "owner Saturn UI"
+          ],
+          "fullName": "owner Saturn UI renders the Shared template with access status, sorts its table columns, and expands policy details",
+          "status": "passed",
+          "title": "renders the Shared template with access status, sorts its table columns, and expands policy details",
+          "duration": 172.3776999999991,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "owner Saturn UI"
+          ],
+          "fullName": "owner Saturn UI creates a share with a short optional password, copies its link and closes the composer",
+          "status": "passed",
+          "title": "creates a share with a short optional password, copies its link and closes the composer",
+          "duration": 133.79429999999957,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "owner Saturn UI"
+          ],
+          "fullName": "owner Saturn UI restores a nested Files folder from the URL and follows browser history",
+          "status": "passed",
+          "title": "restores a nested Files folder from the URL and follows browser history",
+          "duration": 119.79560000000129,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "owner Saturn UI"
+          ],
+          "fullName": "owner Saturn UI requires confirmation before revoking a host_service pipeline and preserves it on cancel",
+          "status": "passed",
+          "title": "requires confirmation before revoking a host_service pipeline and preserves it on cancel",
+          "duration": 85.37980000000061,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "owner Saturn UI"
+          ],
+          "fullName": "owner Saturn UI requires confirmation before revoking a window pipeline and preserves it on cancel",
+          "status": "passed",
+          "title": "requires confirmation before revoking a window pipeline and preserves it on cancel",
+          "duration": 98.03870000000097,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "owner Saturn UI"
+          ],
+          "fullName": "owner Saturn UI requires confirmation before revoking a service pipeline and preserves it on cancel",
+          "status": "passed",
+          "title": "requires confirmation before revoking a service pipeline and preserves it on cancel",
+          "duration": 134.96130000000085,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "owner Saturn UI"
+          ],
+          "fullName": "owner Saturn UI requires confirmation before revoking a volt pipeline and preserves it on cancel",
+          "status": "passed",
+          "title": "requires confirmation before revoking a volt pipeline and preserves it on cancel",
+          "duration": 125.39010000000053,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "owner Saturn UI"
+          ],
+          "fullName": "owner Saturn UI requires confirmation before revoking a mastermind pipeline and preserves it on cancel",
+          "status": "passed",
+          "title": "requires confirmation before revoking a mastermind pipeline and preserves it on cancel",
+          "duration": 112.56570000000102,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "owner Saturn UI"
+          ],
+          "fullName": "owner Saturn UI requires confirmation before revoking a windows pipeline and preserves it on cancel",
+          "status": "passed",
+          "title": "requires confirmation before revoking a windows pipeline and preserves it on cancel",
+          "duration": 103.21229999999923,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "owner Saturn UI"
+          ],
+          "fullName": "owner Saturn UI requires confirmation before revoking a pluto pipeline and preserves it on cancel",
+          "status": "passed",
+          "title": "requires confirmation before revoking a pluto pipeline and preserves it on cancel",
+          "duration": 123.17140000000109,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "owner Saturn UI"
+          ],
+          "fullName": "owner Saturn UI keeps pipeline confirmation open during revocation and allows retry after a failure",
+          "status": "passed",
+          "title": "keeps pipeline confirmation open during revocation and allows retry after a failure",
+          "duration": 124.07030000000123,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "owner Saturn UI"
+          ],
+          "fullName": "owner Saturn UI uses Saturn's online status for Pluto and Windows when the browser clock differs by 192000 ms",
+          "status": "passed",
+          "title": "uses Saturn's online status for Pluto and Windows when the browser clock differs by 192000 ms",
+          "duration": 55.48790000000008,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "owner Saturn UI"
+          ],
+          "fullName": "owner Saturn UI uses Saturn's online status for Pluto and Windows when the browser clock differs by -192000 ms",
+          "status": "passed",
+          "title": "uses Saturn's online status for Pluto and Windows when the browser clock differs by -192000 ms",
+          "duration": 44.183499999999185,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "owner Saturn UI"
+          ],
+          "fullName": "owner Saturn UI creates a Pluto pipeline using only its name and shows it separately in Synchronization fleet",
+          "status": "passed",
+          "title": "creates a Pluto pipeline using only its name and shows it separately in Synchronization fleet",
+          "duration": 94.45310000000063,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "owner Saturn UI"
+          ],
+          "fullName": "owner Saturn UI manages the six synchronization cards with a updater host setup code without another Access Key",
+          "status": "passed",
+          "title": "manages the six synchronization cards with a updater host setup code without another Access Key",
+          "duration": 1493.702299999999,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "owner Saturn UI"
+          ],
+          "fullName": "owner Saturn UI manages the six synchronization cards with a window host setup code without another Access Key",
+          "status": "passed",
+          "title": "manages the six synchronization cards with a window host setup code without another Access Key",
+          "duration": 1425.8997999999992,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "owner Saturn UI"
+          ],
+          "fullName": "owner Saturn UI renders seven Settings cards with visible Security groups and persists keyboard card order",
+          "status": "passed",
+          "title": "renders seven Settings cards with visible Security groups and persists keyboard card order",
+          "duration": 885.0422999999992,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "owner Saturn UI"
+          ],
+          "fullName": "owner Saturn UI discovers an available Saturn release inside the update dialog and exposes installation",
+          "status": "passed",
+          "title": "discovers an available Saturn release inside the update dialog and exposes installation",
+          "duration": 145.3719999999994,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "owner Saturn UI"
+          ],
+          "fullName": "owner Saturn UI preserves a legacy custom Settings order and reloads the independently reordered storage card",
+          "status": "passed",
+          "title": "preserves a legacy custom Settings order and reloads the independently reordered storage card",
+          "duration": 146.8806999999979,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "owner Saturn UI"
+          ],
+          "fullName": "owner Saturn UI keeps storage credentials write-only and requires a fresh connection test",
+          "status": "passed",
+          "title": "keeps storage credentials write-only and requires a fresh connection test",
+          "duration": 246.95479999999952,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "owner Saturn UI"
+          ],
+          "fullName": "owner Saturn UI distinguishes Neptune reachability from enrollment in the Backup card: 'linked'",
+          "status": "passed",
+          "title": "distinguishes Neptune reachability from enrollment in the Backup card: 'linked'",
+          "duration": 312.08910000000105,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "owner Saturn UI"
+          ],
+          "fullName": "owner Saturn UI distinguishes Neptune reachability from enrollment in the Backup card: 'unlinked'",
+          "status": "passed",
+          "title": "distinguishes Neptune reachability from enrollment in the Backup card: 'unlinked'",
+          "duration": 78.49620000000141,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "owner Saturn UI"
+          ],
+          "fullName": "owner Saturn UI distinguishes Neptune reachability from enrollment in the Backup card: 'unavailable'",
+          "status": "passed",
+          "title": "distinguishes Neptune reachability from enrollment in the Backup card: 'unavailable'",
+          "duration": 76.2635999999984,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "owner Saturn UI"
+          ],
+          "fullName": "owner Saturn UI resumes the saved backup initialization after renaming the dialog",
+          "status": "passed",
+          "title": "resumes the saved backup initialization after renaming the dialog",
+          "duration": 93.79369999999835,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "owner Saturn UI"
+          ],
+          "fullName": "owner Saturn UI creates a snapshot in one action and validates a local ZIP before confirmed restore",
+          "status": "passed",
+          "title": "creates a snapshot in one action and validates a local ZIP before confirmed restore",
+          "duration": 200.22460000000137,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "public Drop UI"
+          ],
+          "fullName": "public Drop UI opens another code gate without cancelling originals or accepting late rows from the previous channel",
+          "status": "passed",
+          "title": "opens another code gate without cancelling originals or accepting late rows from the previous channel",
+          "duration": 30.547300000001997,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "public Drop UI"
+          ],
+          "fullName": "public Drop UI bounds concurrent admissions and stops queued files without claiming an unknown create was deleted",
+          "status": "passed",
+          "title": "bounds concurrent admissions and stops queued files without claiming an unknown create was deleted",
+          "duration": 45.82749999999942,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "public Drop UI"
+          ],
+          "fullName": "public Drop UI renders the closed gate and redeems a body-only code into the opened upload-only template",
+          "status": "passed",
+          "title": "renders the closed gate and redeems a body-only code into the opened upload-only template",
+          "duration": 34.30400000000009,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "public Drop UI"
+          ],
+          "fullName": "public Drop UI uses the Storage drag overlay and marks stored upload rows as successful",
+          "status": "passed",
+          "title": "uses the Storage drag overlay and marks stored upload rows as successful",
+          "duration": 15.766299999999319,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "public Drop UI"
+          ],
+          "fullName": "public Drop UI rejects a dropped directory before creating an upload",
+          "status": "passed",
+          "title": "rejects a dropped directory before creating an upload",
+          "duration": 27.360199999999168,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "public Drop UI"
+          ],
+          "fullName": "public Drop UI applies real-time upload snapshots from another client in the same channel",
+          "status": "passed",
+          "title": "applies real-time upload snapshots from another client in the same channel",
+          "duration": 31.335800000000745,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "public Drop UI"
+          ],
+          "fullName": "public Drop UI uses the server countdown and continues a known upload status after the Drop window closes",
+          "status": "passed",
+          "title": "uses the server countdown and continues a known upload status after the Drop window closes",
+          "duration": 15.090700000000652,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "public Drop UI"
+          ],
+          "fullName": "public Drop UI does not adopt another Drop channel from a cookie shared by a different tab",
+          "status": "passed",
+          "title": "does not adopt another Drop channel from a cookie shared by a different tab",
+          "duration": 16.44210000000021,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "public Share UI"
+          ],
+          "fullName": "public Share UI renders the opened shared-file template without browser persistence",
+          "status": "passed",
+          "title": "renders the opened shared-file template without browser persistence",
+          "duration": 31.737099999998463,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "public Share UI"
+          ],
+          "fullName": "public Share UI renders the compact closed template and unlocks only with its share password",
+          "status": "passed",
+          "title": "renders the compact closed template and unlocks only with its share password",
+          "duration": 29.186099999998987,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "public Share UI"
+          ],
+          "fullName": "public Share UI lists cached folder sizes and prepares then downloads a package with one click",
+          "status": "passed",
+          "title": "lists cached folder sizes and prepares then downloads a package with one click",
+          "duration": 35.57589999999982,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "public Share UI"
+          ],
+          "fullName": "public Share UI blocks all downloads in browse mode while keeping folder navigation available",
+          "status": "passed",
+          "title": "blocks all downloads in browse mode while keeping folder navigation available",
+          "duration": 15.100099999999657,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "public Share UI"
+          ],
+          "fullName": "public Share UI keeps the complete previous opened layout available through the legacy query",
+          "status": "passed",
+          "title": "keeps the complete previous opened layout available through the legacy query",
+          "duration": 11.851599999998143,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "public Share UI"
+          ],
+          "fullName": "public Share UI keeps the complete previous password gate available through the legacy query",
+          "status": "passed",
+          "title": "keeps the complete previous password gate available through the legacy query",
+          "duration": 18.544299999997747,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1797000804807,
+      "endTime": 1797000819250.5442,
+      "status": "passed",
+      "message": "",
+      "name": "apps/web/src/app.test.tsx"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [],
+          "fullName": "edits only the enrolled mirror schedule without exposing archive controls",
+          "status": "passed",
+          "title": "edits only the enrolled mirror schedule without exposing archive controls",
+          "duration": 90.25009999999975,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "shows independent advanced pipeline states and updates both schedules through one control",
+          "status": "passed",
+          "title": "shows independent advanced pipeline states and updates both schedules through one control",
+          "duration": 47.22449999999981,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1797000804080,
+      "endTime": 1797000804217.2246,
+      "status": "passed",
+      "message": "",
+      "name": "apps/web/src/backup-policy.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [
+            "Saturn operator documentation"
+          ],
+          "fullName": "Saturn operator documentation renders every current topic with unique target relationships and three groups",
+          "status": "passed",
+          "title": "renders every current topic with unique target relationships and three groups",
+          "duration": 750.6497999999997,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "Saturn operator documentation"
+          ],
+          "fullName": "Saturn operator documentation finds the current operator term storage new in real visible copy",
+          "status": "passed",
+          "title": "finds the current operator term storage new in real visible copy",
+          "duration": 1.6329000000000633,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "Saturn operator documentation"
+          ],
+          "fullName": "Saturn operator documentation finds the current operator term Window in real visible copy",
+          "status": "passed",
+          "title": "finds the current operator term Window in real visible copy",
+          "duration": 0.8247000000001208,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "Saturn operator documentation"
+          ],
+          "fullName": "Saturn operator documentation finds the current operator term Outdoor service tokens in real visible copy",
+          "status": "passed",
+          "title": "finds the current operator term Outdoor service tokens in real visible copy",
+          "duration": 0.6440999999999804,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "Saturn operator documentation"
+          ],
+          "fullName": "Saturn operator documentation finds the current operator term EXPORT_NOT_COMPLETED in real visible copy",
+          "status": "passed",
+          "title": "finds the current operator term EXPORT_NOT_COMPLETED in real visible copy",
+          "duration": 0.630500000000211,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "Saturn operator documentation"
+          ],
+          "fullName": "Saturn operator documentation finds the current operator term Synchronize catalog in real visible copy",
+          "status": "passed",
+          "title": "finds the current operator term Synchronize catalog in real visible copy",
+          "duration": 0.43600000000014916,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "Saturn operator documentation"
+          ],
+          "fullName": "Saturn operator documentation finds the current operator term Create snapshot in real visible copy",
+          "status": "passed",
+          "title": "finds the current operator term Create snapshot in real visible copy",
+          "duration": 0.5954000000001543,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "Saturn operator documentation"
+          ],
+          "fullName": "Saturn operator documentation finds the current operator term regular-file symbolic links in real visible copy",
+          "status": "passed",
+          "title": "finds the current operator term regular-file symbolic links in real visible copy",
+          "duration": 0.473700000000008,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "Saturn operator documentation"
+          ],
+          "fullName": "Saturn operator documentation finds the current operator term one-way in real visible copy",
+          "status": "passed",
+          "title": "finds the current operator term one-way in real visible copy",
+          "duration": 0.5120999999999185,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "Saturn operator documentation"
+          ],
+          "fullName": "Saturn operator documentation filters rendered body text immediately, preserves typed query and omits empty groups",
+          "status": "passed",
+          "title": "filters rendered body text immediately, preserves typed query and omits empty groups",
+          "duration": 52.89720000000034,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "Saturn operator documentation"
+          ],
+          "fullName": "Saturn operator documentation keeps search and workspace usable on no results, then clears with focus restoration",
+          "status": "passed",
+          "title": "keeps search and workspace usable on no results, then clears with focus restoration",
+          "duration": 86.04439999999977,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "Saturn operator documentation"
+          ],
+          "fullName": "Saturn operator documentation Escape clears the complete query and deep article position without moving navigation",
+          "status": "passed",
+          "title": "Escape clears the complete query and deep article position without moving navigation",
+          "duration": 56.672000000000025,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "Saturn operator documentation"
+          ],
+          "fullName": "Saturn operator documentation navigates relative to article owner with a 30px reading offset and reduced motion",
+          "status": "passed",
+          "title": "navigates relative to article owner with a 30px reading offset and reduced motion",
+          "duration": 43.84230000000025,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "Saturn operator documentation"
+          ],
+          "fullName": "Saturn operator documentation marks the final topic at maximum article scroll and resynchronizes after resize",
+          "status": "passed",
+          "title": "marks the final topic at maximum article scroll and resynchronizes after resize",
+          "duration": 94.1556999999998,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1797000804028,
+      "endTime": 1797000805118.1558,
+      "status": "passed",
+      "message": "",
+      "name": "apps/web/src/documentation-page.test.tsx"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [
+            "Storage new"
+          ],
+          "fullName": "Storage new inserts its tab after Storage without resetting the saved navigation and keeps the original table",
+          "status": "passed",
+          "title": "inserts its tab after Storage without resetting the saved navigation and keeps the original table",
+          "duration": 319.2555000000002,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "Storage new"
+          ],
+          "fullName": "Storage new opens encoded nested paths, breadcrumbs and browser Back inside the new route",
+          "status": "passed",
+          "title": "opens encoded nested paths, breadcrumbs and browser Back inside the new route",
+          "duration": 256.78220000000056,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "Storage new"
+          ],
+          "fullName": "Storage new navigates Back, Forward and Up without leaving Storage new and discards the forward branch",
+          "status": "passed",
+          "title": "navigates Back, Forward and Up without leaving Storage new and discards the forward branch",
+          "duration": 446.9953000000005,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "Storage new"
+          ],
+          "fullName": "Storage new opens the parent of a direct nested URL, including a failed path, without inventing Back history",
+          "status": "passed",
+          "title": "opens the parent of a direct nested URL, including a failed path, without inventing Back history",
+          "duration": 103.5010000000002,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "Storage new"
+          ],
+          "fullName": "Storage new keeps protected root folders safe and refuses a root drop",
+          "status": "passed",
+          "title": "keeps protected root folders safe and refuses a root drop",
+          "duration": 95.1203000000005,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "Storage new"
+          ],
+          "fullName": "Storage new searches, sorts, selects ranges and uses the existing ZIP command",
+          "status": "passed",
+          "title": "searches, sorts, selects ranges and uses the existing ZIP command",
+          "duration": 192.59640000000036,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "Storage new"
+          ],
+          "fullName": "Storage new uploads with input into the resolved folder using the existing verified upload handler",
+          "status": "passed",
+          "title": "uploads with input into the resolved folder using the existing verified upload handler",
+          "duration": 42.76119999999992,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "Storage new"
+          ],
+          "fullName": "Storage new uploads with drop into the resolved folder using the existing verified upload handler",
+          "status": "passed",
+          "title": "uploads with drop into the resolved folder using the existing verified upload handler",
+          "duration": 45.844999999999345,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "Storage new"
+          ],
+          "fullName": "Storage new checks the saved item count and total size before starting uploads",
+          "status": "passed",
+          "title": "checks the saved item count and total size before starting uploads",
+          "duration": 61.66979999999967,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "Storage new"
+          ],
+          "fullName": "Storage new admits four uploads and stops queued files without claiming committed peers were removed",
+          "status": "passed",
+          "title": "admits four uploads and stops queued files without claiming committed peers were removed",
+          "duration": 103.99420000000009,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "Storage new"
+          ],
+          "fullName": "Storage new requires confirmation for trash and does not trash on cancel",
+          "status": "passed",
+          "title": "requires confirmation for trash and does not trash on cancel",
+          "duration": 100.95649999999932,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "Storage new"
+          ],
+          "fullName": "Storage new creates a folder in the current root location",
+          "status": "passed",
+          "title": "creates a folder in the current root location",
+          "duration": 76.48329999999987,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "Storage new"
+          ],
+          "fullName": "Storage new creates a folder in the current nested location",
+          "status": "passed",
+          "title": "creates a folder in the current nested location",
+          "duration": 79.89499999999953,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "Storage new"
+          ],
+          "fullName": "Storage new submits Rename through the shared file operation",
+          "status": "passed",
+          "title": "submits Rename through the shared file operation",
+          "duration": 98.06710000000021,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "Storage new"
+          ],
+          "fullName": "Storage new submits Move through the shared file operation",
+          "status": "passed",
+          "title": "submits Move through the shared file operation",
+          "duration": 97.66460000000006,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "Storage new"
+          ],
+          "fullName": "Storage new submits Copy through the shared file operation",
+          "status": "passed",
+          "title": "submits Copy through the shared file operation",
+          "duration": 87.15369999999984,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "Storage new"
+          ],
+          "fullName": "Storage new uses the existing share composer and overwrite identity",
+          "status": "passed",
+          "title": "uses the existing share composer and overwrite identity",
+          "duration": 149.8208999999997,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "Storage new"
+          ],
+          "fullName": "Storage new returns to authentication when a private folder request loses its session",
+          "status": "passed",
+          "title": "returns to authentication when a private folder request loses its session",
+          "duration": 24.813900000000103,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "Storage new"
+          ],
+          "fullName": "Storage new loads and reuses a shared link, blocks duplicate copies and revokes through the existing handlers",
+          "status": "passed",
+          "title": "loads and reuses a shared link, blocks duplicate copies and revokes through the existing handlers",
+          "duration": 199.20910000000003,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "Storage new"
+          ],
+          "fullName": "Storage new keeps the shared dialog usable after link retrieval or clipboard failure",
+          "status": "passed",
+          "title": "keeps the shared dialog usable after link retrieval or clipboard failure",
+          "duration": 110.88420000000042,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "Storage new"
+          ],
+          "fullName": "Storage new keeps the original Storage share details and controls",
+          "status": "passed",
+          "title": "keeps the original Storage share details and controls",
+          "duration": 75.6810000000005,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "Storage new"
+          ],
+          "fullName": "Storage new targets versions and overwrite at the right-clicked file within a group selection",
+          "status": "passed",
+          "title": "targets versions and overwrite at the right-clicked file within a group selection",
+          "duration": 159.3798999999999,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "Storage new"
+          ],
+          "fullName": "Storage new keeps group trash confirmation and clipboard paste available without a toolbar",
+          "status": "passed",
+          "title": "keeps group trash confirmation and clipboard paste available without a toolbar",
+          "duration": 182.09389999999985,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "Storage new"
+          ],
+          "fullName": "Storage new does not send a drop to the previous folder while the new location is loading",
+          "status": "passed",
+          "title": "does not send a drop to the previous folder while the new location is loading",
+          "duration": 51.895400000000336,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "Storage new"
+          ],
+          "fullName": "Storage new retries a failed folder request and exposes file download and keyboard actions",
+          "status": "passed",
+          "title": "retries a failed folder request and exposes file download and keyboard actions",
+          "duration": 105.15660000000025,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1797000804801,
+      "endTime": 1797000808069.1565,
+      "status": "passed",
+      "message": "",
+      "name": "apps/web/src/storage-new.test.tsx"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [
+            "product folder upload controls"
+          ],
+          "fullName": "product folder upload controls keeps the legacy UI unchanged when server capability is absent",
+          "status": "passed",
+          "title": "keeps the legacy UI unchanged when server capability is absent",
+          "duration": 114.97829999999976,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "product folder upload controls"
+          ],
+          "fullName": "product folder upload controls uses the real enumeration/planner for empty folders and saves their IDs before running",
+          "status": "passed",
+          "title": "uses the real enumeration/planner for empty folders and saves their IDs before running",
+          "duration": 185.58529999999973,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "product folder upload controls"
+          ],
+          "fullName": "product folder upload controls offers individual files when directory selection is unsupported and keeps the exact Drop scope",
+          "status": "passed",
+          "title": "offers individual files when directory selection is unsupported and keeps the exact Drop scope",
+          "duration": 47.0637999999999,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "product folder upload controls"
+          ],
+          "fullName": "product folder upload controls refuses an unsupported large member before saving or sending any part of the folder",
+          "status": "passed",
+          "title": "refuses an unsupported large member before saving or sending any part of the folder",
+          "duration": 30.13610000000017,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "product folder upload controls"
+          ],
+          "fullName": "product folder upload controls offers mixed trees only with stream capability and labels received bytes separately from stored files",
+          "status": "passed",
+          "title": "offers mixed trees only with stream capability and labels received bytes separately from stored files",
+          "duration": 154.3693000000003,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "product folder upload controls"
+          ],
+          "fullName": "product folder upload controls keeps inspection of saved originals available when new tree admission is disabled",
+          "status": "passed",
+          "title": "keeps inspection of saved originals available when new tree admission is disabled",
+          "duration": 23.968399999999747,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "product folder upload controls"
+          ],
+          "fullName": "product folder upload controls dispatches saved stream cancellation to its own original endpoint before parent jobs",
+          "status": "passed",
+          "title": "dispatches saved stream cancellation to its own original endpoint before parent jobs",
+          "duration": 37.01670000000013,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "product folder upload controls"
+          ],
+          "fullName": "product folder upload controls responds to Stop immediately but retains busy state until the actual queue settles",
+          "status": "passed",
+          "title": "responds to Stop immediately but retains busy state until the actual queue settles",
+          "duration": 61.48279999999977,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "product folder upload controls"
+          ],
+          "fullName": "product folder upload controls restores saved originals with no File handles, and refuses removing unresolved records",
+          "status": "passed",
+          "title": "restores saved originals with no File handles, and refuses removing unresolved records",
+          "duration": 76.23790000000008,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "product folder upload controls"
+          ],
+          "fullName": "product folder upload controls reselects the original tree without allocating a second plan",
+          "status": "passed",
+          "title": "reselects the original tree without allocating a second plan",
+          "duration": 46.349599999999555,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "product folder upload controls"
+          ],
+          "fullName": "product folder upload controls reselects a flat batch with original IDs and refuses changed source metadata",
+          "status": "passed",
+          "title": "reselects a flat batch with original IDs and refuses changed source metadata",
+          "duration": 75.98699999999917,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "product folder upload controls"
+          ],
+          "fullName": "product folder upload controls renders at most32 individual results and pages without accumulating rows",
+          "status": "passed",
+          "title": "renders at most32 individual results and pages without accumulating rows",
+          "duration": 123.90390000000025,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "product folder upload controls"
+          ],
+          "fullName": "product folder upload controls cancels children before parents and retains uncertain results",
+          "status": "passed",
+          "title": "cancels children before parents and retains uncertain results",
+          "duration": 31.525300000000243,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1797000804620,
+      "endTime": 1797000805628.5254,
+      "status": "passed",
+      "message": "",
+      "name": "apps/web/src/upload-tree-panel.test.tsx"
+    }
+  ]
+}

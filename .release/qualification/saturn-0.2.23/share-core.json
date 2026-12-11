@@ -1,0 +1,705 @@
+{
+  "numTotalTestSuites": 4,
+  "numPassedTestSuites": 4,
+  "numFailedTestSuites": 0,
+  "numPendingTestSuites": 0,
+  "numTotalTests": 56,
+  "numPassedTests": 56,
+  "numFailedTests": 0,
+  "numPendingTests": 0,
+  "numTodoTests": 0,
+  "snapshot": {
+    "added": 0,
+    "failure": false,
+    "filesAdded": 0,
+    "filesRemoved": 0,
+    "filesRemovedList": [],
+    "filesUnmatched": 0,
+    "filesUpdated": 0,
+    "matched": 0,
+    "total": 0,
+    "unchecked": 0,
+    "uncheckedKeysByFile": [],
+    "unmatched": 0,
+    "updated": 0,
+    "didUpdate": false
+  },
+  "startTime": 1797000800765,
+  "success": true,
+  "testResults": [
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [
+            "package byte reservation"
+          ],
+          "fullName": "package byte reservation covers actual incompressible ZIP64, UTF8 names and empty directories",
+          "status": "passed",
+          "title": "covers actual incompressible ZIP64, UTF8 names and empty directories",
+          "duration": 119.06090000000006,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "package byte reservation"
+          ],
+          "fullName": "package byte reservation refuses a chunk before any byte crosses the physical reservation",
+          "status": "passed",
+          "title": "refuses a chunk before any byte crosses the physical reservation",
+          "duration": 1.3222999999999274,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "package byte reservation"
+          ],
+          "fullName": "package byte reservation refuses unsafe or noncanonical member ../outside",
+          "status": "passed",
+          "title": "refuses unsafe or noncanonical member ../outside",
+          "duration": 0.42870000000004893,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "package byte reservation"
+          ],
+          "fullName": "package byte reservation refuses unsafe or noncanonical member /absolute",
+          "status": "passed",
+          "title": "refuses unsafe or noncanonical member /absolute",
+          "duration": 0.276299999999992,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "package byte reservation"
+          ],
+          "fullName": "package byte reservation refuses unsafe or noncanonical member a/../b",
+          "status": "passed",
+          "title": "refuses unsafe or noncanonical member a/../b",
+          "duration": 0.2899999999999636,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "package byte reservation"
+          ],
+          "fullName": "package byte reservation refuses unsafe or noncanonical member a\\b",
+          "status": "passed",
+          "title": "refuses unsafe or noncanonical member a\\b",
+          "duration": 0.2518000000000029,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "package byte reservation"
+          ],
+          "fullName": "package byte reservation refuses unsafe or noncanonical member a\u0000b",
+          "status": "passed",
+          "title": "refuses unsafe or noncanonical member a\u0000b",
+          "duration": 0.3022999999999456,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "package byte reservation"
+          ],
+          "fullName": "package byte reservation refuses unsafe or noncanonical member é.txt",
+          "status": "passed",
+          "title": "refuses unsafe or noncanonical member é.txt",
+          "duration": 0.2560000000000855,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "package byte reservation"
+          ],
+          "fullName": "package byte reservation refuses case collisions before opening any source",
+          "status": "passed",
+          "title": "refuses case collisions before opening any source",
+          "duration": 0.42020000000002256,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "package byte reservation"
+          ],
+          "fullName": "package byte reservation checks arithmetic before reserving archive bytes",
+          "status": "passed",
+          "title": "checks arithmetic before reserving archive bytes",
+          "duration": 0.41459999999995034,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "D-R17 valid4GiB ZIP64 corpus fits unchanged5GiB package custody",
+          "status": "passed",
+          "title": "D-R17 valid4GiB ZIP64 corpus fits unchanged5GiB package custody",
+          "duration": 0.384900000000016,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "D-R17 physical raw deflate window15/memory8/level6 stays inside reservation",
+          "status": "passed",
+          "title": "D-R17 physical raw deflate window15/memory8/level6 stays inside reservation",
+          "duration": 27.37080000000003,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "D-R17 physical raw deflate window15/memory1/level9 stays inside reservation",
+          "status": "passed",
+          "title": "D-R17 physical raw deflate window15/memory1/level9 stays inside reservation",
+          "duration": 136.85469999999998,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "D-R17 physical raw deflate window9/memory2/level9 stays inside reservation",
+          "status": "passed",
+          "title": "D-R17 physical raw deflate window9/memory2/level9 stays inside reservation",
+          "duration": 162.71619999999996,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "D-R17 physical raw deflate window15/memory9/level1 stays inside reservation",
+          "status": "passed",
+          "title": "D-R17 physical raw deflate window15/memory9/level1 stays inside reservation",
+          "duration": 40.60519999999997,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "D-R17 physical raw deflate window15/memory8/level0 stays inside reservation",
+          "status": "passed",
+          "title": "D-R17 physical raw deflate window15/memory8/level0 stays inside reservation",
+          "duration": 4.087100000000191,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1797000801354,
+      "endTime": 1797000801850.0872,
+      "status": "passed",
+      "message": "",
+      "name": "packages/shares/src/package-reservation.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [
+            "ShareService"
+          ],
+          "fullName": "ShareService counts files and folders against the live item limit (SQL snapshot=false)",
+          "status": "passed",
+          "title": "counts files and folders against the live item limit (SQL snapshot=false)",
+          "duration": 37.23419999999987,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "ShareService"
+          ],
+          "fullName": "ShareService counts files and folders against the live item limit (SQL snapshot=true)",
+          "status": "passed",
+          "title": "counts files and folders against the live item limit (SQL snapshot=true)",
+          "duration": 6.092499999999973,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "ShareService"
+          ],
+          "fullName": "ShareService limits individual file shares and folder members before serving a range",
+          "status": "passed",
+          "title": "limits individual file shares and folder members before serving a range",
+          "duration": 3.094100000000026,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "ShareService"
+          ],
+          "fullName": "ShareService reports a failed archive limit in polling without making the package downloadable",
+          "status": "passed",
+          "title": "reports a failed archive limit in polling without making the package downloadable",
+          "duration": 1.7623999999998432,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "ShareService"
+          ],
+          "fullName": "ShareService reserves the produced ZIP before writing and publishes only after write closure",
+          "status": "passed",
+          "title": "reserves the produced ZIP before writing and publishes only after write closure",
+          "duration": 11.408500000000004,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "ShareService"
+          ],
+          "fullName": "ShareService does not deliver a ZIP chunk exceeding its reserved storage budget",
+          "status": "passed",
+          "title": "does not deliver a ZIP chunk exceeding its reserved storage budget",
+          "duration": 11.409599999999955,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "ShareService"
+          ],
+          "fullName": "ShareService retains a package until both opened receivers have closed",
+          "status": "passed",
+          "title": "retains a package until both opened receivers have closed",
+          "duration": 63.23659999999995,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "ShareService"
+          ],
+          "fullName": "ShareService retains custody after the exposed stream closes until physical closure is confirmed",
+          "status": "passed",
+          "title": "retains custody after the exposed stream closes until physical closure is confirmed",
+          "duration": 109.44899999999984,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "ShareService"
+          ],
+          "fullName": "ShareService retains unsupported physical read custody",
+          "status": "passed",
+          "title": "retains unsupported physical read custody",
+          "duration": 17.078199999999924,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "ShareService"
+          ],
+          "fullName": "ShareService retains unconfirmed physical read custody",
+          "status": "passed",
+          "title": "retains unconfirmed physical read custody",
+          "duration": 6.256799999999885,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "ShareService"
+          ],
+          "fullName": "ShareService does not publish or reclaim a generation with unsupported readback closure",
+          "status": "passed",
+          "title": "does not publish or reclaim a generation with unsupported readback closure",
+          "duration": 11.264900000000125,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "ShareService"
+          ],
+          "fullName": "ShareService does not publish or reclaim a generation with unconfirmed readback closure",
+          "status": "passed",
+          "title": "does not publish or reclaim a generation with unconfirmed readback closure",
+          "duration": 9.483600000000024,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "ShareService"
+          ],
+          "fullName": "ShareService does not publish or reclaim a generation with stalled readback closure",
+          "status": "passed",
+          "title": "does not publish or reclaim a generation with stalled readback closure",
+          "duration": 103.34379999999987,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "ShareService"
+          ],
+          "fullName": "ShareService keeps later package readers unopened while the first source is stalled",
+          "status": "passed",
+          "title": "keeps later package readers unopened while the first source is stalled",
+          "duration": 19.32400000000007,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "ShareService"
+          ],
+          "fullName": "ShareService closes a first physical open that resolves after its package deadline",
+          "status": "passed",
+          "title": "closes a first physical open that resolves after its package deadline",
+          "duration": 132.29729999999995,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "ShareService"
+          ],
+          "fullName": "ShareService fails the package when a later member cannot be opened",
+          "status": "passed",
+          "title": "fails the package when a later member cannot be opened",
+          "duration": 7.591999999999871,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "ShareService"
+          ],
+          "fullName": "ShareService fails promptly when a package source closes without an end or error",
+          "status": "passed",
+          "title": "fails promptly when a package source closes without an end or error",
+          "duration": 45.5632999999998,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "ShareService"
+          ],
+          "fullName": "ShareService closes a stalled package source at its deadline and retains cleanup metadata",
+          "status": "passed",
+          "title": "closes a stalled package source at its deadline and retains cleanup metadata",
+          "duration": 49.477600000000166,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "ShareService"
+          ],
+          "fullName": "ShareService keeps shared listing pages bounded and advances past hidden rows",
+          "status": "passed",
+          "title": "keeps shared listing pages bounded and advances past hidden rows",
+          "duration": 6.5715000000000146,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "ShareService"
+          ],
+          "fullName": "ShareService stops an already opened download when its session becomes revoked",
+          "status": "passed",
+          "title": "stops an already opened download when its session becomes revoked",
+          "duration": 2.8049999999998363,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "ShareService"
+          ],
+          "fullName": "ShareService stops an already opened download when its session becomes expired",
+          "status": "passed",
+          "title": "stops an already opened download when its session becomes expired",
+          "duration": 1.7280000000000655,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "ShareService"
+          ],
+          "fullName": "ShareService rechecks a short download before its last chunk is released",
+          "status": "passed",
+          "title": "rechecks a short download before its last chunk is released",
+          "duration": 1.8899000000001251,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "ShareService"
+          ],
+          "fullName": "ShareService cleans invalidated package bytes and metadata before the original expiry",
+          "status": "passed",
+          "title": "cleans invalidated package bytes and metadata before the original expiry",
+          "duration": 15.605199999999968,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "ShareService"
+          ],
+          "fullName": "ShareService retains cleanup ownership after a backend failure and retries later",
+          "status": "passed",
+          "title": "retains cleanup ownership after a backend failure and retries later",
+          "duration": 8.171199999999772,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "ShareService"
+          ],
+          "fullName": "ShareService refuses a package member whose version changed between enumeration and open",
+          "status": "passed",
+          "title": "refuses a package member whose version changed between enumeration and open",
+          "duration": 2.4472999999998137,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "ShareService"
+          ],
+          "fullName": "ShareService does not publish a package with corrupt member bytes and unchanged metadata",
+          "status": "passed",
+          "title": "does not publish a package with corrupt member bytes and unchanged metadata",
+          "duration": 4.366599999999835,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "ShareService"
+          ],
+          "fullName": "ShareService does not claim a download for a view/preview request",
+          "status": "passed",
+          "title": "does not claim a download for a view/preview request",
+          "duration": 1.1864000000000487,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "ShareService"
+          ],
+          "fullName": "ShareService does not claim an invalid range selected under the file lock",
+          "status": "passed",
+          "title": "does not claim an invalid range selected under the file lock",
+          "duration": 0.7862999999997555,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "ShareService"
+          ],
+          "fullName": "ShareService revalidates changed classification before opening shared bytes",
+          "status": "passed",
+          "title": "revalidates changed classification before opening shared bytes",
+          "duration": 0.6945999999998094,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "ShareService"
+          ],
+          "fullName": "ShareService revalidates changed parent before opening shared bytes",
+          "status": "passed",
+          "title": "revalidates changed parent before opening shared bytes",
+          "duration": 0.5653999999999542,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "ShareService"
+          ],
+          "fullName": "ShareService closes the underlying file when a public download is cancelled",
+          "status": "passed",
+          "title": "closes the underlying file when a public download is cancelled",
+          "duration": 0.7494000000001506,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "ShareService"
+          ],
+          "fullName": "ShareService fails a public download when its file closes before EOF",
+          "status": "passed",
+          "title": "fails a public download when its file closes before EOF",
+          "duration": 0.9074000000000524,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "ShareService"
+          ],
+          "fullName": "ShareService inspects protected content without claiming the limited download",
+          "status": "passed",
+          "title": "inspects protected content without claiming the limited download",
+          "duration": 103.57870000000003,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "ShareService"
+          ],
+          "fullName": "ShareService protects a 256-bit capability at rest and can copy it again later",
+          "status": "passed",
+          "title": "protects a 256-bit capability at rest and can copy it again later",
+          "duration": 2.130000000000109,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "ShareService"
+          ],
+          "fullName": "ShareService replaces a legacy hash-only capability once so its link becomes copyable",
+          "status": "passed",
+          "title": "replaces a legacy hash-only capability once so its link becomes copyable",
+          "duration": 1.3767000000002554,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "ShareService"
+          ],
+          "fullName": "ShareService uses Argon2id, binds the short session and counts one download across ranges",
+          "status": "passed",
+          "title": "uses Argon2id, binds the short session and counts one download across ranges",
+          "duration": 307.7102,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "ShareService"
+          ],
+          "fullName": "ShareService keeps folder browsing inside the stable root and hides stricter children",
+          "status": "passed",
+          "title": "keeps folder browsing inside the stable root and hides stricter children",
+          "duration": 1.8708999999998923,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "ShareService"
+          ],
+          "fullName": "ShareService serves a protected derivative source in browse mode without exposing original content or claiming a download",
+          "status": "passed",
+          "title": "serves a protected derivative source in browse mode without exposing original content or claiming a download",
+          "duration": 1.666400000000067,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "D-R17 progressing first package member must not expire an unused later reader",
+          "status": "passed",
+          "title": "D-R17 progressing first package member must not expire an unused later reader",
+          "duration": 241.6857,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "D-R17 a paused lazy package member must not acquire its physical reader early",
+          "status": "passed",
+          "title": "D-R17 a paused lazy package member must not acquire its physical reader early",
+          "duration": 274.2206000000001,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1797000802306,
+      "endTime": 1797000803935.2207,
+      "status": "passed",
+      "message": "",
+      "name": "packages/shares/src/share.service.test.ts"
+    }
+  ]
+}

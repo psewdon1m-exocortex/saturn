@@ -1,0 +1,664 @@
+{
+  "numTotalTestSuites": 18,
+  "numPassedTestSuites": 18,
+  "numFailedTestSuites": 0,
+  "numPendingTestSuites": 0,
+  "numTotalTests": 46,
+  "numPassedTests": 46,
+  "numFailedTests": 0,
+  "numPendingTests": 0,
+  "numTodoTests": 0,
+  "snapshot": {
+    "added": 0,
+    "failure": false,
+    "filesAdded": 0,
+    "filesRemoved": 0,
+    "filesRemovedList": [],
+    "filesUnmatched": 0,
+    "filesUpdated": 0,
+    "matched": 0,
+    "total": 0,
+    "unchecked": 0,
+    "uncheckedKeysByFile": [],
+    "unmatched": 0,
+    "updated": 0,
+    "didUpdate": false
+  },
+  "startTime": 1797002300362,
+  "success": true,
+  "testResults": [
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [
+            "Settings card preferences"
+          ],
+          "fullName": "Settings card preferences accepts both navigation generations and preserves a custom Storage new position",
+          "status": "passed",
+          "title": "accepts both navigation generations and preserves a custom Storage new position",
+          "duration": 7.338799999999992,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "Settings card preferences"
+          ],
+          "fullName": "Settings card preferences rejects incomplete, duplicate or unknown navigation: \"dashboard\"",
+          "status": "passed",
+          "title": "rejects incomplete, duplicate or unknown navigation: \"dashboard\"",
+          "duration": 1.6974999999998772,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "Settings card preferences"
+          ],
+          "fullName": "Settings card preferences rejects incomplete, duplicate or unknown navigation: \"dashboard\"",
+          "status": "passed",
+          "title": "rejects incomplete, duplicate or unknown navigation: \"dashboard\"",
+          "duration": 0.5277000000000953,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "Settings card preferences"
+          ],
+          "fullName": "Settings card preferences rejects incomplete, duplicate or unknown navigation: \"dashboard\"",
+          "status": "passed",
+          "title": "rejects incomplete, duplicate or unknown navigation: \"dashboard\"",
+          "duration": 0.5579999999999927,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "Settings card preferences"
+          ],
+          "fullName": "Settings card preferences saves an independently reordered Storage connection card",
+          "status": "passed",
+          "title": "saves an independently reordered Storage connection card",
+          "duration": 1.6909999999998035,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "Settings card preferences"
+          ],
+          "fullName": "Settings card preferences inserts Storage after Security for an older client without resetting its order or limits",
+          "status": "passed",
+          "title": "inserts Storage after Security for an older client without resetting its order or limits",
+          "duration": 0.5092999999999392,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "Settings card preferences"
+          ],
+          "fullName": "Settings card preferences rejects incomplete, duplicate or unknown card lists: \"appearance\"",
+          "status": "passed",
+          "title": "rejects incomplete, duplicate or unknown card lists: \"appearance\"",
+          "duration": 0.5958000000000538,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "Settings card preferences"
+          ],
+          "fullName": "Settings card preferences rejects incomplete, duplicate or unknown card lists: \"appearance\"",
+          "status": "passed",
+          "title": "rejects incomplete, duplicate or unknown card lists: \"appearance\"",
+          "duration": 0.623600000000124,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "Settings card preferences"
+          ],
+          "fullName": "Settings card preferences rejects incomplete, duplicate or unknown card lists: \"appearance\"",
+          "status": "passed",
+          "title": "rejects incomplete, duplicate or unknown card lists: \"appearance\"",
+          "duration": 0.6089999999999236,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1797002301454,
+      "endTime": 1797002301467.6235,
+      "status": "passed",
+      "message": "",
+      "name": "apps/api/src/auth.controller.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [],
+          "fullName": "uses Servitor display names and preserves the enrolled backup capabilities",
+          "status": "passed",
+          "title": "uses Servitor display names and preserves the enrolled backup capabilities",
+          "duration": 7.454899999999952,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1797002302137,
+      "endTime": 1797002302144.4548,
+      "status": "passed",
+      "message": "",
+      "name": "apps/api/src/backup-enrollment-display.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [
+            "owner download representation validators"
+          ],
+          "fullName": "owner download representation validators applies the limit to the full file before opening even a one-byte range",
+          "status": "passed",
+          "title": "applies the limit to the full file before opening even a one-byte range",
+          "duration": 5.869300000000067,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "owner download representation validators"
+          ],
+          "fullName": "owner download representation validators clamps a satisfiable requested end to the current representation length",
+          "status": "passed",
+          "title": "clamps a satisfiable requested end to the current representation length",
+          "duration": 2.3427999999998974,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "owner download representation validators"
+          ],
+          "fullName": "owner download representation validators HEAD advertises the same representation without reading or tracking a transfer",
+          "status": "passed",
+          "title": "HEAD advertises the same representation without reading or tracking a transfer",
+          "duration": 0.8464000000001306,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "owner download representation validators"
+          ],
+          "fullName": "owner download representation validators restarts with a full response when If-Range differs, instead of splicing versions",
+          "status": "passed",
+          "title": "restarts with a full response when If-Range differs, instead of splicing versions",
+          "duration": 2.9450999999999112,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "owner download representation validators"
+          ],
+          "fullName": "owner download representation validators retains a partial response for the same strong content validator",
+          "status": "passed",
+          "title": "retains a partial response for the same strong content validator",
+          "duration": 0.8720000000000709,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "owner download representation validators"
+          ],
+          "fullName": "owner download representation validators selects Range and headers from the representation acquired under the resource lock",
+          "status": "passed",
+          "title": "selects Range and headers from the representation acquired under the resource lock",
+          "duration": 0.893100000000004,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "owner download representation validators"
+          ],
+          "fullName": "owner download representation validators does not accept unsupported If-Range validator W/\"sha256-current\"",
+          "status": "passed",
+          "title": "does not accept unsupported If-Range validator W/\"sha256-current\"",
+          "duration": 0.9312999999999647,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "owner download representation validators"
+          ],
+          "fullName": "owner download representation validators does not accept unsupported If-Range validator Mon, 19 Oct 2026 12:00:00 GMT",
+          "status": "passed",
+          "title": "does not accept unsupported If-Range validator Mon, 19 Oct 2026 12:00:00 GMT",
+          "duration": 0.5332000000000789,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1797002302291,
+      "endTime": 1797002302306.5332,
+      "status": "passed",
+      "message": "",
+      "name": "apps/api/src/download-validator.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [
+            "file preview byte ranges"
+          ],
+          "fullName": "file preview byte ranges serves bounded and suffix ranges used by browser video players",
+          "status": "passed",
+          "title": "serves bounded and suffix ranges used by browser video players",
+          "duration": 3.143199999999979,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "file preview byte ranges"
+          ],
+          "fullName": "file preview byte ranges rejects a range outside the stored object",
+          "status": "passed",
+          "title": "rejects a range outside the stored object",
+          "duration": 1.1936000000000604,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "file preview byte ranges"
+          ],
+          "fullName": "file preview byte ranges download returns 416 without opening content for an unsatisfiable range",
+          "status": "passed",
+          "title": "download returns 416 without opening content for an unsatisfiable range",
+          "duration": 3.6797999999998865,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "file preview byte ranges"
+          ],
+          "fullName": "file preview byte ranges preview returns 416 without opening content for an unsatisfiable range",
+          "status": "passed",
+          "title": "preview returns 416 without opening content for an unsatisfiable range",
+          "duration": 0.9950000000001182,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1797002302298,
+      "endTime": 1797002302306.995,
+      "status": "passed",
+      "message": "",
+      "name": "apps/api/src/file.controller.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [],
+          "fullName": "bounds physical ZIP source opens to the active and following member",
+          "status": "passed",
+          "title": "bounds physical ZIP source opens to the active and following member",
+          "duration": 55.80620000000022,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "uses the live item count and total original byte limits for folder downloads",
+          "status": "passed",
+          "title": "uses the live item count and total original byte limits for folder downloads",
+          "duration": 4.949200000000019,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1797002302289,
+      "endTime": 1797002302349.9492,
+      "status": "passed",
+      "message": "",
+      "name": "apps/api/src/folder-download-bounds.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [
+            "remote update status"
+          ],
+          "fullName": "remote update status waits for the selected running version and reports actual errors",
+          "status": "passed",
+          "title": "waits for the selected running version and reports actual errors",
+          "duration": 3.8292000000000144,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1797002301302,
+      "endTime": 1797002301305.829,
+      "status": "passed",
+      "message": "",
+      "name": "apps/api/src/neptune-fleet.service.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [
+            "inactive resource HTTP refusal"
+          ],
+          "fullName": "inactive resource HTTP refusal reports folder archive bounds as 413",
+          "status": "passed",
+          "title": "reports folder archive bounds as 413",
+          "duration": 7.436699999999973,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "inactive resource HTTP refusal"
+          ],
+          "fullName": "inactive resource HTTP refusal returns a bounded policy refusal for managed backup mutation",
+          "status": "passed",
+          "title": "returns a bounded policy refusal for managed backup mutation",
+          "duration": 1.0757000000000971,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "inactive resource HTTP refusal"
+          ],
+          "fullName": "inactive resource HTTP refusal preserves the identity conflict response for duplicate backup registrations",
+          "status": "passed",
+          "title": "preserves the identity conflict response for duplicate backup registrations",
+          "duration": 0.9934000000000651,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "inactive resource HTTP refusal"
+          ],
+          "fullName": "inactive resource HTTP refusal returns a client refusal for Resource is not an active file",
+          "status": "passed",
+          "title": "returns a client refusal for Resource is not an active file",
+          "duration": 1.0629999999998745,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "inactive resource HTTP refusal"
+          ],
+          "fullName": "inactive resource HTTP refusal returns a client refusal for Resource is not an active folder",
+          "status": "passed",
+          "title": "returns a client refusal for Resource is not an active folder",
+          "duration": 1.1061999999999443,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "inactive resource HTTP refusal"
+          ],
+          "fullName": "inactive resource HTTP refusal returns a client refusal for Upload parent is not active",
+          "status": "passed",
+          "title": "returns a client refusal for Upload parent is not active",
+          "duration": 0.5774999999998727,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1797002301911,
+      "endTime": 1797002301923.5774,
+      "status": "passed",
+      "message": "",
+      "name": "apps/api/src/saturn-api-exception.filter.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [],
+          "fullName": "rejects scope injection and central schedule/run authoring",
+          "status": "passed",
+          "title": "rejects scope injection and central schedule/run authoring",
+          "duration": 10.670000000000073,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "binds every agent policy operation to the authenticated producer",
+          "status": "passed",
+          "title": "binds every agent policy operation to the authenticated producer",
+          "duration": 3.5831000000000586,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "disconnects only with the producer credential",
+          "status": "passed",
+          "title": "disconnects only with the producer credential",
+          "duration": 0.7756000000001677,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "confirms an already revoked producer without restoring its access",
+          "status": "passed",
+          "title": "confirms an already revoked producer without restoring its access",
+          "duration": 1.677500000000009,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "service-owned policy on PostgreSQL"
+          ],
+          "fullName": "service-owned policy on PostgreSQL preserves imported short intervals, commits one concurrent revision and replays exactly",
+          "status": "passed",
+          "title": "preserves imported short intervals, commits one concurrent revision and replays exactly",
+          "duration": 41.473199999999906,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "service-owned policy on PostgreSQL"
+          ],
+          "fullName": "service-owned policy on PostgreSQL enforces a mirror-only enrollment in persisted policy and rejects archive scheduling, restore and runs",
+          "status": "passed",
+          "title": "enforces a mirror-only enrollment in persisted policy and rejects archive scheduling, restore and runs",
+          "duration": 63.88550000000009,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "service-owned policy on PostgreSQL"
+          ],
+          "fullName": "service-owned policy on PostgreSQL atomically applies one switch and hourly interval to both advanced pipelines",
+          "status": "passed",
+          "title": "atomically applies one switch and hourly interval to both advanced pipelines",
+          "duration": 50.18379999999979,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "service-owned policy on PostgreSQL"
+          ],
+          "fullName": "service-owned policy on PostgreSQL keeps restored intent paused and deduplicates manual commands without changing schedule",
+          "status": "passed",
+          "title": "keeps restored intent paused and deduplicates manual commands without changing schedule",
+          "duration": 59.383600000000115,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "service-owned policy on PostgreSQL"
+          ],
+          "fullName": "service-owned policy on PostgreSQL holds recovered schedules before startup and never replays stale manual commands",
+          "status": "passed",
+          "title": "holds recovered schedules before startup and never replays stale manual commands",
+          "duration": 48.66620000000012,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1797002302032,
+      "endTime": 1797002302407.6663,
+      "status": "passed",
+      "message": "",
+      "name": "apps/api/src/service-backup-policy.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [
+            "Servitor service boundary"
+          ],
+          "fullName": "Servitor service boundary rejects service routes that would check or update the shared host service",
+          "status": "passed",
+          "title": "rejects service routes that would check or update the shared host service",
+          "duration": 7.648100000000113,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "Servitor service boundary"
+          ],
+          "fullName": "Servitor service boundary registers both backup API names with the existing owner guard",
+          "status": "passed",
+          "title": "registers both backup API names with the existing owner guard",
+          "duration": 1035.0081999999998,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "Servitor service boundary"
+          ],
+          "fullName": "Servitor service boundary checks an existing backup initialization through either local route with the same token",
+          "status": "passed",
+          "title": "checks an existing backup initialization through either local route with the same token",
+          "duration": 13.679099999999835,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "Servitor service boundary"
+          ],
+          "fullName": "Servitor service boundary gives both public backup agent paths the same Nginx streaming policy",
+          "status": "passed",
+          "title": "gives both public backup agent paths the same Nginx streaming policy",
+          "duration": 1.9660000000003492,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1797002301788,
+      "endTime": 1797002302845.966,
+      "status": "passed",
+      "message": "",
+      "name": "apps/api/src/servitor.controller.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [],
+          "fullName": "HEAD checks file, child and package headers without consuming download quota or streaming bytes",
+          "status": "passed",
+          "title": "HEAD checks file, child and package headers without consuming download quota or streaming bytes",
+          "duration": 2181.5918,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1797002302080,
+      "endTime": 1797002304261.5918,
+      "status": "passed",
+      "message": "",
+      "name": "apps/api/src/share-head.integration.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [],
+          "fullName": "applies saved transfer limits across owner ZIP, share ZIP and existing Drop sessions",
+          "status": "passed",
+          "title": "applies saved transfer limits across owner ZIP, share ZIP and existing Drop sessions",
+          "duration": 4876.1681,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1797002300768,
+      "endTime": 1797002305644.1682,
+      "status": "passed",
+      "message": "",
+      "name": "apps/api/src/transfer-limits-runtime.integration.test.ts"
+    }
+  ]
+}

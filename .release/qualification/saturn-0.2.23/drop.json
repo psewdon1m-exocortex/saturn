@@ -1,0 +1,382 @@
+{
+  "numTotalTestSuites": 6,
+  "numPassedTestSuites": 6,
+  "numFailedTestSuites": 0,
+  "numPendingTestSuites": 0,
+  "numTotalTests": 27,
+  "numPassedTests": 27,
+  "numFailedTests": 0,
+  "numPendingTests": 0,
+  "numTodoTests": 0,
+  "snapshot": {
+    "added": 0,
+    "failure": false,
+    "filesAdded": 0,
+    "filesRemoved": 0,
+    "filesRemovedList": [],
+    "filesUnmatched": 0,
+    "filesUpdated": 0,
+    "matched": 0,
+    "total": 0,
+    "unchecked": 0,
+    "uncheckedKeysByFile": [],
+    "unmatched": 0,
+    "updated": 0,
+    "didUpdate": false
+  },
+  "startTime": 1797000800781,
+  "success": true,
+  "testResults": [
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [
+            "buffered Drop completion retry"
+          ],
+          "fullName": "buffered Drop completion retry returns verified metadata after buffered without reading removed local bytes",
+          "status": "passed",
+          "title": "returns verified metadata after buffered without reading removed local bytes",
+          "duration": 6.059300000000121,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "buffered Drop completion retry"
+          ],
+          "fullName": "buffered Drop completion retry returns verified metadata after transferring without reading removed local bytes",
+          "status": "passed",
+          "title": "returns verified metadata after transferring without reading removed local bytes",
+          "duration": 0.6946000000000367,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "buffered Drop completion retry"
+          ],
+          "fullName": "buffered Drop completion retry returns verified metadata after verifying without reading removed local bytes",
+          "status": "passed",
+          "title": "returns verified metadata after verifying without reading removed local bytes",
+          "duration": 0.41249999999990905,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "buffered Drop completion retry"
+          ],
+          "fullName": "buffered Drop completion retry returns verified metadata after stored without reading removed local bytes",
+          "status": "passed",
+          "title": "returns verified metadata after stored without reading removed local bytes",
+          "duration": 0.4433000000001357,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1797000802236,
+      "endTime": 1797000802243.4434,
+      "status": "passed",
+      "message": "",
+      "name": "packages/drop/src/buffered-completion.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [
+            "DropService"
+          ],
+          "fullName": "DropService supersedes the previous code and reports only access newly revoked by the command",
+          "status": "passed",
+          "title": "supersedes the previous code and reports only access newly revoked by the command",
+          "duration": 8.470599999999877,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "DropService"
+          ],
+          "fullName": "DropService revokes all same-identity sessions from previous and current codes while preserving another identity",
+          "status": "passed",
+          "title": "revokes all same-identity sessions from previous and current codes while preserving another identity",
+          "duration": 4.126500000000078,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "DropService"
+          ],
+          "fullName": "DropService lets a Gryphon-verified identity open a shared multi-client channel",
+          "status": "passed",
+          "title": "lets a Gryphon-verified identity open a shared multi-client channel",
+          "duration": 2.044800000000123,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "DropService"
+          ],
+          "fullName": "DropService anchors both admission and every client session to 30 minutes after code issue",
+          "status": "passed",
+          "title": "anchors both admission and every client session to 30 minutes after code issue",
+          "duration": 1.1066000000000713,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "DropService"
+          ],
+          "fullName": "DropService issues owner Drop access without a Telegram identity",
+          "status": "passed",
+          "title": "issues owner Drop access without a Telegram identity",
+          "duration": 0.7225000000000819,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "DropService"
+          ],
+          "fullName": "DropService enforces origin-bound CSRF and immediate revocation",
+          "status": "passed",
+          "title": "enforces origin-bound CSRF and immediate revocation",
+          "duration": 1.227200000000039,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "DropService"
+          ],
+          "fullName": "DropService shares upload state inside one channel, isolates another code, and commits its checksum",
+          "status": "passed",
+          "title": "shares upload state inside one channel, isolates another code, and commits its checksum",
+          "duration": 6.298399999999901,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "DropService"
+          ],
+          "fullName": "DropService reserves file and byte quotas atomically",
+          "status": "passed",
+          "title": "reserves file and byte quotas atomically",
+          "duration": 1.4540999999999258,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "DropService"
+          ],
+          "fullName": "DropService enforces the shared runtime maximum file size before reserving a Drop upload",
+          "status": "passed",
+          "title": "enforces the shared runtime maximum file size before reserving a Drop upload",
+          "duration": 0.7182999999999993,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "DropService"
+          ],
+          "fullName": "DropService replays an admitted upload under buffer pressure without reserving or creating it again",
+          "status": "passed",
+          "title": "replays an admitted upload under buffer pressure without reserving or creating it again",
+          "duration": 1.5738999999998668,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "DropService"
+          ],
+          "fullName": "DropService retains the original reservation after a committed core create loses its reply",
+          "status": "passed",
+          "title": "retains the original reservation after a committed core create loses its reply",
+          "duration": 2.988800000000083,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "DropService"
+          ],
+          "fullName": "DropService does not delete a buffer when initialization committed but its reply was lost",
+          "status": "passed",
+          "title": "does not delete a buffer when initialization committed but its reply was lost",
+          "duration": 1.246900000000096,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "DropService"
+          ],
+          "fullName": "DropService resumes the same reserved ID if creating the initial buffer failed",
+          "status": "passed",
+          "title": "resumes the same reserved ID if creating the initial buffer failed",
+          "duration": 1.1071999999999207,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "DropService"
+          ],
+          "fullName": "DropService joins concurrent initialization of the same original before accepting append/cancel work",
+          "status": "passed",
+          "title": "joins concurrent initialization of the same original before accepting append/cancel work",
+          "duration": 56.16289999999981,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "DropService"
+          ],
+          "fullName": "DropService serializes concurrent buffer pressure and immediately reuses capacity after a clean cancellation",
+          "status": "passed",
+          "title": "serializes concurrent buffer pressure and immediately reuses capacity after a clean cancellation",
+          "duration": 2.064100000000053,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "DropService"
+          ],
+          "fullName": "DropService applies the configured brute-force boundary without retaining submitted codes",
+          "status": "passed",
+          "title": "applies the configured brute-force boundary without retaining submitted codes",
+          "duration": 1.8541999999999916,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1797000802363,
+      "endTime": 1797000802456.8542,
+      "status": "passed",
+      "message": "",
+      "name": "packages/drop/src/drop.service.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [
+            "Gryphon Saturn adapter"
+          ],
+          "fullName": "Gryphon Saturn adapter issues a Drop code for the identity verified by Gryphon",
+          "status": "passed",
+          "title": "issues a Drop code for the identity verified by Gryphon",
+          "duration": 22.789099999999962,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "Gryphon Saturn adapter"
+          ],
+          "fullName": "Gryphon Saturn adapter returns neutral callback actions for the Saturn menu",
+          "status": "passed",
+          "title": "returns neutral callback actions for the Saturn menu",
+          "duration": 1.0661999999999807,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "Gryphon Saturn adapter"
+          ],
+          "fullName": "Gryphon Saturn adapter rejects a command outside a private chat",
+          "status": "passed",
+          "title": "rejects a command outside a private chat",
+          "duration": 1.7627999999999702,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "Gryphon Saturn adapter"
+          ],
+          "fullName": "Gryphon Saturn adapter revokes identity-scoped Drop access when a Gryphon binding is removed",
+          "status": "passed",
+          "title": "revokes identity-scoped Drop access when a Gryphon binding is removed",
+          "duration": 1.0819000000001324,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "Gryphon Saturn adapter"
+          ],
+          "fullName": "Gryphon Saturn adapter routes the global status and revoke adapter commands",
+          "status": "passed",
+          "title": "routes the global status and revoke adapter commands",
+          "duration": 0.7583999999999378,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "Gryphon Saturn adapter"
+          ],
+          "fullName": "Gryphon Saturn adapter does not execute Saturn actions for Chronos commands or envelopes",
+          "status": "passed",
+          "title": "does not execute Saturn actions for Chronos commands or envelopes",
+          "duration": 0.9748999999999342,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "Gryphon Saturn adapter"
+          ],
+          "fullName": "Gryphon Saturn adapter uses the upload ID as the completion-notification idempotency key",
+          "status": "passed",
+          "title": "uses the upload ID as the completion-notification idempotency key",
+          "duration": 24.44730000000004,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1797000802253,
+      "endTime": 1797000802305.4473,
+      "status": "passed",
+      "message": "",
+      "name": "packages/drop/src/gryphon.service.test.ts"
+    }
+  ]
+}

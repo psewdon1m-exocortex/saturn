@@ -1,0 +1,687 @@
+{
+  "numTotalTestSuites": 3,
+  "numPassedTestSuites": 3,
+  "numFailedTestSuites": 0,
+  "numPendingTestSuites": 0,
+  "numTotalTests": 56,
+  "numPassedTests": 56,
+  "numFailedTests": 0,
+  "numPendingTests": 0,
+  "numTodoTests": 0,
+  "snapshot": {
+    "added": 0,
+    "failure": false,
+    "filesAdded": 0,
+    "filesRemoved": 0,
+    "filesRemovedList": [],
+    "filesUnmatched": 0,
+    "filesUpdated": 0,
+    "matched": 0,
+    "total": 0,
+    "unchecked": 0,
+    "uncheckedKeysByFile": [],
+    "unmatched": 0,
+    "updated": 0,
+    "didUpdate": false
+  },
+  "startTime": 1797000800775,
+  "success": true,
+  "testResults": [
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [
+            "FileService upload state machine"
+          ],
+          "fullName": "FileService upload state machine refuses a copy after source overwrite changed before locking",
+          "status": "passed",
+          "title": "refuses a copy after source overwrite changed before locking",
+          "duration": 69.96240000000012,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "FileService upload state machine"
+          ],
+          "fullName": "FileService upload state machine refuses a copy after source membership changed before locking",
+          "status": "passed",
+          "title": "refuses a copy after source membership changed before locking",
+          "duration": 113.529,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "FileService upload state machine"
+          ],
+          "fullName": "FileService upload state machine preserves a competing file published while move waits for its locks",
+          "status": "passed",
+          "title": "preserves a competing file published while move waits for its locks",
+          "duration": 149.19550000000004,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "FileService upload state machine"
+          ],
+          "fullName": "FileService upload state machine preserves a competing file published while copy waits for its locks",
+          "status": "passed",
+          "title": "preserves a competing file published while copy waits for its locks",
+          "duration": 56.15210000000002,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "FileService upload state machine"
+          ],
+          "fullName": "FileService upload state machine refuses move when its destination moved before lock acquisition",
+          "status": "passed",
+          "title": "refuses move when its destination moved before lock acquisition",
+          "duration": 113.85850000000005,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "FileService upload state machine"
+          ],
+          "fullName": "FileService upload state machine refuses copy when its destination moved before lock acquisition",
+          "status": "passed",
+          "title": "refuses copy when its destination moved before lock acquisition",
+          "duration": 137.96939999999995,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "FileService upload state machine"
+          ],
+          "fullName": "FileService upload state machine completes another file in the same folder while the first upload is still being hashed",
+          "status": "passed",
+          "title": "completes another file in the same folder while the first upload is still being hashed",
+          "duration": 32.70710000000008,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "FileService upload state machine"
+          ],
+          "fullName": "FileService upload state machine rechecks the parent after verification when its folder moves during hashing",
+          "status": "passed",
+          "title": "rechecks the parent after verification when its folder moves during hashing",
+          "duration": 38.234300000000076,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "FileService upload state machine"
+          ],
+          "fullName": "FileService upload state machine records cancellation during a storage outage and removes only temporary bytes after recovery",
+          "status": "passed",
+          "title": "records cancellation during a storage outage and removes only temporary bytes after recovery",
+          "duration": 34.776800000000094,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "FileService upload state machine"
+          ],
+          "fullName": "FileService upload state machine rolls back a storage-full chunk and accepts an exact retry without publishing partial bytes",
+          "status": "passed",
+          "title": "rolls back a storage-full chunk and accepts an exact retry without publishing partial bytes",
+          "duration": 80.51919999999973,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "FileService upload state machine"
+          ],
+          "fullName": "FileService upload state machine does not revive an abandoned or committed upload when a late PATCH arrives",
+          "status": "passed",
+          "title": "does not revive an abandoned or committed upload when a late PATCH arrives",
+          "duration": 26.268499999999676,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "FileService upload state machine"
+          ],
+          "fullName": "FileService upload state machine preserves temporary bytes and rejects commit when the parent is trashed during hashing",
+          "status": "passed",
+          "title": "preserves temporary bytes and rejects commit when the parent is trashed during hashing",
+          "duration": 47.762199999999666,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "FileService upload state machine"
+          ],
+          "fullName": "FileService upload state machine recovers a process interruption after the final rename",
+          "status": "passed",
+          "title": "recovers a process interruption after the final rename",
+          "duration": 31.63169999999991,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "FileService upload state machine"
+          ],
+          "fullName": "FileService upload state machine recovers an interrupted overwrite while preserving its original version",
+          "status": "passed",
+          "title": "recovers an interrupted overwrite while preserving its original version",
+          "duration": 54.9362000000001,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "FileService upload state machine"
+          ],
+          "fullName": "FileService upload state machine preserves an overwrite for recovery when rollback fails (rename applied: false)",
+          "status": "passed",
+          "title": "preserves an overwrite for recovery when rollback fails (rename applied: false)",
+          "duration": 72.471,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "FileService upload state machine"
+          ],
+          "fullName": "FileService upload state machine preserves an overwrite for recovery when rollback fails (rename applied: true)",
+          "status": "passed",
+          "title": "preserves an overwrite for recovery when rollback fails (rename applied: true)",
+          "duration": 111.52949999999964,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "FileService upload state machine"
+          ],
+          "fullName": "FileService upload state machine keeps committed bytes when the database acknowledgement is lost",
+          "status": "passed",
+          "title": "keeps committed bytes when the database acknowledgement is lost",
+          "duration": 25.146100000000388,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "FileService upload state machine"
+          ],
+          "fullName": "FileService upload state machine uses the current parent path when a folder moved before upload completion",
+          "status": "passed",
+          "title": "uses the current parent path when a folder moved before upload completion",
+          "duration": 26.753400000000056,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "FileService upload state machine"
+          ],
+          "fullName": "FileService upload state machine allows only one concurrent overwrite with the same expected version",
+          "status": "passed",
+          "title": "allows only one concurrent overwrite with the same expected version",
+          "duration": 95.24179999999978,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "FileService upload state machine"
+          ],
+          "fullName": "FileService upload state machine keeps only ten downloadable versions and physically removes older archives",
+          "status": "passed",
+          "title": "keeps only ten downloadable versions and physically removes older archives",
+          "duration": 362.41780000000017,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "FileService upload state machine"
+          ],
+          "fullName": "FileService upload state machine retains an old public pin outside the newest ten versions until it is released",
+          "status": "passed",
+          "title": "retains an old public pin outside the newest ten versions until it is released",
+          "duration": 352.1333999999997,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "FileService upload state machine"
+          ],
+          "fullName": "FileService upload state machine commits expiry before physical deletion and resumes the same archive after a storage failure",
+          "status": "passed",
+          "title": "commits expiry before physical deletion and resumes the same archive after a storage failure",
+          "duration": 22.751600000000053,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "FileService upload state machine"
+          ],
+          "fullName": "FileService upload state machine does not automatically expire keepass history",
+          "status": "passed",
+          "title": "does not automatically expire keepass history",
+          "duration": 20.137700000000223,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "FileService upload state machine"
+          ],
+          "fullName": "FileService upload state machine does not automatically expire laboratory_immutable history",
+          "status": "passed",
+          "title": "does not automatically expire laboratory_immutable history",
+          "duration": 27.714500000000044,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "FileService upload state machine"
+          ],
+          "fullName": "FileService upload state machine pins a download version while an overwrite changes both bytes and length",
+          "status": "passed",
+          "title": "pins a download version while an overwrite changes both bytes and length",
+          "duration": 26.896799999999985,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "FileService upload state machine"
+          ],
+          "fullName": "FileService upload state machine allows ordinary root folders while canonical roots remain immutable",
+          "status": "passed",
+          "title": "allows ordinary root folders while canonical roots remain immutable",
+          "duration": 18.234800000000178,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "FileService upload state machine"
+          ],
+          "fullName": "FileService upload state machine resolves a logical folder path to its stable resource chain",
+          "status": "passed",
+          "title": "resolves a logical folder path to its stable resource chain",
+          "duration": 16.06100000000015,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "FileService upload state machine"
+          ],
+          "fullName": "FileService upload state machine uses indexed child lookup while preserving exact names and active-folder validation",
+          "status": "passed",
+          "title": "uses indexed child lookup while preserving exact names and active-folder validation",
+          "duration": 17.159999999999854,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "FileService upload state machine"
+          ],
+          "fullName": "FileService upload state machine bounds archive traversal across 501 sibling parents using catalog parents rather than physical object paths",
+          "status": "passed",
+          "title": "bounds archive traversal across 501 sibling parents using catalog parents rather than physical object paths",
+          "duration": 28.383600000000115,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "FileService upload state machine"
+          ],
+          "fullName": "FileService upload state machine refuses an archive batch with missing-parent instead of silently dropping or reparenting data",
+          "status": "passed",
+          "title": "refuses an archive batch with missing-parent instead of silently dropping or reparenting data",
+          "duration": 9.611300000000028,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "FileService upload state machine"
+          ],
+          "fullName": "FileService upload state machine refuses an archive batch with inactive-parent instead of silently dropping or reparenting data",
+          "status": "passed",
+          "title": "refuses an archive batch with inactive-parent instead of silently dropping or reparenting data",
+          "duration": 9.11349999999993,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "FileService upload state machine"
+          ],
+          "fullName": "FileService upload state machine refuses an archive batch with foreign-child instead of silently dropping or reparenting data",
+          "status": "passed",
+          "title": "refuses an archive batch with foreign-child instead of silently dropping or reparenting data",
+          "duration": 8.094500000000153,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "FileService upload state machine"
+          ],
+          "fullName": "FileService upload state machine refuses an archive batch with cycle instead of silently dropping or reparenting data",
+          "status": "passed",
+          "title": "refuses an archive batch with cycle instead of silently dropping or reparenting data",
+          "duration": 9.5628999999999,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "FileService upload state machine"
+          ],
+          "fullName": "FileService upload state machine creates a folder and commits a resumable upload only after checksum verification",
+          "status": "passed",
+          "title": "creates a folder and commits a resumable upload only after checksum verification",
+          "duration": 35.23729999999978,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "FileService upload state machine"
+          ],
+          "fullName": "FileService upload state machine permanently deletes a trashed folder tree and all nested file versions",
+          "status": "passed",
+          "title": "permanently deletes a trashed folder tree and all nested file versions",
+          "duration": 20.47440000000006,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "FileService upload state machine"
+          ],
+          "fullName": "FileService upload state machine serializes concurrent uploads with the same name and commits the latter as an overwrite",
+          "status": "passed",
+          "title": "serializes concurrent uploads with the same name and commits the latter as an overwrite",
+          "duration": 75.5012999999999,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "FileService upload state machine"
+          ],
+          "fullName": "FileService upload state machine fails final verification when the expected checksum differs",
+          "status": "passed",
+          "title": "fails final verification when the expected checksum differs",
+          "duration": 14.867299999999886,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "FileService upload state machine"
+          ],
+          "fullName": "FileService upload state machine commits zero-byte files and rolls a short first chunk back before retry",
+          "status": "passed",
+          "title": "commits zero-byte files and rolls a short first chunk back before retry",
+          "duration": 19.308700000000044,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "FileService upload state machine"
+          ],
+          "fullName": "FileService upload state machine adopts a committed backup object without copying its bytes and is idempotent",
+          "status": "passed",
+          "title": "adopts a committed backup object without copying its bytes and is idempotent",
+          "duration": 22.00480000000016,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1797000802313,
+      "endTime": 1797000804750.005,
+      "status": "passed",
+      "message": "",
+      "name": "packages/file-core/src/file.service.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [],
+          "fullName": "rejects an invalid scoped metadata path \"\"",
+          "status": "passed",
+          "title": "rejects an invalid scoped metadata path \"\"",
+          "duration": 2.2075999999999567,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "rejects an invalid scoped metadata path \"/outside\"",
+          "status": "passed",
+          "title": "rejects an invalid scoped metadata path \"/outside\"",
+          "duration": 0.3568000000000211,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "rejects an invalid scoped metadata path \"outside/\"",
+          "status": "passed",
+          "title": "rejects an invalid scoped metadata path \"outside/\"",
+          "duration": 0.22820000000001528,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "rejects an invalid scoped metadata path \"../peer/file\"",
+          "status": "passed",
+          "title": "rejects an invalid scoped metadata path \"../peer/file\"",
+          "duration": 0.2035999999999376,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "rejects an invalid scoped metadata path \"a/../peer\"",
+          "status": "passed",
+          "title": "rejects an invalid scoped metadata path \"a/../peer\"",
+          "duration": 0.21020000000009986,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "rejects an invalid scoped metadata path \"a/./file\"",
+          "status": "passed",
+          "title": "rejects an invalid scoped metadata path \"a/./file\"",
+          "duration": 0.15410000000008495,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "rejects an invalid scoped metadata path \"a//file\"",
+          "status": "passed",
+          "title": "rejects an invalid scoped metadata path \"a//file\"",
+          "duration": 0.15850000000000364,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "rejects an invalid scoped metadata path \"a\\\\file\"",
+          "status": "passed",
+          "title": "rejects an invalid scoped metadata path \"a\\\\file\"",
+          "duration": 0.155399999999986,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "rejects an invalid scoped metadata path \"a\\u0000file\"",
+          "status": "passed",
+          "title": "rejects an invalid scoped metadata path \"a\\u0000file\"",
+          "duration": 0.19209999999998217,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "rejects an invalid scoped metadata path \"a\\nfile\"",
+          "status": "passed",
+          "title": "rejects an invalid scoped metadata path \"a\\nfile\"",
+          "duration": 0.24860000000001037,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "rejects an invalid scoped metadata path \"afile\"",
+          "status": "passed",
+          "title": "rejects an invalid scoped metadata path \"afile\"",
+          "duration": 0.14340000000004238,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "rejects an invalid scoped metadata path \"a/%2fpeer\"",
+          "status": "passed",
+          "title": "rejects an invalid scoped metadata path \"a/%2fpeer\"",
+          "duration": 0.12019999999995434,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "rejects an invalid scoped metadata path \"a/%2efile\"",
+          "status": "passed",
+          "title": "rejects an invalid scoped metadata path \"a/%2efile\"",
+          "duration": 0.0787000000000262,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "rejects an invalid scoped metadata path \"a/%5Cpeer\"",
+          "status": "passed",
+          "title": "rejects an invalid scoped metadata path \"a/%5Cpeer\"",
+          "duration": 0.09770000000003165,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "rejects an invalid scoped metadata path \"a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/file\"",
+          "status": "passed",
+          "title": "rejects an invalid scoped metadata path \"a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/file\"",
+          "duration": 0.15039999999999054,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "rejects an invalid scoped metadata path \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"",
+          "status": "passed",
+          "title": "rejects an invalid scoped metadata path \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"",
+          "duration": 0.12019999999995434,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "accepts bounded decoded Unicode names, preserves duplicate ordinals and enforces the batch bound",
+          "status": "passed",
+          "title": "accepts bounded decoded Unicode names, preserves duplicate ordinals and enforces the batch bound",
+          "duration": 3.8141999999999143,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1797000801516,
+      "endTime": 1797000801524.8142,
+      "status": "passed",
+      "message": "",
+      "name": "packages/file-core/src/sync-metadata-paths.test.ts"
+    }
+  ]
+}
