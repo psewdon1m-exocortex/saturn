@@ -48,6 +48,48 @@ describe("SFTP idle connection recovery", () => {
       expect(() => client.emit("error", new Error("socket cleanup error"))).not.toThrow();
     } finally { await pool.close(); }
   });
+  it("records the initial ssh2 protocol error once before aborting the lease", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
+    const pool = new SftpConnectionPool(config);
+    try {
+      const lease = await pool.acquire();
+      const client = fixture.clients[0];
+      if (!client) throw new Error("Client missing");
+      const error = Object.assign(new Error("Packet length 262153 exceeds max length of 262144"), {
+        level: "sftp-protocol",
+        stack: "at doFatalSFTPError (/private/ssh2/lib/protocol/SFTP.js:2713:15)",
+      });
+      client.emit("error", error);
+      client.emit("error", new Error("secondary socket error"));
+      expect(lease.disconnected?.aborted).toBe(true);
+      expect(warn).toHaveBeenCalledExactlyOnceWith(JSON.stringify({
+        event: "saturn.sftp.transport_error", name: "Error", level: "sftp-protocol",
+        message: error.message, frame: "protocol/SFTP.js:2713:15",
+      }));
+      await lease.release();
+    } finally {
+      warn.mockRestore();
+      await pool.close();
+    }
+  });
+  it("does not log server-controlled text, credentials or remote paths", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
+    const pool = new SftpConnectionPool(config);
+    try {
+      const lease = await pool.acquire();
+      const error = Object.assign(new Error("private path /data/file and token"), {
+        code: "ECONNRESET", level: "client-socket",
+      });
+      fixture.clients[0]?.emit("error", error);
+      expect(warn).toHaveBeenCalledExactlyOnceWith(JSON.stringify({
+        event: "saturn.sftp.transport_error", name: "Error", level: "client-socket", code: "ECONNRESET",
+      }));
+      await lease.release();
+    } finally {
+      warn.mockRestore();
+      await pool.close();
+    }
+  });
   it("interrupts metadata RPC immediately on channel loss without a callback",async()=>{
     const pool=new SftpConnectionPool(config);
     try {

@@ -28,6 +28,25 @@ const channelDisconnects = new WeakMap<SFTPWrapper,AbortSignal>();
 const reusableStatusErrors = new WeakSet<Error>();
 const REUSABLE_STATUS_CODES = new Set([1, 2, 3, 4, 8]);
 
+// ssh2 may include a remote path, address or server-controlled text in an error.
+// Keep the original protocol diagnosis without sending arbitrary text to logs.
+function logTransportError(error: Error, sftp: SFTPWrapper): void {
+  const { code, level } = error as Error & { code?: unknown; level?: unknown };
+  const safeMessage = /^(?:Packet length \d{1,10} exceeds max length of \d{1,10}|Bad packet length(?:: \d{1,10})?|Invalid packet length|Invalid MAC|Invalid HMAC|Malformed DATA packet|Received more data than requested|No response from server)$/;
+  const frame = error.stack?.match(/[/\\]ssh2[/\\]lib[/\\]((?:protocol[/\\])?[a-zA-Z]+\.js:\d+:\d+)/)?.[1];
+  // Diagnostic only. ssh2 does not expose the negotiated read limit in its public API.
+  const limit = (sftp as SFTPWrapper & { _maxReadLen?: number })._maxReadLen;
+  console.warn(JSON.stringify({
+    event: "saturn.sftp.transport_error",
+    name: error instanceof RangeError ? "RangeError" : error instanceof TypeError ? "TypeError" : "Error",
+    level: typeof level === "string" && ["sftp-protocol", "protocol", "client-socket", "client-timeout", "handshake"].includes(level) ? level : undefined,
+    code: typeof code === "string" && /^(?:ECONNRESET|ECONNABORTED|ETIMEDOUT|EPIPE|ERR_OUT_OF_RANGE|ERR_BUFFER_OUT_OF_BOUNDS|ERR_INVALID_ARG_TYPE)$/.test(code) ? code : undefined,
+    message: safeMessage.test(error.message) ? error.message : undefined,
+    frame,
+    maxReadLen: Number.isSafeInteger(limit) ? limit : undefined,
+  }));
+}
+
 export function canReuseSftpLeaseAfterError(error: unknown, lease: SftpLease): boolean {
   return error instanceof Error && reusableStatusErrors.has(error) && lease.disconnected?.aborted !== true;
 }
@@ -153,7 +172,10 @@ export class SftpConnectionPool {
     const connection: PooledConnection = { client, sftp, healthy: true, closed: false, disconnect: new AbortController() };
     channelDisconnects.set(sftp,connection.disconnect.signal);
     const disconnected = () => { connection.healthy = false; connection.disconnect.abort(); };
-    client.on("error", disconnected);
+    client.on("error", (error: Error) => {
+      if (connection.healthy) logTransportError(error, sftp);
+      disconnected();
+    });
     client.on("end", disconnected);
     client.on("close", () => { disconnected(); connection.closed = true; });
     sftp.on("close", disconnected);

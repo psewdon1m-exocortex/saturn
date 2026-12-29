@@ -17,6 +17,10 @@ import type {
   StorageWriteOptions,
 } from "./types.js";
 
+// ssh2 caps incoming SFTP packets at 256 KiB, including the DATA header.
+// An advertised 256 KiB payload would exceed that cap by nine bytes.
+const SFTP_READ_BLOCK_BYTES = 128 * 1024;
+
 interface SftpStatFsResult {
   readonly f_bsize: number;
   readonly f_frsize: number;
@@ -119,7 +123,7 @@ export class SftpStorageAdapter implements StorageAdapter {
     const end = options.length === undefined ? undefined : offset + options.length - 1;
     const stream = lease.sftp.createReadStream(this.#remote(storagePath), {
       start: offset,
-      highWaterMark: 256 * 1024,
+      highWaterMark: SFTP_READ_BLOCK_BYTES,
       ...(end === undefined ? {} : { end }),
     });
     const proof = createStorageClosureProof();
@@ -285,7 +289,7 @@ export class SftpStorageAdapter implements StorageAdapter {
 
   async copy(source: string, destination: string): Promise<void> {
     await this.#operation(async (lease) => {
-      const reader = lease.sftp.createReadStream(this.#remote(source), { highWaterMark: 256 * 1024 });
+      const reader = lease.sftp.createReadStream(this.#remote(source), { highWaterMark: SFTP_READ_BLOCK_BYTES });
       const writer = lease.sftp.createWriteStream(this.#remote(destination), { flags: "wx", mode: 0o600 });
       let timer: NodeJS.Timeout | undefined;
       let rejectIdle: (error: Error) => void = () => undefined;

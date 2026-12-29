@@ -19,14 +19,17 @@ const config = { host: 'fixture.invalid', port: 22, username: 'saturn', root: '/
 const totalBytes = 2 * 1024 * 1024;
 let opened: (Readable & { storageClosed?: Promise<void> }) | undefined;
 let stall = false;
+let largestRead = 0;
 let holdClose = false, closeAcknowledgements: CloseCallback[] = [];
 beforeEach(() => {
+  largestRead = 0;
   stall = false; holdClose = false; closeAcknowledgements = []; opened = undefined; fixture.release.mockClear(); fixture.disconnected = new AbortController();
   vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
   fixture.remote = {
     open: (_path: string, _flags: string, _mode: number, callback: (error: Error | undefined, handle?: Buffer) => void) => queueMicrotask(() => callback(undefined, Buffer.from('owned-handle'))),
     read: (_handle: Buffer, buffer: Buffer, offset: number, length: number, position: number, callback: (error: undefined, bytes: number) => void) => {
       if (stall) return;
+      largestRead = Math.max(largestRead, length);
       const count = Math.min(length, totalBytes - position);
       for (let index = 0; index < count; index++) buffer[offset + index] = (position + index) % 251;
       queueMicrotask(() => callback(undefined, count));
@@ -38,6 +41,15 @@ beforeEach(() => {
 afterEach(async () => { opened?.destroy(); for (const callback of closeAcknowledgements.splice(0)) callback(); await tick(); await tick(); vi.useRealTimers(); });
 
 describe('candidate08 SFTP read timeout versus progressing slow recipient', () => {
+  it('bounds each ssh2 READ even when the peer advertises a full 256 KiB payload', async () => {
+    opened = await new SftpStorageAdapter(config).openRead('owned');
+    let bytes = 0;
+    for await (const chunk of opened as AsyncIterable<Buffer>) bytes += chunk.length;
+    await opened.storageClosed;
+    expect(bytes).toBe(totalBytes);
+    expect(largestRead).toBe(128 * 1024);
+    expect(fixture.release).toHaveBeenCalledExactlyOnceWith(false);
+  });
   it.each([[1000, 65536], [1000, 8192], [30000, 512]])('timeout%i preserves every byte while recipient reads %i bytes every100ms', async (timeout, amount) => {
     opened = await new SftpStorageAdapter({ ...config, operationTimeoutMs: timeout }).openRead('owned');
     let streamError: Error | undefined;
