@@ -1,6 +1,6 @@
 {
   "schema": "saturn.release-qualification.v2",
-  "at": "2026-12-30T17:35:19.483Z",
+  "at": "2026-12-30T17:55:23.383Z",
   "version": "0.2.25",
   "runtimeBaseline": "f17f7ef31e9a8a4aa4402b76fbc2c16764aa5340",
   "ordinaryCasesAtReview": 2209,
@@ -463,8 +463,8 @@
     },
     {
       "path": "apps/api/ops/sync-lifecycle.mts",
-      "bytes": 43540,
-      "sha256": "c5e32f7874fefb928043e46bac023023f990da7d0a290e45405110405bb95f53"
+      "bytes": 43654,
+      "sha256": "24482ab3d3f28ca5051ec66b8e2307fd82dfa0bccdd15ec89c7fb8dde8aa12ba"
     },
     {
       "path": "apps/api/package.json",
@@ -10243,8 +10243,8 @@
   ],
   "evidence": {
     "path": ".release/qualification/package8-0.2.25-evidence.json",
-    "bytes": 265078,
-    "sha256": "78c691c3180b99fb46597a64df122fd161f72e3a62d83eba77554e57355ab11e"
+    "bytes": 265169,
+    "sha256": "08007a64405f0b3750c59c9726c7d33986f25712f5547256f61b95aa9c4729ca"
   },
   "cases": [
     {

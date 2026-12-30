@@ -313,8 +313,9 @@ async function main():Promise<unknown>{
       };
       // Checkpoint only a complete window. A retry still compares the live
       // catalog, custody and physical fingerprint of every entry.
-      for(let offset=0; !stored.initialization_done && offset<entries.length; offset+=256){
-        const window=entries.slice(offset,offset+256);
+      for(let offset=0; !stored.initialization_done && offset<entries.length;){
+        // Preserve the original first durable checkpoint for crash recovery.
+        const window=entries.slice(offset,offset===0 ? 1 : offset+256);
         const verified:Awaited<ReturnType<typeof verify>>[]=[];
         for(let start=0; start<window.length; start+=4){
           const checks=await Promise.allSettled(window.slice(start,start+4).map(verify));
@@ -330,6 +331,7 @@ async function main():Promise<unknown>{
             ON CONFLICT(plan_id,node_id) DO UPDATE SET fingerprint=EXCLUDED.fingerprint,evidence=EXCLUDED.evidence,verified_at=now()`;
           await sql<Record<string, unknown>[]>`UPDATE sync_migration_plans SET verified_nodes=(SELECT count(*) FROM sync_migration_progress WHERE plan_id=${plan.id}),last_node_id=${requireDefined(window.at(-1)).id},updated_at=now() WHERE id=${plan.id}`;
         });
+        offset+=window.length;
       }
       const verifiedPlan=await db.withSql(sql=>sql<Record<string, unknown>[]>`UPDATE sync_migration_plans SET state='VERIFIED',updated_at=now() WHERE id=${plan.id} AND verified_nodes=node_count RETURNING id`);
       if(verifiedPlan.length!==1)throw new Error('incomplete_verification');
