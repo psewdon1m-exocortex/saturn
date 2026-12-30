@@ -1,6 +1,6 @@
 {
   "schema": "saturn.reviewed-qualification-evidence.v1",
-  "at": "2026-12-30T17:27:16.236Z",
+  "at": "2026-12-30T17:35:19.483Z",
   "scope": "Saturn 0.2.25 packages the offline lifecycle command and separates guarded runtime credentials from migration credentials. Prior scoped evidence applies to unchanged runtime inputs only. The candidate requires fresh CI and signed image verification.",
   "ordinaryReference": {
     "source": "04590eb46432b8eb5357ca215c776e74db1e25e2",
@@ -515,7 +515,11 @@
       "sourceFiles": [
         {
           "path": "apps/api/ops/sync-lifecycle.mts",
-          "sha256": "f4103d38707e4ee1f7a9b3aa2fef9355f61971999f7309e615dec528ee3260e0"
+          "sha256": "c5e32f7874fefb928043e46bac023023f990da7d0a290e45405110405bb95f53"
+        },
+        {
+          "path": "apps/api/tsconfig.json",
+          "sha256": "37e325efd5863a1939ad599567a4418e5fae6e741dcebef56ae66493d62143fe"
         },
         {
           "path": "apps/api/tsup.config.ts",
@@ -532,9 +536,13 @@
         {
           "path": "scripts/sync-lifecycle.mts",
           "sha256": "37bcab8f5bb4d4f05b1d5cf3c4e43580fd74f84a95af42b0249be1d165b54dba"
+        },
+        {
+          "path": "scripts/verify-stage-13.mjs",
+          "sha256": "0ef8eea064a50f7846b3f35fe67c5528dc2d7d33d5c872f10c8a6b4c8b71c95b"
         }
       ],
-      "review": "The offline plan retains the same collision and depth rules. The adoption verifier waits for all readers of each window and commits only verified entries. The ordinary application and storage paths are unchanged. Only the API and worker may load an optional guarded runtime environment. The migration service retains its own credentials."
+      "review": "The offline plan retains the same collision and depth rules. The adoption verifier waits for all readers of each window and commits only verified entries. The ordinary application and storage paths are unchanged. Only the API and worker may load an optional guarded runtime environment. The migration service retains its own credentials. CI includes the operator CLI in the API TypeScript project and allows the full lint pass a larger heap."
     }
   ],
   "runtimeProofs": [

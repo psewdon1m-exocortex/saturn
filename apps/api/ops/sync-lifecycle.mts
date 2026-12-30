@@ -89,7 +89,7 @@ async function main():Promise<unknown>{
       if(!artifact)throw new Error('reviewed_plan_required');
       const file=path.resolve(artifact),bytes=await protectedFile(file,65536),plan=recordJson(bytes.toString('utf8'));
       if(plan.schema!=='saturn.offline-folder-revalidation-plan.v1'||record(plan.binding).root_id!==config.rootId||plan.backendIdentity!==manifest.backend.identity)throw new Error('plan_changed');
-      const script=fileURLToPath(new URL('./revalidate-guarded-folders.mts',import.meta.url));
+      const script=fileURLToPath(new URL('../../../scripts/revalidate-guarded-folders.mts',import.meta.url));
       await new Promise<void>((resolve,reject)=>{
         const child=spawn(process.execPath,[...process.execArgv,script,file,sha(bytes)],{windowsHide:true,stdio:'inherit'});
         child.once('error',reject);child.once('exit',code=>code===0?resolve():reject(new Error('repair_unresolved')));

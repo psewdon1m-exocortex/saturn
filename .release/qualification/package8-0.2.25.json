@@ -1,6 +1,6 @@
 {
   "schema": "saturn.release-qualification.v2",
-  "at": "2026-12-30T17:27:16.236Z",
+  "at": "2026-12-30T17:35:19.483Z",
   "version": "0.2.25",
   "runtimeBaseline": "f17f7ef31e9a8a4aa4402b76fbc2c16764aa5340",
   "ordinaryCasesAtReview": 2209,
@@ -463,8 +463,8 @@
     },
     {
       "path": "apps/api/ops/sync-lifecycle.mts",
-      "bytes": 43525,
-      "sha256": "f4103d38707e4ee1f7a9b3aa2fef9355f61971999f7309e615dec528ee3260e0"
+      "bytes": 43540,
+      "sha256": "c5e32f7874fefb928043e46bac023023f990da7d0a290e45405110405bb95f53"
     },
     {
       "path": "apps/api/package.json",
@@ -1778,8 +1778,8 @@
     },
     {
       "path": "apps/api/tsconfig.json",
-      "bytes": 213,
-      "sha256": "99eaca27add8291e207091fd0e085ecf5bf58983b21655ec3af8de049fbdcabe"
+      "bytes": 229,
+      "sha256": "37e325efd5863a1939ad599567a4418e5fae6e741dcebef56ae66493d62143fe"
     },
     {
       "path": "apps/api/tsup.config.ts",
@@ -6568,8 +6568,8 @@
     },
     {
       "path": "scripts/verify-stage-13.mjs",
-      "bytes": 59000,
-      "sha256": "e4bb40c23c15d0b3835d3524d81b17a042956989d0aa3a1fa6cee1b955427e03"
+      "bytes": 59057,
+      "sha256": "0ef8eea064a50f7846b3f35fe67c5528dc2d7d33d5c872f10c8a6b4c8b71c95b"
     },
     {
       "path": "scripts/verify-stage-15.mts",
@@ -10243,8 +10243,8 @@
   ],
   "evidence": {
     "path": ".release/qualification/package8-0.2.25-evidence.json",
-    "bytes": 264665,
-    "sha256": "73de0fdb7abe1cf949fb8562fe2a9fab7604c65fcef918ac7b2b70a019a798f6"
+    "bytes": 265078,
+    "sha256": "78c691c3180b99fb46597a64df122fd161f72e3a62d83eba77554e57355ab11e"
   },
   "cases": [
     {

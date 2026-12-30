@@ -61,7 +61,8 @@ function run(command, args, environment = process.env, allowFailure = false, inp
     if (command === docker) return owner.run(args, environment, allowFailure, input);
     if (owner.pending || Date.now() - owner.started >= owner.budgets.wallClockMs) { owner.pending = true; owner.persist(); throw new Error("Stage13 wall-clock budget exhausted; admission closed"); }
     const qualityOperation = args[0] === pnpm;
-    const result = runCommand(command, args, { root: stageRoot, cwd: root, env: { ...environment, NODE_OPTIONS: `--max-old-space-size=${qualityOperation ? 2048 : 512}` }, input, encoding: "utf8", timeout: Math.min(qualityOperation ? 2_700_000 : owner.budgets.operationMs, owner.budgets.wallClockMs - (Date.now() - owner.started)) });
+    const heapMb = qualityOperation ? (args[1] === "lint" ? 3072 : 2048) : 512;
+    const result = runCommand(command, args, { root: stageRoot, cwd: root, env: { ...environment, NODE_OPTIONS: `--max-old-space-size=${heapMb}` }, input, encoding: "utf8", timeout: Math.min(qualityOperation ? 2_700_000 : owner.budgets.operationMs, owner.budgets.wallClockMs - (Date.now() - owner.started)) });
     const evidence = path.join(stageRoot, "commands", String(owner.commands.length).padStart(5, "0"));
     recordOutput(evidence, result);
     owner.commands.push({ executable: command, argv: args, exitCode: result.status, signal: result.signal ?? null, supervisorEvidence: result.evidence, actor: result.actor, stdout: `${evidence}.stdout`, stderr: `${evidence}.stderr` });
