@@ -176,6 +176,10 @@ services:
 
   worker:
     <<: *vault-environment
+    env_file:
+      - ${VAULT_RUNTIME_ENV_FILE:-./infra/production/.env.production}
+      - path: ${SATURN_GUARDED_ENV_FILE:-/etc/vault/guarded/runtime.env}
+        required: false
     image: ${VAULT_APP_IMAGE:?set VAULT_APP_IMAGE to an immutable digest}
     command: ["node", "/app/worker/dist/main.js"]
     volumes:
@@ -204,6 +208,10 @@ services:
 
   api:
     <<: *vault-environment
+    env_file:
+      - ${VAULT_RUNTIME_ENV_FILE:-./infra/production/.env.production}
+      - path: ${SATURN_GUARDED_ENV_FILE:-/etc/vault/guarded/runtime.env}
+        required: false
     image: ${VAULT_APP_IMAGE:?set VAULT_APP_IMAGE to an immutable digest}
     command: ["node", "/app/api/dist/main.js"]
     ports:

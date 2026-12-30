@@ -1,7 +1,7 @@
 import { defineConfig } from "tsup";
 
 export default defineConfig({
-  entry: ["src/main.ts"],
+  entry: { main: "src/main.ts", "sync-lifecycle": "ops/sync-lifecycle.mts" },
   format: ["esm"],
   target: "node24",
   platform: "node",
