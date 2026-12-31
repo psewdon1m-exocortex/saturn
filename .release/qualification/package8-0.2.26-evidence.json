@@ -1,7 +1,7 @@
 {
   "schema": "saturn.reviewed-qualification-evidence.v1",
-  "at": "2026-12-31T17:51:02.932Z",
-  "scope": "Saturn 0.2.26 verified job recovery and bounded publication probes. Fresh execution for changed runtime inputs. Historical conditional evidence is not an ordinary test run.",
+  "at": "2026-12-31T18:11:13.740Z",
+  "scope": "Saturn 0.2.26 verified job recovery and bounded publication probes and exclusive SFTP write synchronization. Fresh execution for changed runtime inputs. Historical conditional evidence is not an ordinary test run.",
   "ordinaryReference": {
     "source": "04590eb46432b8eb5357ca215c776e74db1e25e2",
     "workflow": 48016534753,
@@ -497,7 +497,7 @@
         },
         {
           "path": "packages/storage/src/sftp-storage.adapter.ts",
-          "sha256": "10dbd87d5314cb2081962265944a5f2ee2ddb1fcac9e7fc664b5468459901e03"
+          "sha256": "e4de51976012f2433955428224cee7659a4f65509db3f3ee91a3b267c8492443"
         },
         {
           "path": "packages/storage/src/storage-read-closure.ts",
@@ -506,9 +506,25 @@
         {
           "path": "pnpm-lock.yaml",
           "sha256": "ca55c1167258b5acdff17ddaf3650a6aacdafa159b2a94cd4710eeb46b6f57a1"
+        },
+        {
+          "path": "packages/storage/src/runtime-storage.manager.ts",
+          "sha256": "09b02080b851427b57de92a34f89ea7fd29ab3cc89b612765ad6b9a0676bbcac"
+        },
+        {
+          "path": "packages/storage/src/types.ts",
+          "sha256": "36c1a8b5517872f553ed5306ba615390f144b4dbf80236188b8ccc8bee521656"
+        },
+        {
+          "path": "packages/storage/src/runtime-storage-guard.test.ts",
+          "sha256": "96a346ba046b2db67d8adfbb2a37d5803bdc7b5ecfee2e82dd16d216279d6f8a"
+        },
+        {
+          "path": "packages/storage/src/sftp-small-create.test.ts",
+          "sha256": "1243e1c36f8d7e77cf173bdf98a787c358f71e9a8b4aa2a49076ce7577b18ea6"
         }
       ],
-      "review": "The SFTP adapter caps source reads for verification, downloads and copies at 128 KiB while retaining the remote close proof, cancellation and failure handling. There is no change to the protocol, storage layout, retry semantics, checksum policy or authorization. The pool logs only selected protocol details before retiring the connection. Historical functional assertions remain scoped to their prior executions. The current artifact must pass the PostgreSQL and SFTP release suites."
+      "review": "The SFTP adapter caps source reads for verification, downloads and copies at 128 KiB while retaining the remote close proof, cancellation and failure handling. There is no change to the protocol, storage layout, retry semantics, checksum policy or authorization. The pool logs only selected protocol details before retiring the connection. Historical functional assertions remain scoped to their prior executions. The current artifact must pass the PostgreSQL and SFTP release suites. Re-executed for 0.2.26 including direct fsync on a bounded exclusive CREATE, acknowledgement failures, independent verification and routing."
     },
     {
       "id": "guarded-deployment-025",
@@ -545,6 +561,72 @@
       "review": "The offline plan retains the same collision and depth rules and commits the first node independently to retain the established crash-recovery boundary. The adoption verifier waits for all readers of each window and commits only verified entries. The ordinary application and storage paths are unchanged. Only the API and worker may load an optional guarded runtime environment. The migration service retains its own credentials. CI includes the operator CLI in the API TypeScript project and allows the full lint pass a larger heap. The only package manifest delta for 0.2.26 is the release version. Guarded deployment entry points have not changed."
     },
     {
+      "id": "sealed-sftp-026",
+      "review": "Create a 1 to 262144 byte private file with wx and mode 0600, fsync its original descriptor and check CLOSE before the existing independent physical verification. No fallback on failure. Prior 128 KiB read and copy handling is retained.",
+      "sourceFiles": [
+        {
+          "path": "packages/config/src/storage-config.ts",
+          "sha256": "d78496d1cd78e9a54a1511437d5692f959b100da1c828902c8784155dcac32d5"
+        },
+        {
+          "path": "packages/storage/package.json",
+          "sha256": "09677f6fa39bdac314ed38f1ceddbf5876b9eb3df64783be0fa1a77d396688ac"
+        },
+        {
+          "path": "packages/storage/src/paths.ts",
+          "sha256": "8eb5260d6b701dbbb848bf6c1c7c6d325abda21535e17964e2b087cd7833a345"
+        },
+        {
+          "path": "packages/storage/src/sftp-pool.test.ts",
+          "sha256": "0577b5c9dea901b7836356c4c2e4f2f3a93036eab88b3befc6f88e03dfca5119"
+        },
+        {
+          "path": "packages/storage/src/sftp-pool.ts",
+          "sha256": "5c32c2dd346ed717936bbc55ba220da20c84502e8bdfadda109e6fee83c46f6f"
+        },
+        {
+          "path": "packages/storage/src/sftp-read-progress-n01.test.ts",
+          "sha256": "5cdfd500ff0d2b6ac7b2dfa70c17150c14476c48b8eb43a79e48b82682d2bf4a"
+        },
+        {
+          "path": "packages/storage/src/sftp-status-reuse.test.ts",
+          "sha256": "3453b7f156c17416bfbf4326604dfdbb2e92108557182ea1c1b05a266e631024"
+        },
+        {
+          "path": "packages/storage/src/sftp-storage.adapter.test.ts",
+          "sha256": "482301a27a9be8d7dda195c8df6a0de80f07acdda1fe31ec9d998fc09b986446"
+        },
+        {
+          "path": "packages/storage/src/sftp-storage.adapter.ts",
+          "sha256": "e4de51976012f2433955428224cee7659a4f65509db3f3ee91a3b267c8492443"
+        },
+        {
+          "path": "packages/storage/src/storage-read-closure.ts",
+          "sha256": "fc2f81a943f84bf6f1819d04838ae6de67ffdf06eb90c1809a6a4b309a2feec1"
+        },
+        {
+          "path": "pnpm-lock.yaml",
+          "sha256": "ca55c1167258b5acdff17ddaf3650a6aacdafa159b2a94cd4710eeb46b6f57a1"
+        },
+        {
+          "path": "packages/storage/src/runtime-storage.manager.ts",
+          "sha256": "09b02080b851427b57de92a34f89ea7fd29ab3cc89b612765ad6b9a0676bbcac"
+        },
+        {
+          "path": "packages/storage/src/types.ts",
+          "sha256": "36c1a8b5517872f553ed5306ba615390f144b4dbf80236188b8ccc8bee521656"
+        },
+        {
+          "path": "packages/storage/src/runtime-storage-guard.test.ts",
+          "sha256": "96a346ba046b2db67d8adfbb2a37d5803bdc7b5ecfee2e82dd16d216279d6f8a"
+        },
+        {
+          "path": "packages/storage/src/sftp-small-create.test.ts",
+          "sha256": "1243e1c36f8d7e77cf173bdf98a787c358f71e9a8b4aa2a49076ce7577b18ea6"
+        }
+      ]
+    },
+    {
       "id": "verified-job-026",
       "review": "Scope covers verified job recovery, migration reversal and retention, singleton publication and bounded disjoint checks. No changes to the conditional assertion identities, device authorization, writer roles, or deployment hooks.",
       "sourceFiles": [
@@ -570,7 +652,7 @@
         },
         {
           "path": "packages/storage/src/durable-backend-executor.ts",
-          "sha256": "8237b36cf9f89fdcf9d2611088da61be2455985efcf2dbc1495b7aeae53f70b4"
+          "sha256": "3b906d7b8d2015e80187efd879cf8bb299902c977ff6a7b080da9b6e382ccfea"
         },
         {
           "path": "apps/api/src/small-file-backend-publication-group.integration.test.ts",
@@ -2040,10 +2122,10 @@
     },
     {
       "schema": "saturn.runtime-scope-execution.v1",
-      "id": "sftp-transport-024",
-      "sourceRevision": "6699104be3623a8c730cce8c46a5e9fadf68fdad",
-      "startedAt": "2026-12-29T15:10:31.616Z",
-      "finishedAt": "2026-12-29T15:10:32.267Z",
+      "id": "sealed-sftp-026",
+      "sourceRevision": "5818c1e9bea2d9bbaa8f8a63ee3247890bfe126d",
+      "startedAt": "2026-12-31T18:11:02.122Z",
+      "finishedAt": "2026-12-31T18:11:04.364Z",
       "actualExit": 0,
       "joined": true,
       "executedSourceInputs": [
@@ -2081,7 +2163,7 @@
         },
         {
           "path": "packages/storage/src/sftp-storage.adapter.ts",
-          "sha256": "10dbd87d5314cb2081962265944a5f2ee2ddb1fcac9e7fc664b5468459901e03"
+          "sha256": "e4de51976012f2433955428224cee7659a4f65509db3f3ee91a3b267c8492443"
         },
         {
           "path": "packages/storage/src/storage-read-closure.ts",
@@ -2090,13 +2172,33 @@
         {
           "path": "pnpm-lock.yaml",
           "sha256": "ca55c1167258b5acdff17ddaf3650a6aacdafa159b2a94cd4710eeb46b6f57a1"
+        },
+        {
+          "path": "packages/storage/src/runtime-storage.manager.ts",
+          "sha256": "09b02080b851427b57de92a34f89ea7fd29ab3cc89b612765ad6b9a0676bbcac"
+        },
+        {
+          "path": "packages/storage/src/types.ts",
+          "sha256": "36c1a8b5517872f553ed5306ba615390f144b4dbf80236188b8ccc8bee521656"
+        },
+        {
+          "path": "packages/storage/src/runtime-storage-guard.test.ts",
+          "sha256": "96a346ba046b2db67d8adfbb2a37d5803bdc7b5ecfee2e82dd16d216279d6f8a"
+        },
+        {
+          "path": "packages/storage/src/sftp-small-create.test.ts",
+          "sha256": "1243e1c36f8d7e77cf173bdf98a787c358f71e9a8b4aa2a49076ce7577b18ea6"
         }
       ],
       "reports": [
         {
-          "path": ".release/qualification/saturn-0.2.24/sftp-runtime.json",
-          "sha256": "5bcc5054e8adb0b99c61589de417da1cc9012493742d686b25fc039f17c41946",
+          "path": ".release/qualification/saturn-0.2.26/sftp-runtime.json",
+          "sha256": "43692fb7f60b37a09a6adc555049bdcc62e79a3cb853f35ec18659305af8f3d1",
           "assertions": [
+            "delegates sealed creates once and preserves exclusive creation on ordinary storage",
+            "installs a one-way guard and calls it before activation writes or adapter construction",
+            "checks a rollback before copying a credential or creating a rollback profile",
+            "does not let unchanged profile UUID/revision bypass validation of changed configuration",
             "SFTP idle connection recovery keeps the original RPC alive for its 1000 ms budget without extending that deadline",
             "SFTP idle connection recovery keeps the original RPC alive for its 60000 ms budget without extending that deadline",
             "SFTP idle connection recovery keeps the original RPC alive for its 120000 ms budget without extending that deadline",
@@ -2126,6 +2228,12 @@
             "candidate08 SFTP read timeout versus progressing slow recipient propagates destroy under backpressure and retains lease until CLOSE acknowledgement",
             "candidate08 SFTP read timeout versus progressing slow recipient propagates signal under backpressure and retains lease until CLOSE acknowledgement",
             "preserves a slow buffered tail after CLOSE with multiple high-water marks",
+            "syncs a complete bounded CREATE before closing its only writable handle",
+            "never retries or accepts failed open",
+            "never retries or accepts failed write",
+            "never retries or accepts failed fsync",
+            "never retries or accepts failed close",
+            "rejects unbounded or empty bytes before opening a handle",
             "SFTP RPC status keeps a healthy transport ten expected absent probes reuse one connection without replaying an RPC",
             "SFTP RPC status keeps a healthy transport propagates valid callback status 1 without closing or retrying the channel",
             "SFTP RPC status keeps a healthy transport propagates valid callback status 2 without closing or retrying the channel",
@@ -2155,14 +2263,14 @@
           ]
         }
       ],
-      "scope": "Four SFTP suites verify the client error boundary, packet size, physical close, interrupted streams and lease reuse. Report paths are normalized to repository-relative paths."
+      "scope": "Re-executed all four SFTP 0.2.24 suites plus sealed file and current runtime delegation tests. Paths normalized relative to the repository."
     },
     {
       "schema": "saturn.runtime-scope-execution.v1",
       "id": "verified-job-026",
-      "sourceRevision": "e99daeec5cb28661147a845198b4ce010c38fc66",
-      "startedAt": "2026-12-31T17:46:28.480Z",
-      "finishedAt": "2026-12-31T17:47:10.769Z",
+      "sourceRevision": "5818c1e9bea2d9bbaa8f8a63ee3247890bfe126d",
+      "startedAt": "2026-12-31T18:10:21.299Z",
+      "finishedAt": "2026-12-31T18:11:01.791Z",
       "actualExit": 0,
       "joined": true,
       "executedSourceInputs": [
@@ -2188,7 +2296,7 @@
         },
         {
           "path": "packages/storage/src/durable-backend-executor.ts",
-          "sha256": "8237b36cf9f89fdcf9d2611088da61be2455985efcf2dbc1495b7aeae53f70b4"
+          "sha256": "3b906d7b8d2015e80187efd879cf8bb299902c977ff6a7b080da9b6e382ccfea"
         },
         {
           "path": "apps/api/src/small-file-backend-publication-group.integration.test.ts",
@@ -2222,7 +2330,7 @@
       "reports": [
         {
           "path": ".release/qualification/saturn-0.2.26/verified-job.json",
-          "sha256": "d8c09150996429d57f42d2a1af7c1638e1056d30ad30b58b13b6c07de15b0203",
+          "sha256": "0fe130ce68074bb0805f0841521dbfb6fbb0c95cdf7e4346d2134adb0bd93234",
           "assertions": [
             "keeps exact group membership and fences every path before a single immutable completion",
             "recovers lost submit and completion acknowledgements with one durable task and exact raw results",

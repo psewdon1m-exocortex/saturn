@@ -1,9 +1,9 @@
 {
   "schema": "saturn.release-qualification.v2",
-  "at": "2026-12-31T17:51:02.932Z",
+  "at": "2026-12-31T18:11:13.740Z",
   "version": "0.2.26",
   "runtimeBaseline": "f17f7ef31e9a8a4aa4402b76fbc2c16764aa5340",
-  "ordinaryCasesAtReview": 2213,
+  "ordinaryCasesAtReview": 2220,
   "pendingAtReview": 102,
   "sourceFiles": [
     {
@@ -347,9 +347,14 @@
       "sha256": "5bcc5054e8adb0b99c61589de417da1cc9012493742d686b25fc039f17c41946"
     },
     {
+      "path": ".release/qualification/saturn-0.2.26/sftp-runtime.json",
+      "bytes": 32680,
+      "sha256": "43692fb7f60b37a09a6adc555049bdcc62e79a3cb853f35ec18659305af8f3d1"
+    },
+    {
       "path": ".release/qualification/saturn-0.2.26/verified-job.json",
-      "bytes": 9569,
-      "sha256": "d8c09150996429d57f42d2a1af7c1638e1056d30ad30b58b13b6c07de15b0203"
+      "bytes": 9604,
+      "sha256": "0fe130ce68074bb0805f0841521dbfb6fbb0c95cdf7e4346d2134adb0bd93234"
     },
     {
       "path": ".release/qualification/servitor-0.2.19/controllers-execution.json",
@@ -5793,8 +5798,8 @@
     },
     {
       "path": "packages/storage/src/durable-backend-executor.ts",
-      "bytes": 53191,
-      "sha256": "8237b36cf9f89fdcf9d2611088da61be2455985efcf2dbc1495b7aeae53f70b4"
+      "bytes": 53315,
+      "sha256": "3b906d7b8d2015e80187efd879cf8bb299902c977ff6a7b080da9b6e382ccfea"
     },
     {
       "path": "packages/storage/src/durable-backend-payload.test.ts",
@@ -5883,8 +5888,8 @@
     },
     {
       "path": "packages/storage/src/runtime-storage-guard.test.ts",
-      "bytes": 3484,
-      "sha256": "eaf721543f474db00048abaa74c702af7f812e71210541a6ae0ec93bb035aec3"
+      "bytes": 4519,
+      "sha256": "96a346ba046b2db67d8adfbb2a37d5803bdc7b5ecfee2e82dd16d216279d6f8a"
     },
     {
       "path": "packages/storage/src/runtime-storage.manager.test.ts",
@@ -5893,8 +5898,8 @@
     },
     {
       "path": "packages/storage/src/runtime-storage.manager.ts",
-      "bytes": 17868,
-      "sha256": "7de7e7308b56141a775cac0b715a7c1aaba0a64427eb7f16fb810bcea2d74546"
+      "bytes": 18204,
+      "sha256": "09b02080b851427b57de92a34f89ea7fd29ab3cc89b612765ad6b9a0676bbcac"
     },
     {
       "path": "packages/storage/src/sftp-pool.test.ts",
@@ -5912,6 +5917,11 @@
       "sha256": "5cdfd500ff0d2b6ac7b2dfa70c17150c14476c48b8eb43a79e48b82682d2bf4a"
     },
     {
+      "path": "packages/storage/src/sftp-small-create.test.ts",
+      "bytes": 3677,
+      "sha256": "1243e1c36f8d7e77cf173bdf98a787c358f71e9a8b4aa2a49076ce7577b18ea6"
+    },
+    {
       "path": "packages/storage/src/sftp-status-reuse.test.ts",
       "bytes": 4010,
       "sha256": "3453b7f156c17416bfbf4326604dfdbb2e92108557182ea1c1b05a266e631024"
@@ -5923,8 +5933,8 @@
     },
     {
       "path": "packages/storage/src/sftp-storage.adapter.ts",
-      "bytes": 17280,
-      "sha256": "10dbd87d5314cb2081962265944a5f2ee2ddb1fcac9e7fc664b5468459901e03"
+      "bytes": 18256,
+      "sha256": "e4de51976012f2433955428224cee7659a4f65509db3f3ee91a3b267c8492443"
     },
     {
       "path": "packages/storage/src/storage-read-closure-wire.test.ts",
@@ -5953,8 +5963,8 @@
     },
     {
       "path": "packages/storage/src/types.ts",
-      "bytes": 3810,
-      "sha256": "e3e024ed6c1b9210d5ebd308d0f0a2cca858675b11c400fa9478d8245911390e"
+      "bytes": 3983,
+      "sha256": "36c1a8b5517872f553ed5306ba615390f144b4dbf80236188b8ccc8bee521656"
     },
     {
       "path": "packages/storage/tsconfig.json",
@@ -9526,7 +9536,7 @@
     {
       "path": "packages/storage/src/durable-backend-executor.ts",
       "baselineSha256": "d8fcc9ee411b9beb276375535c0f427af1fc5a9c66b3f141642f9cd2ccbd7230",
-      "currentSha256": "8237b36cf9f89fdcf9d2611088da61be2455985efcf2dbc1495b7aeae53f70b4"
+      "currentSha256": "3b906d7b8d2015e80187efd879cf8bb299902c977ff6a7b080da9b6e382ccfea"
     },
     {
       "path": "packages/storage/src/ensure-directory.ts",
@@ -9576,7 +9586,7 @@
     {
       "path": "packages/storage/src/runtime-storage.manager.ts",
       "baselineSha256": "7de7e7308b56141a775cac0b715a7c1aaba0a64427eb7f16fb810bcea2d74546",
-      "currentSha256": "7de7e7308b56141a775cac0b715a7c1aaba0a64427eb7f16fb810bcea2d74546"
+      "currentSha256": "09b02080b851427b57de92a34f89ea7fd29ab3cc89b612765ad6b9a0676bbcac"
     },
     {
       "path": "packages/storage/src/sftp-pool.ts",
@@ -9586,7 +9596,7 @@
     {
       "path": "packages/storage/src/sftp-storage.adapter.ts",
       "baselineSha256": "94391f9cb0bc16e2650e3e81eace37944d443ad729d56ee5bfb77122fc52763c",
-      "currentSha256": "10dbd87d5314cb2081962265944a5f2ee2ddb1fcac9e7fc664b5468459901e03"
+      "currentSha256": "e4de51976012f2433955428224cee7659a4f65509db3f3ee91a3b267c8492443"
     },
     {
       "path": "packages/storage/src/storage-read-closure.ts",
@@ -9606,7 +9616,7 @@
     {
       "path": "packages/storage/src/types.ts",
       "baselineSha256": "e3e024ed6c1b9210d5ebd308d0f0a2cca858675b11c400fa9478d8245911390e",
-      "currentSha256": "e3e024ed6c1b9210d5ebd308d0f0a2cca858675b11c400fa9478d8245911390e"
+      "currentSha256": "36c1a8b5517872f553ed5306ba615390f144b4dbf80236188b8ccc8bee521656"
     },
     {
       "path": "packages/sync/src/device.service.ts",
@@ -10270,17 +10280,17 @@
       "currentSha256": "5c32c2dd346ed717936bbc55ba220da20c84502e8bdfadda109e6fee83c46f6f",
       "review": "The first transport error is logged before abort without exposing paths, arbitrary messages or credentials. Tests verify disconnection, deduplication and redaction.",
       "proofs": [
-        "sftp-transport-024"
+        "sealed-sftp-026"
       ]
     },
     {
       "path": "packages/storage/src/sftp-storage.adapter.ts",
-      "baselineSha256": "94391f9cb0bc16e2650e3e81eace37944d443ad729d56ee5bfb77122fc52763c",
-      "currentSha256": "10dbd87d5314cb2081962265944a5f2ee2ddb1fcac9e7fc664b5468459901e03",
-      "review": "SFTP reads and copy sources use 128 KiB blocks to leave room for the DATA header. Tests verify the underlying request size, byte count, close acknowledgement and progress.",
+      "review": "Create a 1 to 262144 byte private file with wx and mode 0600, fsync its original descriptor and check CLOSE before the existing independent physical verification. No fallback on failure. Prior 128 KiB read and copy handling is retained.",
       "proofs": [
-        "sftp-transport-024"
-      ]
+        "sealed-sftp-026"
+      ],
+      "baselineSha256": "94391f9cb0bc16e2650e3e81eace37944d443ad729d56ee5bfb77122fc52763c",
+      "currentSha256": "e4de51976012f2433955428224cee7659a4f65509db3f3ee91a3b267c8492443"
     },
     {
       "path": "packages/database/migrations/0133_verified_job_resume.down.sql",
@@ -10330,17 +10340,35 @@
     {
       "path": "packages/storage/src/durable-backend-executor.ts",
       "baselineSha256": "d8fcc9ee411b9beb276375535c0f427af1fc5a9c66b3f141642f9cd2ccbd7230",
-      "currentSha256": "8237b36cf9f89fdcf9d2611088da61be2455985efcf2dbc1495b7aeae53f70b4",
-      "review": "Bound independent metadata checks by spare physical slots and preserve serialization of mutations. The test observes the parallel probes before publication.",
+      "currentSha256": "3b906d7b8d2015e80187efd879cf8bb299902c977ff6a7b080da9b6e382ccfea",
+      "review": "Bound independent metadata checks by spare physical slots and preserve serialization of mutations. The test observes the parallel probes before publication. A verified private CREATE may synchronize through the original exclusive descriptor. Independent readback remains mandatory.",
       "proofs": [
         "verified-job-026"
       ]
+    },
+    {
+      "path": "packages/storage/src/runtime-storage.manager.ts",
+      "review": "Refresh the guarded storage profile before delegating a bounded exclusive write. An unsupported backend continues through its ordinary exclusive write. Failures never trigger a second write.",
+      "proofs": [
+        "sealed-sftp-026"
+      ],
+      "baselineSha256": "7de7e7308b56141a775cac0b715a7c1aaba0a64427eb7f16fb810bcea2d74546",
+      "currentSha256": "09b02080b851427b57de92a34f89ea7fd29ab3cc89b612765ad6b9a0676bbcac"
+    },
+    {
+      "path": "packages/storage/src/types.ts",
+      "review": "The new capability is optional and only exposes the bounded exclusive byte write. It cannot authorize a receipt or waive the independent physical verification.",
+      "proofs": [
+        "sealed-sftp-026"
+      ],
+      "baselineSha256": "e3e024ed6c1b9210d5ebd308d0f0a2cca858675b11c400fa9478d8245911390e",
+      "currentSha256": "36c1a8b5517872f553ed5306ba615390f144b4dbf80236188b8ccc8bee521656"
     }
   ],
   "evidence": {
     "path": ".release/qualification/package8-0.2.26-evidence.json",
-    "bytes": 273018,
-    "sha256": "b646c1b9833e602fad35168e35deb2de5cba9da68b2457f5aa2ff18e6d051648"
+    "bytes": 278177,
+    "sha256": "e3a0121899695430a9efcbfd0f6941eb83c64ba9bbaebea6052da6a9199a10ba"
   },
   "cases": [
     {

@@ -24,7 +24,7 @@
     "updated": 0,
     "didUpdate": false
   },
-  "startTime": 1798739188480,
+  "startTime": 1798740621299,
   "success": true,
   "testResults": [
     {
@@ -34,7 +34,7 @@
           "fullName": "keeps exact group membership and fences every path before a single immutable completion",
           "status": "passed",
           "title": "keeps exact group membership and fences every path before a single immutable completion",
-          "duration": 1523.4377000000002,
+          "duration": 1465.3345,
           "failureMessages": [],
           "meta": {},
           "tags": []
@@ -44,7 +44,7 @@
           "fullName": "recovers lost submit and completion acknowledgements with one durable task and exact raw results",
           "status": "passed",
           "title": "recovers lost submit and completion acknowledgements with one durable task and exact raw results",
-          "duration": 1469.2327999999998,
+          "duration": 1447.6965,
           "failureMessages": [],
           "meta": {},
           "tags": []
@@ -54,7 +54,7 @@
           "fullName": "borrows idle physical slots for preflight and joins all probes before acting",
           "status": "passed",
           "title": "borrows idle physical slots for preflight and joins all probes before acting",
-          "duration": 1467.3946,
+          "duration": 1506.3516,
           "failureMessages": [],
           "meta": {},
           "tags": []
@@ -64,7 +64,7 @@
           "fullName": "retains the entire unknown group after a partial raw effect and never blindly repeats it",
           "status": "passed",
           "title": "retains the entire unknown group after a partial raw effect and never blindly repeats it",
-          "duration": 1497.4442,
+          "duration": 1449.5791999999992,
           "failureMessages": [],
           "meta": {},
           "tags": []
@@ -74,7 +74,7 @@
           "fullName": "executes groups within four physical worker slots and checks every destination before its first mutation",
           "status": "passed",
           "title": "executes groups within four physical worker slots and checks every destination before its first mutation",
-          "duration": 1577.535100000001,
+          "duration": 1527.0298000000003,
           "failureMessages": [],
           "meta": {},
           "tags": []
@@ -84,7 +84,7 @@
           "fullName": "refuses the new effect on an older database before inserting a task",
           "status": "passed",
           "title": "refuses the new effect on an older database before inserting a task",
-          "duration": 1468.8521,
+          "duration": 1498.3639999999996,
           "failureMessages": [],
           "meta": {},
           "tags": []
@@ -94,7 +94,7 @@
           "fullName": "rechecks the storage generation between individual raw operations and retains a partial group",
           "status": "passed",
           "title": "rechecks the storage generation between individual raw operations and retains a partial group",
-          "duration": 1467.4393,
+          "duration": 1412.8405000000002,
           "failureMessages": [],
           "meta": {},
           "tags": []
@@ -104,7 +104,7 @@
           "fullName": "does not let a group overtake older ordinary work on any of its source or destination paths",
           "status": "passed",
           "title": "does not let a group overtake older ordinary work on any of its source or destination paths",
-          "duration": 1493.2307,
+          "duration": 1375.3077000000012,
           "failureMessages": [],
           "meta": {},
           "tags": []
@@ -114,7 +114,7 @@
           "fullName": "rejects malformed or overlapping group plans and preserves unknown originals",
           "status": "passed",
           "title": "rejects malformed or overlapping group plans and preserves unknown originals",
-          "duration": 1503.7176,
+          "duration": 1413.2402000000002,
           "failureMessages": [],
           "meta": {},
           "tags": []
@@ -124,14 +124,14 @@
           "fullName": "restores the exact predecessor and refuses installation while an owner is running",
           "status": "passed",
           "title": "restores the exact predecessor and refuses installation while an owner is running",
-          "duration": 1384.1635999999999,
+          "duration": 1404.910899999999,
           "failureMessages": [],
           "meta": {},
           "tags": []
         }
       ],
-      "startTime": 1798739189308,
-      "endTime": 1798739204161.1636,
+      "startTime": 1798740622077,
+      "endTime": 1798740636578.911,
       "status": "passed",
       "message": "",
       "name": "apps/api/src/small-file-backend-publication-group.integration.test.ts"
@@ -143,7 +143,7 @@
           "fullName": "keeps progressing sibling jobs in separate complete publication sets",
           "status": "passed",
           "title": "keeps progressing sibling jobs in separate complete publication sets",
-          "duration": 3300.6013000000003,
+          "duration": 3156.9188000000004,
           "failureMessages": [],
           "meta": {},
           "tags": []
@@ -153,7 +153,7 @@
           "fullName": "pipelines private materialization while the first publication waits, with one receipt per original",
           "status": "passed",
           "title": "pipelines private materialization while the first publication waits, with one receipt per original",
-          "duration": 2398.4801,
+          "duration": 2135.0986,
           "failureMessages": [],
           "meta": {},
           "tags": []
@@ -163,7 +163,7 @@
           "fullName": "recovers a lost durable write response with a new job reader and no repeated physical writes",
           "status": "passed",
           "title": "recovers a lost durable write response with a new job reader and no repeated physical writes",
-          "duration": 2486.3866000000007,
+          "duration": 2437.3802000000005,
           "failureMessages": [],
           "meta": {},
           "tags": []
@@ -173,7 +173,7 @@
           "fullName": "retains individual committed receipts when the first set commit response is lost",
           "status": "passed",
           "title": "retains individual committed receipts when the first set commit response is lost",
-          "duration": 2380.8243,
+          "duration": 2134.1385,
           "failureMessages": [],
           "meta": {},
           "tags": []
@@ -183,7 +183,7 @@
           "fullName": "keeps an uncertain rename as a root barrier and retains all original records",
           "status": "passed",
           "title": "keeps an uncertain rename as a root barrier and retains all original records",
-          "duration": 2191.3762000000006,
+          "duration": 2086.2178999999996,
           "failureMessages": [],
           "meta": {},
           "tags": []
@@ -193,14 +193,14 @@
           "fullName": "never turns an acceptance/status result or a cloned handle into a materialization permit",
           "status": "passed",
           "title": "never turns an acceptance/status result or a cloned handle into a materialization permit",
-          "duration": 1874.7867000000006,
+          "duration": 1779.7608,
           "failureMessages": [],
           "meta": {},
           "tags": []
         }
       ],
-      "startTime": 1798739204555,
-      "endTime": 1798739219187.7866,
+      "startTime": 1798740636964,
+      "endTime": 1798740650693.7607,
       "status": "passed",
       "message": "",
       "name": "apps/api/src/small-file-job-pipeline.integration.test.ts"
@@ -212,14 +212,14 @@
           "fullName": "resumes the exact original claim only when its full private bytes remain and no rename was accepted",
           "status": "passed",
           "title": "resumes the exact original claim only when its full private bytes remain and no rename was accepted",
-          "duration": 2400.1077,
+          "duration": 2248.4723,
           "failureMessages": [],
           "meta": {},
           "tags": []
         }
       ],
-      "startTime": 1798739228369,
-      "endTime": 1798739230769.1077,
+      "startTime": 1798740659543,
+      "endTime": 1798740661791.4724,
       "status": "passed",
       "message": "",
       "name": "apps/api/src/unstarted-upload-resume.integration.test.ts"
@@ -231,7 +231,7 @@
           "fullName": "verified job member, resume",
           "status": "passed",
           "title": "verified job member, resume",
-          "duration": 2912.0803,
+          "duration": 2859.1918,
           "failureMessages": [],
           "meta": {},
           "tags": []
@@ -241,7 +241,7 @@
           "fullName": "verified job member, accepted",
           "status": "passed",
           "title": "verified job member, accepted",
-          "duration": 2676.0019,
+          "duration": 2585.6578999999997,
           "failureMessages": [],
           "meta": {},
           "tags": []
@@ -251,14 +251,14 @@
           "fullName": "verified job member, tail",
           "status": "passed",
           "title": "verified job member, tail",
-          "duration": 2809.4496,
+          "duration": 2656.8334999999997,
           "failureMessages": [],
           "meta": {},
           "tags": []
         }
       ],
-      "startTime": 1798739219595,
-      "endTime": 1798739227993.4497,
+      "startTime": 1798740651073,
+      "endTime": 1798740659174.8335,
       "status": "passed",
       "message": "",
       "name": "apps/api/src/verified-job-resume.integration.test.ts"
