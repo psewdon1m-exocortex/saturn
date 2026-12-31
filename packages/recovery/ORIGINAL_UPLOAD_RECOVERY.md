@@ -32,6 +32,14 @@ The supported transitions are:
    real rename through the normal durable backend executor, then call the
    coordinator's normal commit. Resumption itself is not publication.
 
+Migration 0133 also covers one remaining private CREATE in a Windows execution
+job. The device and root must match the immutable job and each other member
+must already have a published receipt. The verified-write receipt is checked
+against the original digest, length and the prefix of the independently read
+temporary file. Any accepted rename or rename-group for the file disallows
+resumption, including a rejected or unknown backend effect. Use a build with
+the corresponding reader and retain the evidence after publication.
+
 Recovery plans bind the exact SQL preimage, fresh physical evidence and live
 fence evidence. Apply each plan atomically through the privileged operator
 connection. Keep both failed and successful evidence; retry only according to

@@ -12,7 +12,7 @@ interface Snapshot {
   expected_clock: Record<string, unknown>; backend_generation: string; backend_identity: string;
   stopped_receipt: Record<string, unknown>; device_token_hash: string; upload_claim_token: string;
   upload_execution: { nodeId: string; versionId: string; bindingVersion: string; targetPath: string; tempPath: string };
-  upload_intent: { sha256: string; sizeBytes: string }; write_id: string; rename_count: number;
+  upload_intent: { sha256: string; sizeBytes: string }; write_id: string; rename_count: number; verified: boolean; prefix: string | null;
 }
 
 /** Explicit offline operator continuation, never an age/lease based takeover. The
@@ -33,12 +33,16 @@ export async function resumeUnstartedCatalogUpload(database: Database,
           FROM operation_journal x WHERE x.sync_root_id=j.sync_root_id AND x.sync_result IS NULL) pending_sha256,
         jsonb_build_object('epoch',cl.epoch,'binding',cl.binding_version,'seq',cl.published_seq::text,'state',cl.namespace_state) expected_clock,
         b.backend_identity,b.generation backend_generation,b.stopped_receipt,d.token_hash device_token_hash,
-        j.upload_last_transfer->>'token' write_id,
+        j.upload_last_transfer->>'token' write_id, t.payload->>'schema'='saturn.backend-write-verified-once.v1' verified,
+        t.result->>'prefixBase64' prefix,
         (SELECT count(*)::int FROM sync_backend_tasks t WHERE t.backend_identity=b.backend_identity
-          AND t.command='rename' AND t.payload=jsonb_build_object('source',j.upload_execution->>'tempPath','destination',j.upload_execution->>'targetPath')) rename_count
+          AND ((t.command='rename' AND (t.payload->>'source'=j.upload_execution->>'tempPath' OR t.payload->>'destination'=j.upload_execution->>'targetPath'))
+            OR (t.command='rename-group' AND EXISTS(SELECT 1 FROM jsonb_array_elements(t.payload->'members') m
+              WHERE m->>'operationId'=j.id::text OR m->>'source'=j.upload_execution->>'tempPath' OR m->>'destination'=j.upload_execution->>'targetPath')))) rename_count
       FROM operation_journal j JOIN upload_sessions u ON u.id=j.id JOIN sync_root_clock cl ON cl.root_id=j.sync_root_id
         JOIN catalog_guard_roots g ON g.root_id=j.sync_root_id JOIN sync_backend_executor b ON b.backend_identity=g.backend_identity
         JOIN devices d ON d.id=(j.upload_intent->>'deviceId')::uuid
+      JOIN sync_backend_tasks t ON t.id=(j.upload_last_transfer->>'token')::uuid
       WHERE j.id=${input.operationId}::uuid AND j.sync_result IS NULL`);
     if (!row || row.root_id !== input.rootId || row.backend_identity !== input.backendIdentity || row.backend_generation !== input.generation
       || row.upload_execution.nodeId !== input.nodeId || row.upload_execution.versionId !== input.versionId
@@ -49,14 +53,15 @@ export async function resumeUnstartedCatalogUpload(database: Database,
     const before = await storage.stat(row.upload_execution.tempPath);
     if (before.type !== 'file' || String(before.size) !== input.sizeBytes || await storage.exists(row.upload_execution.targetPath))
       throw Error('physical_recovery_proof_invalid');
-    const hash = createHash('sha256'); let bytes = 0n;
+    const hash = createHash('sha256'); let bytes = 0n; const prefix = Buffer.alloc(Math.min(Number(input.sizeBytes), 512));
     for await (const value of await storage.openRead(row.upload_execution.tempPath)) {
       const chunk: unknown = value;
       if (!(chunk instanceof Uint8Array)) throw Error('physical_recovery_proof_invalid');
+      if (bytes < BigInt(prefix.length)) prefix.set(chunk.subarray(0, prefix.length - Number(bytes)), Number(bytes));
       bytes += BigInt(chunk.length); if (bytes > BigInt(input.sizeBytes)) throw Error('physical_recovery_proof_invalid'); hash.update(chunk);
     }
     const after = await storage.stat(row.upload_execution.tempPath);
-    if (bytes.toString() !== input.sizeBytes || hash.digest('hex') !== input.sha256 || after.type !== 'file'
+    if ((row.verified && row.prefix !== prefix.toString('base64')) || bytes.toString() !== input.sizeBytes || hash.digest('hex') !== input.sha256 || after.type !== 'file'
       || after.size !== before.size || after.modifiedAt.getTime() !== before.modifiedAt.getTime()
       || await storage.exists(row.upload_execution.targetPath)) throw Error('physical_recovery_proof_invalid');
     const second = await fence.assertFenced();

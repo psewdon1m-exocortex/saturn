@@ -224,7 +224,7 @@ export class CatalogUploadTransferExecutor {
     this.#ready=this.#ready.filter(entry=>{if(group.length<first.window&&this.#samePublicationGroup(first,entry)){group.push(entry);return false;}return true;});
     if(group.length){
       void this.#admit(first.prepared,async()=>{
-        if(group.length===1)first.resolve(await this.#publish(first.prepared,first.proof,first.mime,first.transfer));
+        if(group.length===1)first.resolve(await this.#publish(first.prepared,first.proof,first.mime,first.transfer,true));
         else await this.#publishGroup(group);
       }).catch((error:unknown)=>{for(const entry of group)entry.reject(error);});
     }
@@ -331,9 +331,14 @@ export class CatalogUploadTransferExecutor {
       else try{e.resolve(await this.#publicationFailure(requiredValue(claimed[n]),proof,result.reason));}catch(error){e.reject(error);}
     }
   }
-  async #publish(current:PreparedCatalogUpload,proof:CatalogFolderAuthority,mime:string,transfer?:CatalogUploadTransfer):Promise<PreparedCatalogUpload>{
+  async #publish(current:PreparedCatalogUpload,proof:CatalogFolderAuthority,mime:string,transfer?:CatalogUploadTransfer,tail=false):Promise<PreparedCatalogUpload>{
       if(current.status.result)return current;
       if(current.execution.archivePath!==null){const directory=current.execution.archivePath.slice(0,current.execution.archivePath.lastIndexOf("/"));await ensureStorageDirectory(this.storage,directory);}
+      // A one-member job tail needs the same durable preflight as a full job.
+      // Select the backend path before claiming. The worker checks absence in its
+      // own slot, so a second metadata admission cannot time out after the claim.
+      const sealedTail = tail && current.execution.before === null && this.database.isExecutionJobMember(current)
+        && this.storage.renameGroupOnce && await this.storage.supportsRenameGroupOnce?.();
       const claimToken=randomUUID();
       try{current=await this.database.verifyAndClaim(current,proof,mime,claimToken,transfer);}catch(error){
         const accepted=await this.database.status(current,proof).catch(()=>undefined);
@@ -346,6 +351,10 @@ export class CatalogUploadTransferExecutor {
       // From this durable claim onward every failed response remains UNKNOWN unless original
       // committed receipt proves success. No path rollback, deletion, fresh key or current-resource guess.
       try{
+        if(sealedTail){
+          await this.#renameGroupOnce(claimToken,[{operationId:current.status.session.operationId,source:current.execution.tempPath,destination:current.execution.targetPath}]);
+          return await this.database.commit(current,proof,mime);
+        }
         if(current.execution.before===null){
           if(await this.storage.exists(current.execution.targetPath))throw new CatalogUploadError("backend_preimage_mismatch");
         }else{

@@ -48,6 +48,40 @@ export class DurableBackendExecutor implements StorageAdapter {
   #runningTasks = new Set<string>();
   #claimWaiters:{resolve:(task:ClaimedTask|null)=>void;reject:(error:unknown)=>void}[]=[];
   #claimPump:Promise<void>|undefined;
+  // A batch can borrow idle physical capacity only for disjoint read-only
+  // preflight. Mutations remain sequential, including after an ambiguous I/O.
+  #physicalSlots = 0;
+  readonly #physicalWaiters: Array<() => void> = [];
+  async #enterPhysical(): Promise<void> {
+    if (this.#physicalSlots < (this.options.workers ?? 1)) { this.#physicalSlots++; return; }
+    await new Promise<void>(resolve => this.#physicalWaiters.push(resolve));
+  }
+  #leavePhysical(): void {
+    const next = this.#physicalWaiters.shift();
+    if (next) next(); else this.#physicalSlots--;
+  }
+  async #checkDestinations(group: readonly StorageRenameGroupMember[]): Promise<void> {
+    if (!group.length) return;
+    const spare = Math.min(group.length - 1, (this.options.workers ?? 1) - this.#physicalSlots);
+    this.#physicalSlots += spare;
+    let cursor = 0, failed = false;
+    const check = async () => {
+      while (!failed && cursor < group.length) {
+        const member = group[cursor++];
+        if (!member) throw new BackendExecutorError("invalid_input");
+        try {
+          await this.options.groupStorageCheck?.();
+          const start = performance.now(); this.#metrics.metadataCalls++;
+          try { if (await this.raw.exists(member.destination)) throw new BackendExecutorError("backend_preimage_mismatch"); }
+          finally { this.#metrics.metadataElapsedMs += performance.now() - start; }
+        } catch (error) { failed = true; throw error; }
+      }
+    };
+    // Join every initiated read before the first rename or rejection.
+    const checks = [check(), ...Array.from({length:spare}, () => check().finally(() => this.#leavePhysical()))];
+    const result = (await Promise.allSettled(checks)).find(item => item.status === "rejected");
+    if (result?.status === "rejected") throw result.reason;
+  }
   #pendingSubmissions: PendingSubmission[] = [];
   #queuedHints=new Set<string>();
   #nextRemoteObservation=0;
@@ -272,6 +306,7 @@ export class DurableBackendExecutor implements StorageAdapter {
       const task = await this.#nextTask();
       if (!task) return;
       this.#runningTasks.add(task.id);
+      await this.#enterPhysical();
       let effectStarted = false;
       try {
         if (BigInt(task.reservedBytes) > 0n) {
@@ -283,14 +318,7 @@ export class DurableBackendExecutor implements StorageAdapter {
         let result: unknown = null;
         if (!["write", "truncate", "mkdir", "rename", "copy", "delete", "rename-group"].includes(task.command)) throw new BackendExecutorError("invalid_input");
         const group=task.command==='rename-group'?renameGroupMembers(p):[];
-        // This claimed worker already owns a physical slot. Check all targets
-        // before the first mutation; do not acquire additional read slots here.
-        for(const member of group){
-          await this.options.groupStorageCheck?.();
-          const start=performance.now();this.#metrics.metadataCalls++;
-          try{if(await this.raw.exists(member.destination))throw new BackendExecutorError('backend_preimage_mismatch');}
-          finally{this.#metrics.metadataElapsedMs+=performance.now()-start;}
-        }
+        await this.#checkDestinations(group);
         // Verify the sealed payload before declaring that physical I/O began.
         // Legacy inline rows remain readable during an explicitly fenced update.
         const content=task.command==='write'?(p.payloadRef!==undefined
@@ -349,6 +377,7 @@ export class DurableBackendExecutor implements StorageAdapter {
         await this.command(rejected ? "reject" : "unknown", this.identity, { id: task.id, errorCode: rejected ? code : "reconciliation_required" });
         if (!rejected) { this.#failure = new BackendExecutorError("reconciliation_required");this.#work.notify();return; }
       } finally {
+        this.#leavePhysical();
         this.#runningTasks.delete(task.id);
         this.#completions.get(task.id)?.notify();
         this.#work.notify();
