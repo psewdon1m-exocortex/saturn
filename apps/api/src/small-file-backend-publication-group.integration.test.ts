@@ -67,6 +67,25 @@ it('recovers lost submit and completion acknowledgements with one durable task a
   }finally{vi.restoreAllMocks();await reopened.close();await executor.close();await f.close();}
 },60000);
 
+it('borrows idle physical slots for preflight and joins all probes before acting',async()=>{
+  const f=await backendFixture('smallfile-backend-probes',89);
+  const executor=new DurableBackendExecutor(f.raw,f.command,f.backendIdentity,f.generation,0,undefined,{workers:4});
+  try{
+    const items=await staged(f),raw=f.raw.exists.bind(f.raw),rename=vi.spyOn(f.raw,'rename');
+    let active=0, peak=0;
+    vi.spyOn(f.raw,'exists').mockImplementation(async path=>{
+      active++;peak=Math.max(peak,active);
+      try{
+        if(path===fixtureValue(items[1]).destination){await new Promise(resolve=>setTimeout(resolve,5));return true;}
+        await new Promise(resolve=>setTimeout(resolve,25));
+        return await raw(path);
+      }finally{active--;}
+    });
+    await expect(executor.renameGroupOnce(uid(),items)).rejects.toThrow('backend_preimage_mismatch');
+    expect(peak).toBe(4);expect(active).toBe(0);expect(rename).not.toHaveBeenCalled();
+  }finally{vi.restoreAllMocks();await executor.close();await f.close();}
+},60000);
+
 it('retains the entire unknown group after a partial raw effect and never blindly repeats it',async()=>{
   const f=await backendFixture('smallfile-backend-group-partial',89),id=uid();
   const executor=new DurableBackendExecutor(f.raw,f.command,f.backendIdentity,f.generation,0,undefined,{workers:4});

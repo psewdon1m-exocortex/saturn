@@ -178,6 +178,7 @@ export class CatalogUploadDatabaseCoordinator {
     if(!context)throw new CatalogUploadError('authority_invalid');if(context.blocked)throw new CatalogUploadError('reconciliation_required');
   }
   blockExecutionJob(prepared:PreparedCatalogUpload):void{const context=this.#executionJobs.get(prepared);if(context)context.blocked=true;}
+  isExecutionJobMember(prepared:PreparedCatalogUpload):boolean{return this.#executionJobs.has(prepared);}
   sameExecutionJob(a:PreparedCatalogUpload,b:PreparedCatalogUpload):boolean{const job=this.#executionJobs.get(a);return job!==undefined&&job===this.#executionJobs.get(b);}
   async jobPublicationWidth(prepared:PreparedCatalogUpload):Promise<number>{
     const job=this.#executionJobs.get(prepared);return job&&await this.supportsJobPublication()?Math.max(1,job.width):4;
