@@ -1,0 +1,267 @@
+{
+  "numTotalTestSuites": 4,
+  "numPassedTestSuites": 4,
+  "numFailedTestSuites": 0,
+  "numPendingTestSuites": 0,
+  "numTotalTests": 20,
+  "numPassedTests": 20,
+  "numFailedTests": 0,
+  "numPendingTests": 0,
+  "numTodoTests": 0,
+  "snapshot": {
+    "added": 0,
+    "failure": false,
+    "filesAdded": 0,
+    "filesRemoved": 0,
+    "filesRemovedList": [],
+    "filesUnmatched": 0,
+    "filesUpdated": 0,
+    "matched": 0,
+    "total": 0,
+    "unchecked": 0,
+    "uncheckedKeysByFile": [],
+    "unmatched": 0,
+    "updated": 0,
+    "didUpdate": false
+  },
+  "startTime": 1798739188480,
+  "success": true,
+  "testResults": [
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [],
+          "fullName": "keeps exact group membership and fences every path before a single immutable completion",
+          "status": "passed",
+          "title": "keeps exact group membership and fences every path before a single immutable completion",
+          "duration": 1523.4377000000002,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "recovers lost submit and completion acknowledgements with one durable task and exact raw results",
+          "status": "passed",
+          "title": "recovers lost submit and completion acknowledgements with one durable task and exact raw results",
+          "duration": 1469.2327999999998,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "borrows idle physical slots for preflight and joins all probes before acting",
+          "status": "passed",
+          "title": "borrows idle physical slots for preflight and joins all probes before acting",
+          "duration": 1467.3946,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "retains the entire unknown group after a partial raw effect and never blindly repeats it",
+          "status": "passed",
+          "title": "retains the entire unknown group after a partial raw effect and never blindly repeats it",
+          "duration": 1497.4442,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "executes groups within four physical worker slots and checks every destination before its first mutation",
+          "status": "passed",
+          "title": "executes groups within four physical worker slots and checks every destination before its first mutation",
+          "duration": 1577.535100000001,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "refuses the new effect on an older database before inserting a task",
+          "status": "passed",
+          "title": "refuses the new effect on an older database before inserting a task",
+          "duration": 1468.8521,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "rechecks the storage generation between individual raw operations and retains a partial group",
+          "status": "passed",
+          "title": "rechecks the storage generation between individual raw operations and retains a partial group",
+          "duration": 1467.4393,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "does not let a group overtake older ordinary work on any of its source or destination paths",
+          "status": "passed",
+          "title": "does not let a group overtake older ordinary work on any of its source or destination paths",
+          "duration": 1493.2307,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "rejects malformed or overlapping group plans and preserves unknown originals",
+          "status": "passed",
+          "title": "rejects malformed or overlapping group plans and preserves unknown originals",
+          "duration": 1503.7176,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "restores the exact predecessor and refuses installation while an owner is running",
+          "status": "passed",
+          "title": "restores the exact predecessor and refuses installation while an owner is running",
+          "duration": 1384.1635999999999,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1798739189308,
+      "endTime": 1798739204161.1636,
+      "status": "passed",
+      "message": "",
+      "name": "apps/api/src/small-file-backend-publication-group.integration.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [],
+          "fullName": "keeps progressing sibling jobs in separate complete publication sets",
+          "status": "passed",
+          "title": "keeps progressing sibling jobs in separate complete publication sets",
+          "duration": 3300.6013000000003,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "pipelines private materialization while the first publication waits, with one receipt per original",
+          "status": "passed",
+          "title": "pipelines private materialization while the first publication waits, with one receipt per original",
+          "duration": 2398.4801,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "recovers a lost durable write response with a new job reader and no repeated physical writes",
+          "status": "passed",
+          "title": "recovers a lost durable write response with a new job reader and no repeated physical writes",
+          "duration": 2486.3866000000007,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "retains individual committed receipts when the first set commit response is lost",
+          "status": "passed",
+          "title": "retains individual committed receipts when the first set commit response is lost",
+          "duration": 2380.8243,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "keeps an uncertain rename as a root barrier and retains all original records",
+          "status": "passed",
+          "title": "keeps an uncertain rename as a root barrier and retains all original records",
+          "duration": 2191.3762000000006,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "never turns an acceptance/status result or a cloned handle into a materialization permit",
+          "status": "passed",
+          "title": "never turns an acceptance/status result or a cloned handle into a materialization permit",
+          "duration": 1874.7867000000006,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1798739204555,
+      "endTime": 1798739219187.7866,
+      "status": "passed",
+      "message": "",
+      "name": "apps/api/src/small-file-job-pipeline.integration.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [],
+          "fullName": "resumes the exact original claim only when its full private bytes remain and no rename was accepted",
+          "status": "passed",
+          "title": "resumes the exact original claim only when its full private bytes remain and no rename was accepted",
+          "duration": 2400.1077,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1798739228369,
+      "endTime": 1798739230769.1077,
+      "status": "passed",
+      "message": "",
+      "name": "apps/api/src/unstarted-upload-resume.integration.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [],
+          "fullName": "verified job member, resume",
+          "status": "passed",
+          "title": "verified job member, resume",
+          "duration": 2912.0803,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "verified job member, accepted",
+          "status": "passed",
+          "title": "verified job member, accepted",
+          "duration": 2676.0019,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "verified job member, tail",
+          "status": "passed",
+          "title": "verified job member, tail",
+          "duration": 2809.4496,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1798739219595,
+      "endTime": 1798739227993.4497,
+      "status": "passed",
+      "message": "",
+      "name": "apps/api/src/verified-job-resume.integration.test.ts"
+    }
+  ]
+}
