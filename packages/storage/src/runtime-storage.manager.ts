@@ -2,7 +2,7 @@ import fs from "node:fs/promises";
 import { randomUUID } from "node:crypto";
 import { constants as fsConstants } from "node:fs";
 import path from "node:path";
-import type { Readable } from "node:stream";
+import { Readable } from "node:stream";
 import type { StorageVerifyRequest } from "../../contracts/src/storage-verifier.js";
 import { requireSftpStorage, type SaturnConfig } from "@saturn/config";
 import { SftpStorageAdapter } from "./sftp-storage.adapter.js";
@@ -323,6 +323,12 @@ export class RuntimeStorageManager implements StorageAdapter {
   }
   async list(storagePath: string, cursor: string | undefined, limit: number): Promise<StorageListResult> { return (await this.#delegate()).list(storagePath, cursor, limit); }
   async openRead(storagePath: string, options?: StorageReadOptions): Promise<Readable> { return (await this.#delegate()).openRead(storagePath, options); }
+  async writeSmallExclusive(storagePath: string, bytes: Buffer): Promise<number> {
+    const storage = await this.#delegate();
+    return storage.writeSmallExclusive
+      ? storage.writeSmallExclusive(storagePath, bytes)
+      : storage.write(storagePath, Readable.from(bytes), {offset:0, create:true, exclusive:true, truncate:false});
+  }
   async write(storagePath: string, source: Readable, options: StorageWriteOptions): Promise<number> { return (await this.#delegate()).write(storagePath, source, options); }
   async truncate(storagePath: string, size: number): Promise<void> { await (await this.#delegate()).truncate(storagePath, size); }
   async mkdir(storagePath: string): Promise<void> { await (await this.#delegate()).mkdir(storagePath); }

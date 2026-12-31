@@ -68,6 +68,8 @@ export interface StorageAdapter {
   list(storagePath: string, cursor: string | undefined, limit: number): Promise<StorageListResult>;
   openRead(storagePath: string, options?: StorageReadOptions): Promise<StorageReadStream>;
   write(storagePath: string, source: Readable, options: StorageWriteOptions): Promise<number>;
+  /** Exclusive sealed file, offset zero. Caller must perform independent physical readback. */
+  writeSmallExclusive?(storagePath: string, bytes: Buffer): Promise<number>;
   /** Qualified durable executor only: replay the exact transfer task, never the
    * raw filesystem effect. Unsupported adapters must use the ordinary protocol. */
   writeOnce?(taskId: string, storagePath: string, bytes: Buffer, options: StorageWriteOptions): Promise<number>;

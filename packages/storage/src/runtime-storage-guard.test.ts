@@ -15,6 +15,24 @@ async function fixture() {
   const adapter = { close: vi.fn(async () => undefined) } as unknown as StorageAdapter, factory = vi.fn(() => adapter);
   const manager = new RuntimeStorageManager(config, directory, factory); await manager.initialize(); return { directory, config, manager, factory };
 }
+it("delegates sealed creates once and preserves exclusive creation on ordinary storage", async () => {
+  const { manager, factory } = await fixture();
+  const adapter = factory.mock.results[0]?.value as StorageAdapter;
+  const bytes = Buffer.from("verified");
+  const ordinary = vi.fn(async () => bytes.length);
+  adapter.write = ordinary;
+  try {
+    expect(await manager.writeSmallExclusive("first", bytes)).toBe(bytes.length);
+    expect(ordinary).toHaveBeenCalledExactlyOnceWith("first", expect.anything(), { offset:0, create:true, exclusive:true, truncate:false });
+    const fast = vi.fn(async () => bytes.length);
+    adapter.writeSmallExclusive = fast;
+    expect(await manager.writeSmallExclusive("second", bytes)).toBe(bytes.length);
+    expect(fast).toHaveBeenCalledExactlyOnceWith("second",bytes);
+    fast.mockRejectedValueOnce(Error("fsync"));
+    await expect(manager.writeSmallExclusive("third",bytes)).rejects.toThrow("fsync");
+    expect(ordinary).toHaveBeenCalledTimes(1);
+  } finally { await manager.close(); }
+});
 it("installs a one-way guard and calls it before activation writes or adapter construction", async () => {
   const { manager, config, directory, factory } = await fixture(), guard = vi.fn(async () => undefined); await manager.installProfileGuard(guard);
   await expect(manager.installProfileGuard(guard)).rejects.toThrow("already installed"); guard.mockRejectedValue(Error("generation changed"));

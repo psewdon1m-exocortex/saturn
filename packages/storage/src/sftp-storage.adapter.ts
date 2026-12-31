@@ -209,6 +209,29 @@ export class SftpStorageAdapter implements StorageAdapter {
     return bindStorageReadClosure(bounded, proof.closed);
   }
 
+  // A sealed, bounded CREATE can be synchronized before its first CLOSE.
+  // The executor still reopens the name independently for full verification.
+  async writeSmallExclusive(storagePath: string, bytes: Buffer): Promise<number> {
+    if (!Buffer.isBuffer(bytes) || bytes.length < 1 || bytes.length > 262144) throw new Error("Invalid small file");
+    const remote = this.#remote(storagePath);
+    const lease = await this.#pool.acquire();
+    const timeout = this.#storage.operationTimeoutMs;
+    try {
+      const handle = await callSftp<Buffer>(lease.sftp, "open", timeout, remote, "wx", 0o600);
+      try {
+        await callSftp(lease.sftp, "write", timeout, handle, bytes, 0, bytes.length, 0);
+        await this.#syncHandle(lease, handle);
+      } finally {
+        await callSftp(lease.sftp, "close", timeout, handle);
+      }
+    } catch (error) {
+      await lease.release(true);
+      throw error;
+    }
+    await lease.release();
+    return bytes.length;
+  }
+
   async write(storagePath: string, source: Readable, options: StorageWriteOptions): Promise<number> {
     if (!Number.isSafeInteger(options.offset) || options.offset < 0) throw new Error("Write offset is invalid");
     const lease = await this.#pool.acquire();

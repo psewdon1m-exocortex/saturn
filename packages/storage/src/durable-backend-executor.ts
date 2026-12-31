@@ -337,7 +337,9 @@ export class DurableBackendExecutor implements StorageAdapter {
         try{
         switch (task.command) {
           case "write":
-            result=await this.raw.write(target,Readable.from(content),p.options as StorageWriteOptions);
+            result=verified && this.raw.writeSmallExclusive
+              ? await this.raw.writeSmallExclusive(target,content)
+              : await this.raw.write(target,Readable.from(content),p.options as StorageWriteOptions);
             if(verified){
               if(result!==content.length)throw new BackendExecutorError('verification_failed');
               result=await this.#verifyWrittenFile(target,p.payloadRef as BackendPayloadReference);
