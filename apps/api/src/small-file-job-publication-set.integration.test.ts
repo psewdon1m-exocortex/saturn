@@ -28,3 +28,26 @@ it('publishes sixteen verified originals in one SQL set and one sequential renam
     for(const p of result){const chunks:Buffer[]=[];for await(const chunk of fixtureChunks(await f.raw.openRead(p.execution.targetPath)))chunks.push(Buffer.from(chunk));expect(sha(Buffer.concat(chunks))).toBe(sha(bytes));}
   }finally{vi.restoreAllMocks();await f.close();}
 },60000);
+
+it('flushes the last verified job subset after a timed prefix without claiming it twice',async()=>{
+  const f=await activeFixture('job-publication-tail','windows',133);
+  const db=new CatalogUploadDatabaseCoordinator(f.writer,f.issuer,'1073741824',true,true);
+  const files=new FileService(new PostgresFileRepository(f.runtime),f.executor,{catalogBackendIdentity:f.backendIdentity,catalogRootAdmission:f.admission,catalogUploadCoordinator:db});
+  try{
+    const bytes=Buffer.alloc(8192,42);
+    const inputs=Array.from({length:8},(_,i)=>f.uploadInput('split-'+String(i)+'.bin',bytes));
+    const manifest={...f.wireBinding,schema:'saturn.small-file-batch.v1',batch_id:uid(),rules_version:'1',items:inputs.map(input=>({operation_id:input.intent.idempotencyKey,source_generation:'1',source_identity:uid(),parent_id:f.rootId,name:input.intent.name,size_bytes:String(bytes.length),sha256:sha(bytes),expected:{kind:'absent'}}))};
+    const wire=Buffer.from(JSON.stringify({manifest,inputs}));
+    await db.prepareExecutionJob(wire,f.wireBinding,f.proof);
+    const job=await db.prepareExecutionJob(wire,f.wireBinding,f.proof,true);
+    const signal=vi.spyOn(db,'lastVerifiedMember');
+    for(const part of [job.members.slice(0,4),job.members.slice(4)]){
+      const result=await Promise.all(part.map(async item=>(await files.materializeSmallExecutionJob(item,f.proof,bytes)).completion));
+      expect(result.every(p=>p.status.result?.status==='PUBLISHED')).toBe(true);
+    }
+    expect(signal.mock.results.map(r=>r.type==='return'&&r.value)).toEqual([false,false,false,false,false,false,false,true]);
+    const replay=await db.prepareExecutionJob(wire,f.wireBinding,f.proof,true);
+    expect(replay.members.every(p=>p.status.result?.status==='PUBLISHED')).toBe(true);
+    expect(await f.admin.withSql(sql=>sql`SELECT id FROM file_versions`)).toHaveLength(8);
+  }finally{vi.restoreAllMocks();await f.close();}
+},60000);

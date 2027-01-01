@@ -146,3 +146,62 @@ describe("SFTP read lifecycle", () => {
     expect(fixture.release).toHaveBeenCalledExactlyOnceWith(false);
   });
 });
+
+describe("Bounded independent SFTP verification", () => {
+  it("joins two bounded reads, short replies and EOF before publishing the confirmed close", async () => {
+    const content=Buffer.alloc(262144);
+    for(let i=0;i<content.length;i++)content[i]=i%251;
+    const positions:number[]=[];
+    let releaseClose!:()=>void;
+    const close=new Promise<void>(resolve=>{releaseClose=resolve;});
+    vi.mocked(callSftp).mockImplementation(async (_sftp,method,_timeout,...args)=>{
+      if(method==="open"){expect(args[1]).toBe("r");return Buffer.from("reader");}
+      if(method==="close")return close;
+      expect(method).toBe("read");
+      const [,target,start,length,pos]=args;
+      if(!Buffer.isBuffer(target)||typeof start!=="number"||typeof length!=="number"||typeof pos!=="number")throw Error("invalid read");
+      expect(length).toBeLessThanOrEqual(131072);
+      positions.push(pos);
+      await tick();
+      return content.copy(target,start,pos,Math.min(pos+length,pos+61439,content.length));
+    });
+    const reading=new SftpStorageAdapter(config).openRead("sealed",{verificationSize:content.length});
+    await vi.waitFor(()=>expect(vi.mocked(callSftp).mock.calls.at(-1)?.[1]).toBe("close"));
+    expect(positions.slice(0,3)).toEqual([0,131072,262144]);
+    expect(fixture.release).not.toHaveBeenCalled();
+    releaseClose();
+    const stream=await reading;
+    await expect(stream.storageClosed).resolves.toBeUndefined();
+    expect((await collect(stream)).equals(content)).toBe(true);
+    expect(fixture.release).toHaveBeenCalledExactlyOnceWith();
+  });
+  it.each(["truncated","extended","bad count","read","close","abort","disconnect"])("fails closed on %s",async kind=>{
+    const controller=new AbortController();
+    const events:string[]=[];
+    vi.mocked(callSftp).mockImplementation(async (_sftp,method,_timeout,...args)=>{
+      if(method==="open")return Buffer.from("reader");
+      if(method==="close"){
+        events.push("close");
+        if(kind==="close")throw Error("lost CLOSE");
+        return;
+      }
+      if(args[4]===12){
+        await tick();events.push("probe");
+        return kind==="extended"?1:0;
+      }
+      if(kind==="read")throw Error("read failed");
+      if(kind==="abort"){await tick();controller.abort();}
+      if(kind==="disconnect")fixture.disconnect?.abort();
+      return kind==="truncated"?0:kind==="bad count"?13:12;
+    });
+    await expect(new SftpStorageAdapter(config).openRead("sealed",{verificationSize:12,signal:controller.signal})).rejects.toThrow();
+    expect(events).toEqual(["probe","close"]);
+    expect(fixture.release).toHaveBeenCalledExactlyOnceWith(true);
+  });
+  it("rejects invalid verification hints without opening a handle",async()=>{
+    const storage=new SftpStorageAdapter(config);
+    for(const options of [{verificationSize:0},{verificationSize:262145},{verificationSize:1.5},{verificationSize:1,length:1},{verificationSize:4,offset:1}])
+      await expect(storage.openRead("sealed",options)).rejects.toThrow();
+    expect(callSftp).not.toHaveBeenCalled();
+  });
+});

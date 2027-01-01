@@ -196,7 +196,8 @@ export class CatalogUploadTransferExecutor {
       const entry:ReadyPublication={prepared,proof,mime,window,...(transfer?{transfer}:{}),resolve,reject};
       const first=this.#ready.find(e=>this.#samePublicationGroup(e,entry))??entry;
       this.#ready.push(entry);
-      if(this.#ready.filter(e=>this.#samePublicationGroup(first,e)).length>=window)this.#flushPublications(first);
+      const last=window>4&&this.database.lastVerifiedMember(prepared);
+      if(last||this.#ready.filter(e=>this.#samePublicationGroup(first,e)).length>=window)this.#flushPublications(first);
       else {
         // A progressing immutable job has a known finite membership. Its idle
         // tail deadline starts again when another verified original arrives.
