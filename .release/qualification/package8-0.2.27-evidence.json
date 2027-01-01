@@ -1,6 +1,6 @@
 {
   "schema": "saturn.reviewed-qualification-evidence.v1",
-  "at": "2027-01-01T20:37:37.793Z",
+  "at": "2027-01-01T21:10:03.540Z",
   "scope": "Saturn 0.2.27 bounded readback, final verified job tail and sparse snapshot progress. Re-executed all affected runtime proofs. Historical conditional test evidence remains separate from ordinary accounting.",
   "ordinaryReference": {
     "source": "04590eb46432b8eb5357ca215c776e74db1e25e2",
@@ -688,6 +688,10 @@
       "id": "guarded-io-027",
       "review": "Re-executed guarded storage, SQL job and snapshot suites on the current code. No change to migration or role hashes, backend ownership, device identity, journal anchors, cursor expiry or promotion permissions.",
       "sourceFiles": [
+        {
+          "path": "apps/api/src/scale-snapshot.integration.test.ts",
+          "sha256": "c03b2248accc53f37efac67da2a1e68988d714970eaef63fef13d66e16607227"
+        },
         {
           "path": "apps/api/src/small-file-backend-publication-group.integration.test.ts",
           "sha256": "0ed4acd5453f65d93fea6220ede9bea2c0e87dfb4af3a5bfde5ebc075005edae"
@@ -2257,12 +2261,16 @@
     {
       "schema": "saturn.runtime-scope-execution.v1",
       "id": "guarded-io-027",
-      "sourceRevision": "559c51ef284332b097ee727e0ccd4434d6fddfe4",
-      "startedAt": "2027-01-01T20:35:52.560Z",
-      "finishedAt": "2027-01-01T20:37:17.956Z",
+      "sourceRevision": "8fee358cb0cf043d873df707c30e9de598cbc966",
+      "startedAt": "2027-01-01T21:08:20.368Z",
+      "finishedAt": "2027-01-01T21:09:47.031Z",
       "actualExit": 0,
       "joined": true,
       "executedSourceInputs": [
+        {
+          "path": "apps/api/src/scale-snapshot.integration.test.ts",
+          "sha256": "c03b2248accc53f37efac67da2a1e68988d714970eaef63fef13d66e16607227"
+        },
         {
           "path": "apps/api/src/small-file-backend-publication-group.integration.test.ts",
           "sha256": "0ed4acd5453f65d93fea6220ede9bea2c0e87dfb4af3a5bfde5ebc075005edae"
@@ -2395,8 +2403,9 @@
       "reports": [
         {
           "path": ".release/qualification/saturn-0.2.27/guarded-io.json",
-          "sha256": "580c46dbeca7aaba35b9e089ec0270217a4387c2946ebf674ad22f2bebaae08a",
+          "sha256": "b86476e5078e68bf5e412a47ad7e198b9642d03fb18a0f3f9efdf5247218a78c",
           "assertions": [
+            "a checkpoint drains at most 128 empty parents and resumes the remainder; the count supports over one million entries",
             "keeps exact group membership and fences every path before a single immutable completion",
             "recovers lost submit and completion acknowledgements with one durable task and exact raw results",
             "borrows idle physical slots for preflight and joins all probes before acting",
@@ -2498,7 +2507,7 @@
           ]
         }
       ],
-      "scope": "Isolated PostgreSQL 18.1, snapshot, backend recovery and storage checks with explicit source aliases from apps/api/vitest.config.ts. 98 passed. Only absolute test paths normalized. No production access."
+      "scope": "Isolated PostgreSQL 18.1, snapshot, backend recovery and storage checks with explicit source aliases from apps/api/vitest.config.ts. 99 passed. Only absolute test paths normalized. No production access."
     }
   ],
   "cases": {
@@ -4598,8 +4607,12 @@
       "caseStatus": "passed",
       "joined": true,
       "currentInvocationPass": false,
-      "originalReportSha256": "580c46dbeca7aaba35b9e089ec0270217a4387c2946ebf674ad22f2bebaae08a",
+      "originalReportSha256": "b86476e5078e68bf5e412a47ad7e198b9642d03fb18a0f3f9efdf5247218a78c",
       "executedSourceInputs": [
+        {
+          "path": "apps/api/src/scale-snapshot.integration.test.ts",
+          "sha256": "c03b2248accc53f37efac67da2a1e68988d714970eaef63fef13d66e16607227"
+        },
         {
           "path": "apps/api/src/small-file-backend-publication-group.integration.test.ts",
           "sha256": "0ed4acd5453f65d93fea6220ede9bea2c0e87dfb4af3a5bfde5ebc075005edae"
@@ -4729,7 +4742,7 @@
           "sha256": "ca55c1167258b5acdff17ddaf3650a6aacdafa159b2a94cd4710eeb46b6f57a1"
         }
       ],
-      "sourceRevision": "559c51ef284332b097ee727e0ccd4434d6fddfe4",
+      "sourceRevision": "8fee358cb0cf043d873df707c30e9de598cbc966",
       "scope": "Actual isolated PostgreSQL run of the exact snapshot assertion. The ordinary invocation remains pending."
     },
     "6cbbb2c36b82132963ce8cc191335992031fe3cd2dbaeb4a39cd62627aa96902": {
@@ -4877,8 +4890,12 @@
       "caseStatus": "passed",
       "joined": true,
       "currentInvocationPass": false,
-      "originalReportSha256": "580c46dbeca7aaba35b9e089ec0270217a4387c2946ebf674ad22f2bebaae08a",
+      "originalReportSha256": "b86476e5078e68bf5e412a47ad7e198b9642d03fb18a0f3f9efdf5247218a78c",
       "executedSourceInputs": [
+        {
+          "path": "apps/api/src/scale-snapshot.integration.test.ts",
+          "sha256": "c03b2248accc53f37efac67da2a1e68988d714970eaef63fef13d66e16607227"
+        },
         {
           "path": "apps/api/src/small-file-backend-publication-group.integration.test.ts",
           "sha256": "0ed4acd5453f65d93fea6220ede9bea2c0e87dfb4af3a5bfde5ebc075005edae"
@@ -5008,7 +5025,7 @@
           "sha256": "ca55c1167258b5acdff17ddaf3650a6aacdafa159b2a94cd4710eeb46b6f57a1"
         }
       ],
-      "sourceRevision": "559c51ef284332b097ee727e0ccd4434d6fddfe4",
+      "sourceRevision": "8fee358cb0cf043d873df707c30e9de598cbc966",
       "scope": "Actual isolated PostgreSQL run of the exact snapshot assertion. The ordinary invocation remains pending."
     }
   },

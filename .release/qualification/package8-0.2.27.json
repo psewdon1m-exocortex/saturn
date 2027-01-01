@@ -1,6 +1,6 @@
 {
   "schema": "saturn.release-qualification.v2",
-  "at": "2027-01-01T20:37:37.793Z",
+  "at": "2027-01-01T21:10:03.540Z",
   "version": "0.2.27",
   "runtimeBaseline": "f17f7ef31e9a8a4aa4402b76fbc2c16764aa5340",
   "ordinaryCasesAtReview": 2231,
@@ -368,8 +368,8 @@
     },
     {
       "path": ".release/qualification/saturn-0.2.27/guarded-io.json",
-      "bytes": 47636,
-      "sha256": "580c46dbeca7aaba35b9e089ec0270217a4387c2946ebf674ad22f2bebaae08a"
+      "bytes": 48314,
+      "sha256": "b86476e5078e68bf5e412a47ad7e198b9642d03fb18a0f3f9efdf5247218a78c"
     },
     {
       "path": ".release/qualification/servitor-0.2.19/controllers-execution.json",
@@ -1198,8 +1198,8 @@
     },
     {
       "path": "apps/api/src/scale-snapshot.integration.test.ts",
-      "bytes": 2412,
-      "sha256": "c2dfa7a97742a00e9b39b02539975fcd3f65d22621ef72691b9ff3dc88df1377"
+      "bytes": 2768,
+      "sha256": "c03b2248accc53f37efac67da2a1e68988d714970eaef63fef13d66e16607227"
     },
     {
       "path": "apps/api/src/scale-storage.integration.test.ts",
@@ -10391,8 +10391,8 @@
   ],
   "evidence": {
     "path": ".release/qualification/package8-0.2.27-evidence.json",
-    "bytes": 297088,
-    "sha256": "6653ec43904507adb2d58e3c4367fe89c280ccc348ed51e76071e1f7a0f766b4"
+    "bytes": 297928,
+    "sha256": "a616953d00e6a4df2337c38db2448f5a9279456c48fc5484ab088a450d887e02"
   },
   "cases": [
     {
