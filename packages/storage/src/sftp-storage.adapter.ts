@@ -1,6 +1,6 @@
 import path from "node:path";
 import { once } from "node:events";
-import { Transform, type Readable } from "node:stream";
+import { Transform, Readable } from "node:stream";
 import { pipeline } from "node:stream/promises";
 import type { Stats } from "ssh2";
 import { requireSftpStorage, type SaturnConfig, type SftpStorageConfig } from "@saturn/config";
@@ -113,7 +113,57 @@ export class SftpStorageAdapter implements StorageAdapter {
     });
   }
 
+  // Only the independent readback of an already closed, statted private
+  // object uses this path. Join every read, including the one-byte EOF
+  // probe, before closing the handle. No data escapes before CLOSE succeeds.
+  async #readVerification(storagePath: string, size: number, signal?: AbortSignal): Promise<StorageReadStream> {
+    if (!Number.isSafeInteger(size) || size < 1 || size > 262144) throw new Error("Invalid verification size");
+    const remote = this.#remote(storagePath);
+    const data = Buffer.alloc(size);
+    const lease = await this.#pool.acquire(signal);
+    const timeout = this.#storage.operationTimeoutMs;
+    try {
+      signal?.throwIfAborted();
+      const handle = await callSftp<Buffer>(lease.sftp, "open", timeout, remote, "r");
+      try {
+        const read = async (buffer: Buffer, start: number, end: number, eof = false) => {
+          let offset = start;
+          do {
+            signal?.throwIfAborted();
+            const count = await callSftp<number>(lease.sftp, "read", timeout, handle, buffer,
+              eof ? 0 : offset, end - offset, offset);
+            if (eof && count === 0) return;
+            if (eof || !Number.isSafeInteger(count) || count <= 0 || count > end - offset) {
+              throw new Error("SFTP verification length mismatch");
+            }
+            offset += count;
+          } while (offset < end);
+        };
+        const pending: Promise<void>[] = [];
+        for (let offset = 0; offset < size; offset += SFTP_READ_BLOCK_BYTES) {
+          pending.push(read(data, offset, Math.min(offset + SFTP_READ_BLOCK_BYTES, size)));
+        }
+        pending.push(read(Buffer.alloc(1), size, size + 1, true));
+        const failed = (await Promise.allSettled(pending)).find(r => r.status === "rejected");
+        if (failed) throw failed.reason;
+      } finally {
+        await callSftp(lease.sftp, "close", timeout, handle);
+      }
+      signal?.throwIfAborted();
+      lease.disconnected?.throwIfAborted();
+    } catch (error) {
+      await lease.release(true);
+      throw error;
+    }
+    await lease.release();
+    return bindStorageReadClosure(Readable.from([data]), Promise.resolve());
+  }
+
   async openRead(storagePath: string, options: StorageReadOptions = {}): Promise<StorageReadStream> {
+    if (options.verificationSize !== undefined) {
+      if (options.offset !== undefined || options.length !== undefined) throw new Error("Unexpected verification range");
+      return this.#readVerification(storagePath, options.verificationSize, options.signal);
+    }
     const offset = options.offset ?? 0;
     if (!Number.isSafeInteger(offset) || offset < 0) throw new Error("Read offset is invalid");
     if (options.length !== undefined && (!Number.isSafeInteger(options.length) || options.length < 1)) {

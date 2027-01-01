@@ -25,7 +25,10 @@ class LostStageAckDatabase extends Database {
   }
 }
 
-it.skipIf(!fixturePath)("builds one durable guarded namespace cut from bounded base pages plus complete overlay on actual PostgreSQL",async()=>{
+it.skipIf(!fixturePath)("builds one durable guarded namespace cut from bounded base pages plus complete overlay on actual PostgreSQL",async()=>runSnapshot(false),180000);
+it.skipIf(!fixturePath)("resumes sparse and wide parents with complete bounded pages on PostgreSQL",async()=>runSnapshot(true),180000);
+
+async function runSnapshot(sparse:boolean){
   if(!fixturePath)throw new Error("Owned fixture required");
   const fixture=JSON.parse(await fs.readFile(fixturePath,"utf8")) as {containerId:string;runId:string;databaseUrl:string;fixtureDirectory:string};
   const owned=JSON.parse((await exec("docker",["inspect",fixture.containerId],{windowsHide:true})).stdout) as {Id:string;Config:{Labels:Record<string,string>};HostConfig:{NanoCpus:number;Memory:number};State:{Running:boolean}}[];
@@ -47,10 +50,19 @@ it.skipIf(!fixturePath)("builds one durable guarded namespace cut from bounded b
     if(!rootId)throw new Error("Missing canonical root");
     const parent=await legacy.createFolder(rootId,"wide"),journal=new PostgresRootJournal(db),clock=await journal.registerRoot(rootId),namespace=new PostgresCurrentNamespace(db);
     const binding=await namespace.qualifyFixture(rootId,[rootId,parent.id]);
-    // Fixture-only known UNKNOWN catalogue rows: no physical-byte or AVAILABLE claim.
-    await db.withSql(sql=>sql`INSERT INTO resources(id,type,parent_id,name,storage_path,status,metadata_version,sync_availability,size_bytes)
-      SELECT ('ffffffff-ffff-4fff-8fff-'||lpad(to_hex(n),12,'0'))::uuid,'file',${parent.id},'base-'||n::text,'fixture/base-'||n::text,'active',gen_random_uuid(),'UNKNOWN',n
-      FROM generate_series(1,1500) n`);
+    // Fixture-only UNKNOWN catalogue entries. No physical-byte or AVAILABLE claim.
+    if(sparse){
+      await db.withSql(sql=>sql`INSERT INTO resources(id,type,parent_id,name,storage_path,status,metadata_version,sync_availability,size_bytes)
+        SELECT ('ffffffff-ffff-4fff-8fff-'||lpad(to_hex(n),12,'0'))::uuid,'folder',${parent.id},'base-'||n::text,'fixture/base-'||n::text,'active',gen_random_uuid(),'UNKNOWN',0
+        FROM generate_series(1,1500) n`);
+      await db.withSql(sql=>sql`INSERT INTO resources(id,type,parent_id,name,storage_path,status,metadata_version,sync_availability,size_bytes)
+        SELECT gen_random_uuid(),'file',('ffffffff-ffff-4fff-8fff-'||lpad(to_hex(n),12,'0'))::uuid,'in-'||m::text,'fixture/base-'||n::text||'/in-'||m::text,'active',gen_random_uuid(),'UNKNOWN',m
+        FROM generate_series(1,1500) n,generate_series(1,CASE WHEN n%100=0 THEN 150 WHEN n%3=0 THEN 2 ELSE 0 END) m`);
+    }else{
+      await db.withSql(sql=>sql`INSERT INTO resources(id,type,parent_id,name,storage_path,status,metadata_version,sync_availability,size_bytes)
+        SELECT ('ffffffff-ffff-4fff-8fff-'||lpad(to_hex(n),12,'0'))::uuid,'file',${parent.id},'base-'||n::text,'fixture/base-'||n::text,'active',gen_random_uuid(),'UNKNOWN',n
+        FROM generate_series(1,1500) n`);
+    }
     const planParent=await legacy.createFolder(ROOT_RESOURCE_ID,"plan-outside");
     const before=await db.withSql(sql=>sql`SELECT to_jsonb(r) AS row FROM resources r ORDER BY id`),down=await fs.readFile(path.join(cut,"0053_sync_snapshot_stage.down.sql"),"utf8"),up=await fs.readFile(path.join(cut,"0053_sync_snapshot_stage.up.sql"),"utf8");
     await db.transaction(sql=>sql.unsafe(down));await db.transaction(sql=>sql.unsafe(up));expect(await db.withSql(sql=>sql`SELECT to_jsonb(r) AS row FROM resources r ORDER BY id`)).toEqual(before);
@@ -69,6 +81,29 @@ it.skipIf(!fixturePath)("builds one durable guarded namespace cut from bounded b
     const scope={wire:{protocol:"neptune-sync/1" as const,descriptor_schema:"saturn.current-namespace.v1" as const,server_identity:"stage-fixture",root_id:rootId,server_epoch:clock.epoch,policy_version:"stage-policy-v1",binding_version:binding},guard:{rootId,epoch:clock.epoch,bindingVersion:binding,guardRevision}};
     const stage=new PostgresSyncSnapshotStage(rdb,issuer,scope),coordinator=new CatalogFolderDatabaseCoordinator(writer,issuer,[{rootId,epoch:clock.epoch,backendIdentity:"stage-local",namespaceBindingVersion:binding}]);
     const files=new FileService(new PostgresFileRepository(rdb),storage,{catalogBackendIdentity:"stage-local",catalogFolderCoordinator:coordinator}),request=(label:string):CatalogFolderRequest=>({operationId:randomUUID(),idempotencyKey:randomUUID(),rootId,epoch:clock.epoch,bindingVersion:binding,parentId:parent.id,name:label,mode:"ensure"});
+    if(sparse){
+      let current=await stage.start(proof,randomUUID()),steps=0,peak=0;
+      const started=performance.now();
+      while(current.state!=="READY" && steps<50){
+        const before=Number(current.entries);
+        // Reconstruct the reader after each transaction. No in-memory cursor is authoritative.
+        current=await new PostgresSyncSnapshotStage(rdb,issuer,scope).step(current.snapshotId,proof);
+        peak=Math.max(peak,Number(current.entries)-before);
+        steps++;
+      }
+      const seconds=(performance.now()-started)/1000;
+      expect(peak).toBeLessThanOrEqual(500);
+      expect(current.state).toBe("READY");
+      const wanted=await db.withSql(sql=>sql<NamespaceProjectionRow[]>`SELECT id,parent_id,name,type,size_bytes::text,sha256,current_version_id,metadata_version,sync_availability,status FROM resources
+        WHERE id IN (${rootId},${parent.id}) OR storage_path LIKE 'fixture/base-%' ORDER BY id`);
+      const actual=await rdb.withSql(sql=>sql<{document:unknown}[]>`SELECT document FROM sync_snapshot_entries WHERE snapshot_id=${current.snapshotId} ORDER BY node_id`);
+      expect(wanted).toHaveLength(4742);
+      expect(actual.map(r=>r.document)).toEqual(wanted.map(r=>namespaceDescriptor(r,rootId)));
+      await fs.writeFile(path.join(directory,"sparse.json"),JSON.stringify({steps,peak,seconds,entries:wanted.length}));
+      checks.push("1500 parents with empty, two-child and wide subtrees. Restarted after every step. Full descriptor equality.");
+      passed=true;
+      return;
+    }
     const originalSnapshotId=randomUUID();rdb.loseAck=true;
     await reject("lost committed admission ACK",()=>stage.start(proof,originalSnapshotId));
     const originalAdmission=await rdb.withSql(sql=>sql`SELECT absolute_until,start_seq,entry_count,document_bytes FROM sync_snapshot_stage WHERE id=${originalSnapshotId}`);
@@ -146,4 +181,4 @@ it.skipIf(!fixturePath)("builds one durable guarded namespace cut from bounded b
     await storage.close();await writer?.close();await runtime?.close();await db?.close();await fs.writeFile(path.join(directory,"results.json"),JSON.stringify({passed,checks,refusals,scope:"inactive append-only folder-qualified snapshot; no public ACTIVE/CAS/allwriters/native/performance claim"},null,2));
     await admin.withSql(sql=>sql.unsafe(`DROP DATABASE IF EXISTS ${name} WITH (FORCE)`));for(const role of roles)await admin.withSql(sql=>sql.unsafe(`DROP ROLE IF EXISTS ${role}`));await admin.close();
   }
-},180000);
+}

@@ -22,6 +22,8 @@ export interface StorageCapacity {
 }
 
 export interface StorageReadOptions {
+  /** Optional bounded private readback hint. Never limits ordinary reads or replaces a size/hash check. */
+  readonly verificationSize?: number;
   readonly offset?: number;
   readonly length?: number;
   readonly priority?: "foreground" | "scrub";

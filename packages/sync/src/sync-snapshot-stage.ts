@@ -121,28 +121,40 @@ export class PostgresSyncSnapshotStage {
       if(s.state==="READY")return progress(s);
       if(s.state==="BASE") {
         const frontier=await sql<{parent_id:string;depth:number;last_child_id:string|null}[]>`SELECT parent_id,depth,last_child_id FROM sync_snapshot_frontier
-          WHERE snapshot_id=${id} AND NOT complete ORDER BY depth,parent_id LIMIT 16 FOR UPDATE`;
+          WHERE snapshot_id=${id} AND NOT complete ORDER BY depth,parent_id LIMIT 128 FOR UPDATE`;
         if(!frontier.length){s.state="OVERLAY";await sql`UPDATE sync_snapshot_stage SET state='OVERLAY' WHERE id=${id}`;return progress(s);}
         // Distinct first/continued statements keep a generic prepared plan's
         // nullable OR from rescanning an already-consumed wide parent prefix.
-        const perParent=Math.floor(500/frontier.length);
+        // Spend the same 500-document budget over more sparse directories.
+        // Each visited parent gets at least one item plus a single lookahead.
+        // A persisted continuation is evidence of a wide branch, so reserve
+        // more of the remaining page for it without starving new siblings.
+        const weight=(last:string|null)=>last===null?1:12;
+        const total=frontier.reduce((sum,p)=>sum+weight(p.last_child_id),0);
+        const plan=frontier.map(p=>({...p,take:1+Math.floor((500-frontier.length)*weight(p.last_child_id)/total)}));
         const children=await sql<NamespaceProjectionRow[]>`WITH f AS (
-          SELECT * FROM jsonb_to_recordset(${sql.json(frontier)}) p(parent_id uuid,last_child_id uuid,depth integer)
+          SELECT * FROM jsonb_to_recordset(${sql.json(plan)}) p(parent_id uuid,last_child_id uuid,depth integer,take integer)
         ) SELECT r.id,r.parent_id,CASE WHEN octet_length(r.name)<=1020 THEN r.name ELSE '' END AS name,r.type,r.size_bytes::text,
           CASE WHEN octet_length(r.sha256)<=64 THEN r.sha256 WHEN r.sha256 IS NULL THEN NULL ELSE '' END AS sha256,
           r.current_version_id,r.metadata_version,r.sync_availability,r.status
           FROM f CROSS JOIN LATERAL (
-            (SELECT * FROM resources WHERE f.last_child_id IS NULL AND parent_id=f.parent_id AND status='active' ORDER BY id LIMIT ${perParent+1})
+            (SELECT * FROM resources WHERE f.last_child_id IS NULL AND parent_id=f.parent_id AND status='active' ORDER BY id LIMIT (f.take+1))
             UNION ALL
-            (SELECT * FROM resources WHERE f.last_child_id IS NOT NULL AND parent_id=f.parent_id AND status='active' AND id>f.last_child_id ORDER BY id LIMIT ${perParent+1})
+            (SELECT * FROM resources WHERE f.last_child_id IS NOT NULL AND parent_id=f.parent_id AND status='active' AND id>f.last_child_id ORDER BY id LIMIT (f.take+1))
           ) r ORDER BY r.parent_id,r.id`;
         const page:NamespaceProjectionRow[]=[],checkpoints:{parent_id:string;last_child_id:string|null;complete:boolean}[]=[],folders:{parent_id:string;depth:number}[]=[];
-        for(const parent of frontier){
-          const found=children.filter(row=>row.parent_id===parent.parent_id),part=found.slice(0,perParent);
+        const grouped=new Map<string,NamespaceProjectionRow[]>();
+        for(const child of children){
+          if(child.parent_id===null)throw new SyncSnapshotStageError("projection_unqualified");
+          const group=grouped.get(child.parent_id);
+          if(group)group.push(child);else grouped.set(child.parent_id,[child]);
+        }
+        for(const parent of plan){
+          const found=grouped.get(parent.parent_id)??[],part=found.slice(0,parent.take);
           if(part.length&&parent.depth>=128)throw new SyncSnapshotStageError("projection_unqualified");
           page.push(...part);
           folders.push(...part.filter(row=>row.type==='folder').map(row=>({parent_id:row.id,depth:parent.depth+1})));
-          checkpoints.push({parent_id:parent.parent_id,last_child_id:part.at(-1)?.id??parent.last_child_id,complete:found.length<=perParent});
+          checkpoints.push({parent_id:parent.parent_id,last_child_id:part.at(-1)?.id??parent.last_child_id,complete:found.length<=parent.take});
         }
         if(page.length&&(await sql`SELECT root_id FROM sync_root_clock WHERE root_id=ANY(${page.map(row=>row.id)}::uuid[]) AND root_id<>${s.root_id} LIMIT 1`).length)throw new SyncSnapshotStageError("projection_unqualified");
         const descriptors=new Map<string,SyncNodeDescriptor|null>();

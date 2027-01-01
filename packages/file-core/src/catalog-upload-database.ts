@@ -59,7 +59,7 @@ export class CatalogUploadDatabaseCoordinator {
   #jobPublicationAvailable:Promise<boolean>|undefined;
   #jobPipelineAvailable:Promise<boolean>|undefined;
   readonly #initialTransfers=new WeakMap<PreparedCatalogUpload,CatalogUploadTransfer>();
-  readonly #executionJobs=new WeakMap<PreparedCatalogUpload,{blocked:boolean;width:number}>();
+  readonly #executionJobs=new WeakMap<PreparedCatalogUpload,{blocked:boolean;width:number;ready:Set<string>}>();
   constructor(private readonly writer:Database,private readonly authority:CatalogFolderAuthorityIssuer,private readonly maximumFileBytes?:string,private readonly exactPaths=false,databaseBatches=false){
     this.#batcher=databaseBatches?new CatalogCommandBatcher(writer):undefined;
     if(maximumFileBytes!==undefined&&(!/^[1-9]\d{0,15}$/.test(maximumFileBytes)||BigInt(maximumFileBytes)>9007199254740991n))throw new CatalogUploadError("invalid_input");
@@ -146,7 +146,7 @@ export class CatalogUploadDatabaseCoordinator {
       const value=raw as {schema:string;manifestSha256:string;items:unknown[];replayed:boolean;executionAdmitted:boolean};
       if(value.schema!=='saturn.small-execution-job.v1'||value.manifestSha256!==manifestSha256||typeof value.replayed!=='boolean'
         ||value.executionAdmitted!==execute||!Array.isArray(value.items)||value.items.length!==plan.inputs.length||Buffer.byteLength(JSON.stringify(value))>2097152)throw new CatalogUploadError('projection_mismatch');
-      const context={blocked:false,width:0},ids=new Set<string>();
+      const context={blocked:false,width:0,ready:new Set<string>()},ids=new Set<string>();
       const members=value.items.map((entry,n)=>{
         fields(entry,['operationId','originalUploadId','current','transfer']);
         const row=entry as {operationId:string;originalUploadId:string;current:Stored;transfer:CatalogUploadTransfer|null},input=requiredValue(plan.inputs[n]);
@@ -180,6 +180,15 @@ export class CatalogUploadDatabaseCoordinator {
   blockExecutionJob(prepared:PreparedCatalogUpload):void{const context=this.#executionJobs.get(prepared);if(context)context.blocked=true;}
   isExecutionJobMember(prepared:PreparedCatalogUpload):boolean{return this.#executionJobs.has(prepared);}
   sameExecutionJob(a:PreparedCatalogUpload,b:PreparedCatalogUpload):boolean{const job=this.#executionJobs.get(a);return job!==undefined&&job===this.#executionJobs.get(b);}
+  // This is a scheduling hint scoped to one execution admission. A prior
+  // timed flush can split the set. The final verified member then has no
+  // reason to wait another idle interval for a sibling already dispatched.
+  lastVerifiedMember(prepared:PreparedCatalogUpload):boolean{
+    const job=this.#executionJobs.get(prepared);
+    if(!job||job.blocked||prepared.status.result)return false;
+    job.ready.add(prepared.status.session.uploadId);
+    return job.ready.size===job.width;
+  }
   async jobPublicationWidth(prepared:PreparedCatalogUpload):Promise<number>{
     const job=this.#executionJobs.get(prepared);return job&&await this.supportsJobPublication()?Math.max(1,job.width):4;
   }

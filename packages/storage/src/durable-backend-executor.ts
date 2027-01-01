@@ -684,7 +684,7 @@ export class DurableBackendExecutor implements StorageAdapter {
     const prefix=Buffer.alloc(Math.min(512,stat.size)),hash=createHash('sha256');let size=0;
     try{
       let stream:Readable;
-      try{stream=await this.raw.openRead(p,{signal:controller.signal});}
+      try{stream=await this.raw.openRead(p,{signal:controller.signal,...(stat.size>=1&&stat.size<=262144?{verificationSize:stat.size}:{})});}
       catch(error){this.#readClosureFailures.push(error);throw new BackendExecutorError('read_close_unconfirmed');}
       const abort=()=>stream.destroy(new BackendExecutorError('verification_failed'));controller.signal.addEventListener('abort',abort,{once:true});
       if(controller.signal.aborted)abort();

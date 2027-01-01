@@ -1,0 +1,1264 @@
+{
+  "numTotalTestSuites": 18,
+  "numPassedTestSuites": 18,
+  "numFailedTestSuites": 0,
+  "numPendingTestSuites": 0,
+  "numTotalTests": 99,
+  "numPassedTests": 99,
+  "numFailedTests": 0,
+  "numPendingTests": 0,
+  "numTodoTests": 0,
+  "snapshot": {
+    "added": 0,
+    "failure": false,
+    "filesAdded": 0,
+    "filesRemoved": 0,
+    "filesRemovedList": [],
+    "filesUnmatched": 0,
+    "filesUpdated": 0,
+    "matched": 0,
+    "total": 0,
+    "unchecked": 0,
+    "uncheckedKeysByFile": [],
+    "unmatched": 0,
+    "updated": 0,
+    "didUpdate": false
+  },
+  "startTime": 1798837700368,
+  "success": true,
+  "testResults": [
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [],
+          "fullName": "a checkpoint drains at most 128 empty parents and resumes the remainder; the count supports over one million entries",
+          "status": "passed",
+          "title": "a checkpoint drains at most 128 empty parents and resumes the remainder; the count supports over one million entries",
+          "duration": 7005.468,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1798837770289,
+      "endTime": 1798837777294.468,
+      "status": "passed",
+      "message": "",
+      "name": "apps/api/src/scale-snapshot.integration.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [],
+          "fullName": "keeps exact group membership and fences every path before a single immutable completion",
+          "status": "passed",
+          "title": "keeps exact group membership and fences every path before a single immutable completion",
+          "duration": 1370.2851,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "recovers lost submit and completion acknowledgements with one durable task and exact raw results",
+          "status": "passed",
+          "title": "recovers lost submit and completion acknowledgements with one durable task and exact raw results",
+          "duration": 1370.1056,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "borrows idle physical slots for preflight and joins all probes before acting",
+          "status": "passed",
+          "title": "borrows idle physical slots for preflight and joins all probes before acting",
+          "duration": 1375.6322999999998,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "retains the entire unknown group after a partial raw effect and never blindly repeats it",
+          "status": "passed",
+          "title": "retains the entire unknown group after a partial raw effect and never blindly repeats it",
+          "duration": 1353.7603000000008,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "executes groups within four physical worker slots and checks every destination before its first mutation",
+          "status": "passed",
+          "title": "executes groups within four physical worker slots and checks every destination before its first mutation",
+          "duration": 1433.2952999999998,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "refuses the new effect on an older database before inserting a task",
+          "status": "passed",
+          "title": "refuses the new effect on an older database before inserting a task",
+          "duration": 1284.1110999999992,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "rechecks the storage generation between individual raw operations and retains a partial group",
+          "status": "passed",
+          "title": "rechecks the storage generation between individual raw operations and retains a partial group",
+          "duration": 1391.7086,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "does not let a group overtake older ordinary work on any of its source or destination paths",
+          "status": "passed",
+          "title": "does not let a group overtake older ordinary work on any of its source or destination paths",
+          "duration": 1392.3156,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "rejects malformed or overlapping group plans and preserves unknown originals",
+          "status": "passed",
+          "title": "rejects malformed or overlapping group plans and preserves unknown originals",
+          "duration": 1409.479299999999,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "restores the exact predecessor and refuses installation while an owner is running",
+          "status": "passed",
+          "title": "restores the exact predecessor and refuses installation while an owner is running",
+          "duration": 1346.0411000000004,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1798837734875,
+      "endTime": 1798837748603.041,
+      "status": "passed",
+      "message": "",
+      "name": "apps/api/src/small-file-backend-publication-group.integration.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [],
+          "fullName": "keeps progressing sibling jobs in separate complete publication sets",
+          "status": "passed",
+          "title": "keeps progressing sibling jobs in separate complete publication sets",
+          "duration": 3021.7862,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "pipelines private materialization while the first publication waits, with one receipt per original",
+          "status": "passed",
+          "title": "pipelines private materialization while the first publication waits, with one receipt per original",
+          "duration": 2109.5782999999997,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "recovers a lost durable write response with a new job reader and no repeated physical writes",
+          "status": "passed",
+          "title": "recovers a lost durable write response with a new job reader and no repeated physical writes",
+          "duration": 2080.791,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "retains individual committed receipts when the first set commit response is lost",
+          "status": "passed",
+          "title": "retains individual committed receipts when the first set commit response is lost",
+          "duration": 2115.7321,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "keeps an uncertain rename as a root barrier and retains all original records",
+          "status": "passed",
+          "title": "keeps an uncertain rename as a root barrier and retains all original records",
+          "duration": 2091.0404,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "never turns an acceptance/status result or a cloned handle into a materialization permit",
+          "status": "passed",
+          "title": "never turns an acceptance/status result or a cloned handle into a materialization permit",
+          "duration": 1805.1473999999998,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1798837748963,
+      "endTime": 1798837762187.1475,
+      "status": "passed",
+      "message": "",
+      "name": "apps/api/src/small-file-job-pipeline.integration.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [],
+          "fullName": "publishes sixteen verified originals in one SQL set and one sequential rename task, with four materializers",
+          "status": "passed",
+          "title": "publishes sixteen verified originals in one SQL set and one sequential rename task, with four materializers",
+          "duration": 2262.7879,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "flushes the last verified job subset after a timed prefix without claiming it twice",
+          "status": "passed",
+          "title": "flushes the last verified job subset after a timed prefix without claiming it twice",
+          "duration": 2394.0912,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1798837777672,
+      "endTime": 1798837782329.0913,
+      "status": "passed",
+      "message": "",
+      "name": "apps/api/src/small-file-job-publication-set.integration.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [],
+          "fullName": "builds one durable guarded namespace cut from bounded base pages plus complete overlay on actual PostgreSQL",
+          "status": "passed",
+          "title": "builds one durable guarded namespace cut from bounded base pages plus complete overlay on actual PostgreSQL",
+          "duration": 30613.6109,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "resumes sparse and wide parents with complete bounded pages on PostgreSQL",
+          "status": "passed",
+          "title": "resumes sparse and wide parents with complete bounded pages on PostgreSQL",
+          "duration": 2729.2039000000004,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1798837701086,
+      "endTime": 1798837734429.2039,
+      "status": "passed",
+      "message": "",
+      "name": "apps/api/src/sync-snapshot-stage.integration.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [],
+          "fullName": "resumes the exact original claim only when its full private bytes remain and no rename was accepted",
+          "status": "passed",
+          "title": "resumes the exact original claim only when its full private bytes remain and no rename was accepted",
+          "duration": 2104.3869000000004,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1798837782718,
+      "endTime": 1798837784822.387,
+      "status": "passed",
+      "message": "",
+      "name": "apps/api/src/unstarted-upload-resume.integration.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [],
+          "fullName": "verified job member, resume",
+          "status": "passed",
+          "title": "verified job member, resume",
+          "duration": 2655.0206,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "verified job member, accepted",
+          "status": "passed",
+          "title": "verified job member, accepted",
+          "duration": 2371.956,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "verified job member, tail",
+          "status": "passed",
+          "title": "verified job member, tail",
+          "duration": 2346.8482999999997,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1798837762555,
+      "endTime": 1798837769928.8484,
+      "status": "passed",
+      "message": "",
+      "name": "apps/api/src/verified-job-resume.integration.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [],
+          "fullName": "delegates sealed creates once and preserves exclusive creation on ordinary storage",
+          "status": "passed",
+          "title": "delegates sealed creates once and preserves exclusive creation on ordinary storage",
+          "duration": 12.317499999999995,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "installs a one-way guard and calls it before activation writes or adapter construction",
+          "status": "passed",
+          "title": "installs a one-way guard and calls it before activation writes or adapter construction",
+          "duration": 2.6524,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "checks a rollback before copying a credential or creating a rollback profile",
+          "status": "passed",
+          "title": "checks a rollback before copying a credential or creating a rollback profile",
+          "duration": 2.1300999999999704,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "does not let unchanged profile UUID/revision bypass validation of changed configuration",
+          "status": "passed",
+          "title": "does not let unchanged profile UUID/revision bypass validation of changed configuration",
+          "duration": 3.8635000000000446,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1798837786751,
+      "endTime": 1798837786771.8635,
+      "status": "passed",
+      "message": "",
+      "name": "packages/storage/src/runtime-storage-guard.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [
+            "SFTP idle connection recovery"
+          ],
+          "fullName": "SFTP idle connection recovery keeps the original RPC alive for its 1000 ms budget without extending that deadline",
+          "status": "passed",
+          "title": "keeps the original RPC alive for its 1000 ms budget without extending that deadline",
+          "duration": 16.989900000000006,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "SFTP idle connection recovery"
+          ],
+          "fullName": "SFTP idle connection recovery keeps the original RPC alive for its 60000 ms budget without extending that deadline",
+          "status": "passed",
+          "title": "keeps the original RPC alive for its 60000 ms budget without extending that deadline",
+          "duration": 14.649899999999974,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "SFTP idle connection recovery"
+          ],
+          "fullName": "SFTP idle connection recovery keeps the original RPC alive for its 120000 ms budget without extending that deadline",
+          "status": "passed",
+          "title": "keeps the original RPC alive for its 120000 ms budget without extending that deadline",
+          "duration": 15.825600000000009,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "SFTP idle connection recovery"
+          ],
+          "fullName": "SFTP idle connection recovery keeps handling transport errors after a failed handshake is destroyed",
+          "status": "passed",
+          "title": "keeps handling transport errors after a failed handshake is destroyed",
+          "duration": 0.7175000000000296,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "SFTP idle connection recovery"
+          ],
+          "fullName": "SFTP idle connection recovery records the initial ssh2 protocol error once before aborting the lease",
+          "status": "passed",
+          "title": "records the initial ssh2 protocol error once before aborting the lease",
+          "duration": 2.0457999999999856,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "SFTP idle connection recovery"
+          ],
+          "fullName": "SFTP idle connection recovery does not log server-controlled text, credentials or remote paths",
+          "status": "passed",
+          "title": "does not log server-controlled text, credentials or remote paths",
+          "duration": 2.1660999999999717,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "SFTP idle connection recovery"
+          ],
+          "fullName": "SFTP idle connection recovery interrupts metadata RPC immediately on channel loss without a callback",
+          "status": "passed",
+          "title": "interrupts metadata RPC immediately on channel loss without a callback",
+          "duration": 0.9048999999999978,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "SFTP idle connection recovery"
+          ],
+          "fullName": "SFTP idle connection recovery retries a transient connection refusal once within the original budget",
+          "status": "passed",
+          "title": "retries a transient connection refusal once within the original budget",
+          "duration": 105.20609999999999,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "SFTP idle connection recovery"
+          ],
+          "fullName": "SFTP idle connection recovery does not retry HOST_KEY_REJECTED",
+          "status": "passed",
+          "title": "does not retry HOST_KEY_REJECTED",
+          "duration": 0.4649000000000001,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "SFTP idle connection recovery"
+          ],
+          "fullName": "SFTP idle connection recovery does not retry AUTHENTICATION_FAILED",
+          "status": "passed",
+          "title": "does not retry AUTHENTICATION_FAILED",
+          "duration": 0.3889000000000351,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "SFTP idle connection recovery"
+          ],
+          "fullName": "SFTP idle connection recovery stops after two transient failures and permits a subsequent operation to recover",
+          "status": "passed",
+          "title": "stops after two transient failures and permits a subsequent operation to recover",
+          "duration": 108.2647,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "SFTP idle connection recovery"
+          ],
+          "fullName": "SFTP idle connection recovery replaces a connection after its idle end event",
+          "status": "passed",
+          "title": "replaces a connection after its idle end event",
+          "duration": 0.672300000000007,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "SFTP idle connection recovery"
+          ],
+          "fullName": "SFTP idle connection recovery replaces a connection after its idle close event",
+          "status": "passed",
+          "title": "replaces a connection after its idle close event",
+          "duration": 0.3451999999999771,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "SFTP idle connection recovery"
+          ],
+          "fullName": "SFTP idle connection recovery replaces a connection after its idle channel event",
+          "status": "passed",
+          "title": "replaces a connection after its idle channel event",
+          "duration": 0.3353999999999928,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "SFTP idle connection recovery"
+          ],
+          "fullName": "SFTP idle connection recovery reuses a healthy idle connection without opening another transport",
+          "status": "passed",
+          "title": "reuses a healthy idle connection without opening another transport",
+          "duration": 0.24689999999998236,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1798837785062,
+      "endTime": 1798837785331.3354,
+      "status": "passed",
+      "message": "",
+      "name": "packages/storage/src/sftp-pool.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [
+            "candidate08 SFTP read timeout versus progressing slow recipient"
+          ],
+          "fullName": "candidate08 SFTP read timeout versus progressing slow recipient bounds each ssh2 READ even when the peer advertises a full 256 KiB payload",
+          "status": "passed",
+          "title": "bounds each ssh2 READ even when the peer advertises a full 256 KiB payload",
+          "duration": 12.435600000000022,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "candidate08 SFTP read timeout versus progressing slow recipient"
+          ],
+          "fullName": "candidate08 SFTP read timeout versus progressing slow recipient timeout1000 preserves every byte while recipient reads 65536 bytes every100ms",
+          "status": "passed",
+          "title": "timeout1000 preserves every byte while recipient reads 65536 bytes every100ms",
+          "duration": 18.74939999999998,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "candidate08 SFTP read timeout versus progressing slow recipient"
+          ],
+          "fullName": "candidate08 SFTP read timeout versus progressing slow recipient timeout1000 preserves every byte while recipient reads 8192 bytes every100ms",
+          "status": "passed",
+          "title": "timeout1000 preserves every byte while recipient reads 8192 bytes every100ms",
+          "duration": 15.967600000000004,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "candidate08 SFTP read timeout versus progressing slow recipient"
+          ],
+          "fullName": "candidate08 SFTP read timeout versus progressing slow recipient timeout30000 preserves every byte while recipient reads 512 bytes every100ms",
+          "status": "passed",
+          "title": "timeout30000 preserves every byte while recipient reads 512 bytes every100ms",
+          "duration": 86.40890000000002,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "candidate08 SFTP read timeout versus progressing slow recipient"
+          ],
+          "fullName": "candidate08 SFTP read timeout versus progressing slow recipient still times out a physical READ which makes no progress",
+          "status": "passed",
+          "title": "still times out a physical READ which makes no progress",
+          "duration": 4.265600000000006,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "candidate08 SFTP read timeout versus progressing slow recipient"
+          ],
+          "fullName": "candidate08 SFTP read timeout versus progressing slow recipient still bounds a recipient which never consumes its buffered bytes",
+          "status": "passed",
+          "title": "still bounds a recipient which never consumes its buffered bytes",
+          "duration": 1.8172999999999888,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "candidate08 SFTP read timeout versus progressing slow recipient"
+          ],
+          "fullName": "candidate08 SFTP read timeout versus progressing slow recipient does not prolong physical CLOSE timeout while recipient drains buffered bytes",
+          "status": "passed",
+          "title": "does not prolong physical CLOSE timeout while recipient drains buffered bytes",
+          "duration": 1.5594999999999573,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "candidate08 SFTP read timeout versus progressing slow recipient"
+          ],
+          "fullName": "candidate08 SFTP read timeout versus progressing slow recipient does not restart idle timeout after physical CLOSE success while buffered tail drains slowly",
+          "status": "passed",
+          "title": "does not restart idle timeout after physical CLOSE success while buffered tail drains slowly",
+          "duration": 3.439700000000016,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "candidate08 SFTP read timeout versus progressing slow recipient"
+          ],
+          "fullName": "candidate08 SFTP read timeout versus progressing slow recipient does not count null polling as byte progress",
+          "status": "passed",
+          "title": "does not count null polling as byte progress",
+          "duration": 1.1990000000000123,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "candidate08 SFTP read timeout versus progressing slow recipient"
+          ],
+          "fullName": "candidate08 SFTP read timeout versus progressing slow recipient does not count zero polling as byte progress",
+          "status": "passed",
+          "title": "does not count zero polling as byte progress",
+          "duration": 2.0369999999999777,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "candidate08 SFTP read timeout versus progressing slow recipient"
+          ],
+          "fullName": "candidate08 SFTP read timeout versus progressing slow recipient rejects failed physical CLOSE after remote EOF",
+          "status": "passed",
+          "title": "rejects failed physical CLOSE after remote EOF",
+          "duration": 1.2432000000000016,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "candidate08 SFTP read timeout versus progressing slow recipient"
+          ],
+          "fullName": "candidate08 SFTP read timeout versus progressing slow recipient propagates destroy under backpressure and retains lease until CLOSE acknowledgement",
+          "status": "passed",
+          "title": "propagates destroy under backpressure and retains lease until CLOSE acknowledgement",
+          "duration": 1.8976000000000113,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "candidate08 SFTP read timeout versus progressing slow recipient"
+          ],
+          "fullName": "candidate08 SFTP read timeout versus progressing slow recipient propagates signal under backpressure and retains lease until CLOSE acknowledgement",
+          "status": "passed",
+          "title": "propagates signal under backpressure and retains lease until CLOSE acknowledgement",
+          "duration": 2.216700000000003,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "preserves a slow buffered tail after CLOSE with multiple high-water marks",
+          "status": "passed",
+          "title": "preserves a slow buffered tail after CLOSE with multiple high-water marks",
+          "duration": 20.857399999999984,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1798837785609,
+      "endTime": 1798837785783.8574,
+      "status": "passed",
+      "message": "",
+      "name": "packages/storage/src/sftp-read-progress-n01.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [],
+          "fullName": "syncs a complete bounded CREATE before closing its only writable handle",
+          "status": "passed",
+          "title": "syncs a complete bounded CREATE before closing its only writable handle",
+          "duration": 4.36160000000001,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "never retries or accepts failed open",
+          "status": "passed",
+          "title": "never retries or accepts failed open",
+          "duration": 1.5878999999999905,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "never retries or accepts failed write",
+          "status": "passed",
+          "title": "never retries or accepts failed write",
+          "duration": 0.6073000000000093,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "never retries or accepts failed fsync",
+          "status": "passed",
+          "title": "never retries or accepts failed fsync",
+          "duration": 0.5095000000000027,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "never retries or accepts failed close",
+          "status": "passed",
+          "title": "never retries or accepts failed close",
+          "duration": 0.4481000000000108,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "rejects unbounded or empty bytes before opening a handle",
+          "status": "passed",
+          "title": "rejects unbounded or empty bytes before opening a handle",
+          "duration": 1.005200000000002,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1798837787023,
+      "endTime": 1798837787031.0051,
+      "status": "passed",
+      "message": "",
+      "name": "packages/storage/src/sftp-small-create.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [
+            "SFTP RPC status keeps a healthy transport"
+          ],
+          "fullName": "SFTP RPC status keeps a healthy transport ten expected absent probes reuse one connection without replaying an RPC",
+          "status": "passed",
+          "title": "ten expected absent probes reuse one connection without replaying an RPC",
+          "duration": 4.537199999999984,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "SFTP RPC status keeps a healthy transport"
+          ],
+          "fullName": "SFTP RPC status keeps a healthy transport propagates valid callback status 1 without closing or retrying the channel",
+          "status": "passed",
+          "title": "propagates valid callback status 1 without closing or retrying the channel",
+          "duration": 1.7890999999999906,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "SFTP RPC status keeps a healthy transport"
+          ],
+          "fullName": "SFTP RPC status keeps a healthy transport propagates valid callback status 2 without closing or retrying the channel",
+          "status": "passed",
+          "title": "propagates valid callback status 2 without closing or retrying the channel",
+          "duration": 0.6247000000000185,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "SFTP RPC status keeps a healthy transport"
+          ],
+          "fullName": "SFTP RPC status keeps a healthy transport propagates valid callback status 3 without closing or retrying the channel",
+          "status": "passed",
+          "title": "propagates valid callback status 3 without closing or retrying the channel",
+          "duration": 0.5363999999999862,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "SFTP RPC status keeps a healthy transport"
+          ],
+          "fullName": "SFTP RPC status keeps a healthy transport propagates valid callback status 4 without closing or retrying the channel",
+          "status": "passed",
+          "title": "propagates valid callback status 4 without closing or retrying the channel",
+          "duration": 0.5411000000000001,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "SFTP RPC status keeps a healthy transport"
+          ],
+          "fullName": "SFTP RPC status keeps a healthy transport propagates valid callback status 8 without closing or retrying the channel",
+          "status": "passed",
+          "title": "propagates valid callback status 8 without closing or retrying the channel",
+          "duration": 0.5339000000000169,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "SFTP RPC status keeps a healthy transport"
+          ],
+          "fullName": "SFTP RPC status keeps a healthy transport retires failed or unproven transport error 5 and permits a new connection",
+          "status": "passed",
+          "title": "retires failed or unproven transport error 5 and permits a new connection",
+          "duration": 0.7926999999999964,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "SFTP RPC status keeps a healthy transport"
+          ],
+          "fullName": "SFTP RPC status keeps a healthy transport retires failed or unproven transport error 6 and permits a new connection",
+          "status": "passed",
+          "title": "retires failed or unproven transport error 6 and permits a new connection",
+          "duration": 0.6193000000000097,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "SFTP RPC status keeps a healthy transport"
+          ],
+          "fullName": "SFTP RPC status keeps a healthy transport retires failed or unproven transport error 7 and permits a new connection",
+          "status": "passed",
+          "title": "retires failed or unproven transport error 7 and permits a new connection",
+          "duration": 0.5673999999999921,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "SFTP RPC status keeps a healthy transport"
+          ],
+          "fullName": "SFTP RPC status keeps a healthy transport retires failed or unproven transport error 99 and permits a new connection",
+          "status": "passed",
+          "title": "retires failed or unproven transport error 99 and permits a new connection",
+          "duration": 0.5966999999999985,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "SFTP RPC status keeps a healthy transport"
+          ],
+          "fullName": "SFTP RPC status keeps a healthy transport retires failed or unproven transport error throw-numeric and permits a new connection",
+          "status": "passed",
+          "title": "retires failed or unproven transport error throw-numeric and permits a new connection",
+          "duration": 0.47690000000000055,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "SFTP RPC status keeps a healthy transport"
+          ],
+          "fullName": "SFTP RPC status keeps a healthy transport retires failed or unproven transport error coded-transport and permits a new connection",
+          "status": "passed",
+          "title": "retires failed or unproven transport error coded-transport and permits a new connection",
+          "duration": 0.45590000000001396,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "SFTP RPC status keeps a healthy transport"
+          ],
+          "fullName": "SFTP RPC status keeps a healthy transport retires failed or unproven transport error disconnect and permits a new connection",
+          "status": "passed",
+          "title": "retires failed or unproven transport error disconnect and permits a new connection",
+          "duration": 0.5472000000000037,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "SFTP RPC status keeps a healthy transport"
+          ],
+          "fullName": "SFTP RPC status keeps a healthy transport retires failed or unproven transport error timeout and permits a new connection",
+          "status": "passed",
+          "title": "retires failed or unproven transport error timeout and permits a new connection",
+          "duration": 53.514700000000005,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1798837786378,
+      "endTime": 1798837786444.5146,
+      "status": "passed",
+      "message": "",
+      "name": "packages/storage/src/sftp-status-reuse.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [
+            "SFTP read lifecycle"
+          ],
+          "fullName": "SFTP read lifecycle enforces configured remote fsync support (true)",
+          "status": "passed",
+          "title": "enforces configured remote fsync support (true)",
+          "duration": 4.113400000000013,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "SFTP read lifecycle"
+          ],
+          "fullName": "SFTP read lifecycle enforces configured remote fsync support (false)",
+          "status": "passed",
+          "title": "enforces configured remote fsync support (false)",
+          "duration": 0.4701000000000022,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "SFTP read lifecycle"
+          ],
+          "fullName": "SFTP read lifecycle fails read immediately on transport loss even without handle-close callbacks",
+          "status": "passed",
+          "title": "fails read immediately on transport loss even without handle-close callbacks",
+          "duration": 7.788799999999981,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "SFTP read lifecycle"
+          ],
+          "fullName": "SFTP read lifecycle fails write immediately on transport loss even without handle-close callbacks",
+          "status": "passed",
+          "title": "fails write immediately on transport loss even without handle-close callbacks",
+          "duration": 1.8742000000000303,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "SFTP read lifecycle"
+          ],
+          "fullName": "SFTP read lifecycle fails copy immediately on transport loss even without handle-close callbacks",
+          "status": "passed",
+          "title": "fails copy immediately on transport loss even without handle-close callbacks",
+          "duration": 0.8852999999999724,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "SFTP read lifecycle"
+          ],
+          "fullName": "SFTP read lifecycle fails write without waiting for remote write or CLOSE acknowledgements",
+          "status": "passed",
+          "title": "fails write without waiting for remote write or CLOSE acknowledgements",
+          "duration": 1.9568000000000438,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "SFTP read lifecycle"
+          ],
+          "fullName": "SFTP read lifecycle fails copy without waiting for remote write or CLOSE acknowledgements",
+          "status": "passed",
+          "title": "fails copy without waiting for remote write or CLOSE acknowledgements",
+          "duration": 0.7323000000000093,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "SFTP read lifecycle"
+          ],
+          "fullName": "SFTP read lifecycle retains bytes supplied before the HTTP consumer attaches and releases once",
+          "status": "passed",
+          "title": "retains bytes supplied before the HTTP consumer attaches and releases once",
+          "duration": 1.349300000000028,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "SFTP read lifecycle"
+          ],
+          "fullName": "SFTP read lifecycle fails and retires the connection when an open remote file stops producing data",
+          "status": "passed",
+          "title": "fails and retires the connection when an open remote file stops producing data",
+          "duration": 1.1141000000000076,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "SFTP read lifecycle"
+          ],
+          "fullName": "SFTP read lifecycle propagates HTTP cancellation to the remote handle without leaking its lease",
+          "status": "passed",
+          "title": "propagates HTTP cancellation to the remote handle without leaking its lease",
+          "duration": 0.6811000000000149,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "SFTP read lifecycle"
+          ],
+          "fullName": "SFTP read lifecycle fails the consumer even when the disconnected remote never acknowledges handle destruction",
+          "status": "passed",
+          "title": "fails the consumer even when the disconnected remote never acknowledges handle destruction",
+          "duration": 0.9307999999999765,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "SFTP read lifecycle"
+          ],
+          "fullName": "SFTP read lifecycle accepts a progressing transfer whose total duration exceeds the idle budget",
+          "status": "passed",
+          "title": "accepts a progressing transfer whose total duration exceeds the idle budget",
+          "duration": 1.0450999999999908,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "Bounded independent SFTP verification"
+          ],
+          "fullName": "Bounded independent SFTP verification joins two bounded reads, short replies and EOF before publishing the confirmed close",
+          "status": "passed",
+          "title": "joins two bounded reads, short replies and EOF before publishing the confirmed close",
+          "duration": 64.08069999999998,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "Bounded independent SFTP verification"
+          ],
+          "fullName": "Bounded independent SFTP verification fails closed on truncated",
+          "status": "passed",
+          "title": "fails closed on truncated",
+          "duration": 0.478999999999985,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "Bounded independent SFTP verification"
+          ],
+          "fullName": "Bounded independent SFTP verification fails closed on extended",
+          "status": "passed",
+          "title": "fails closed on extended",
+          "duration": 0.33569999999997435,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "Bounded independent SFTP verification"
+          ],
+          "fullName": "Bounded independent SFTP verification fails closed on bad count",
+          "status": "passed",
+          "title": "fails closed on bad count",
+          "duration": 0.3450000000000273,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "Bounded independent SFTP verification"
+          ],
+          "fullName": "Bounded independent SFTP verification fails closed on read",
+          "status": "passed",
+          "title": "fails closed on read",
+          "duration": 0.29759999999998854,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "Bounded independent SFTP verification"
+          ],
+          "fullName": "Bounded independent SFTP verification fails closed on close",
+          "status": "passed",
+          "title": "fails closed on close",
+          "duration": 0.34700000000003683,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "Bounded independent SFTP verification"
+          ],
+          "fullName": "Bounded independent SFTP verification fails closed on abort",
+          "status": "passed",
+          "title": "fails closed on abort",
+          "duration": 0.3295999999999708,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "Bounded independent SFTP verification"
+          ],
+          "fullName": "Bounded independent SFTP verification fails closed on disconnect",
+          "status": "passed",
+          "title": "fails closed on disconnect",
+          "duration": 0.3412999999999897,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "Bounded independent SFTP verification"
+          ],
+          "fullName": "Bounded independent SFTP verification rejects invalid verification hints without opening a handle",
+          "status": "passed",
+          "title": "rejects invalid verification hints without opening a handle",
+          "duration": 0.5701999999999998,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1798837786057,
+      "endTime": 1798837786147.5703,
+      "status": "passed",
+      "message": "",
+      "name": "packages/storage/src/sftp-storage.adapter.test.ts"
+    }
+  ]
+}
