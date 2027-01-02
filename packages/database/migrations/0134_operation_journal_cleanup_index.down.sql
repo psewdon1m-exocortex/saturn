@@ -1,0 +1,1 @@
+DROP INDEX operation_journal_error_upload_idx;
