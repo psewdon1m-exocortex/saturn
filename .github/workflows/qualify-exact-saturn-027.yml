@@ -1,0 +1,213 @@
+name: Qualify original signed Saturn 0.2.27
+on:
+  push:
+    branches: ["codex/qualify-saturn-027-4c92dda"]
+permissions:
+  actions: read
+  contents: write
+  packages: write
+env:
+  SERVITOR_REPOSITORY: ${{ vars.SERVITOR_REPOSITORY || vars.UPDATER_REPOSITORY || 'psewdon1m-exocortex/servitor' }}
+  RELEASE_SOURCE: 4c92ddae642c889113c4e82042a6d3be148f2b51
+  RELEASE_TAG: saturn-v0.2.27
+concurrency:
+  group: saturn-release-refs/tags/saturn-v0.2.27
+  cancel-in-progress: false
+jobs:
+  exact:
+    if: github.repository == 'psewdon1m-exocortex/saturn'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 125
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+          ref: 4c92ddae642c889113c4e82042a6d3be148f2b51
+          persist-credentials: false
+      - name: Check out the pinned Kernel release contract
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: psewdon1m-exocortex/kernel
+          ref: 5d071a27b0f344ec7dfe32e475842209a7ab22c1
+          path: .kernel-contract
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "24"
+      - name: Derive immutable release identity
+        id: identity
+        shell: bash
+        run: |
+          test "$(git rev-parse HEAD)" = "$RELEASE_SOURCE"
+          test "$(git rev-parse "$RELEASE_TAG^{commit}")" = "$RELEASE_SOURCE"
+          version="$(node scripts/release-identity.mjs "$RELEASE_TAG")"
+          package_version="$(node -p "require('./package.json').version")"
+          test "$version" = "$package_version"
+          repository="${GITHUB_REPOSITORY,,}"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "image_root=ghcr.io/$repository" >> "$GITHUB_OUTPUT"
+      - name: Install pinned pnpm
+        run: corepack enable && corepack prepare pnpm@11.24.0 --activate
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Record the pinned Kernel machine-principal contract
+        run: |
+          trap 'rm -rf -- .kernel-contract' EXIT
+          npm ci --prefix .kernel-contract
+          python3 scripts/known-problems-gate.py --record kernel-register-contract \
+            --command bash -lc 'cd .kernel-contract && node --test tests/wyvern-machine-enrollment.test.js tests/outdoor-tokens.test.js tests/hyperion-outdoor-transition.test.js'
+      - name: Verify the pinned Servitor installer and signed backup payload
+        env:
+          GH_TOKEN: ${{ secrets.RELEASE_READ_TOKEN || secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          updater_version="$(tr -d '[:space:]' < .release/servitor.version)"
+          mkdir -p .release-inputs
+          servitor_tag="$(tr -d '[:space:]' < .release/servitor.tag)"
+          [[ "$servitor_tag" == "servitor-v$updater_version" || "$servitor_tag" == "updater-v$updater_version" ]]
+          gh release download "$servitor_tag" \
+            --repo "$SERVITOR_REPOSITORY" --dir .release-inputs \
+            --pattern "updater-${updater_version}-install.tar.gz" \
+            --pattern "updater-${updater_version}-install.tar.gz.sha256"
+          (cd .release-inputs && sha256sum -c "updater-${updater_version}-install.tar.gz.sha256")
+          printf '%s  %s\n' "$(tr -d '[:space:]' < .release/servitor.sha256)" "updater-${updater_version}-install.tar.gz" > .release-inputs/updater-pinned.sha256
+          (cd .release-inputs && sha256sum -c updater-pinned.sha256)
+          tar -xzf ".release-inputs/updater-${updater_version}-install.tar.gz" -C .release-inputs
+          bundle=.release-inputs/updater
+          worker=.release-inputs/helpers/servitor-backup
+          mkdir -p "$worker"
+          gh release view "$servitor_tag" --repo "$SERVITOR_REPOSITORY" \
+            --json isDraft,isPrerelease,tagName --jq 'select(.isDraft == false and .isPrerelease == false) | .tagName' | grep -Fx "$servitor_tag"
+          gh release download "$servitor_tag" \
+            --repo "$SERVITOR_REPOSITORY" --dir "$worker" \
+            --pattern "servitor-${updater_version}-linux-amd64.tar.gz" \
+            --pattern 'servitor-release-linux-amd64.json' \
+            --pattern 'servitor-release-linux-amd64.json.sig.json'
+          "$bundle/updater-linux-amd64" host capabilities | jq -e '.signed_servitor_backup_payload == true'
+          EXOCORTEX_RELEASE_TRUST_DIR="$PWD/$bundle/release-trust" \
+            "$bundle/updater-linux-amd64" verify-release "$worker" --platform linux-amd64 | \
+            jq -e --arg version "$updater_version" '.version == $version'
+          bash scripts/fetch-host-helpers.sh gryphon
+      - name: Install Chromium runtime
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y libnss3-tools openssl
+          pnpm exec playwright install --with-deps chromium
+      - uses: docker/setup-buildx-action@e468171a9de216ec08956ac3ada2f0791b6bd435 # v3.11.1
+      - uses: docker/login-action@74a5d142397b4f367a81961eba4e8cd7edddf772 # v3.4.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Recover only the original signed assets and require all first-attempt quality checks
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          repo="repos/$GITHUB_REPOSITORY"
+          test "$(gh api "$repo/git/ref/heads/main" --jq .object.sha)" = "$RELEASE_SOURCE"
+          test "$(gh api "$repo/commits/$RELEASE_TAG" --jq .sha)" = "$RELEASE_SOURCE"
+          test "$(gh api "$repo/releases/latest" --jq .tag_name)" = saturn-v0.2.26
+          gh api "$repo/actions/runs/53212476720/attempts/1" | jq -e --arg sha "$RELEASE_SOURCE" '.head_sha==$sha and .path==".github/workflows/release.yml" and .event=="push" and .head_branch=="saturn-v0.2.27"'
+          gh api "$repo/actions/runs/53212476720/attempts/1/jobs?per_page=100" | jq -e '
+            ([.jobs[] | select(.name|startswith("quality-gate / "))] | length == 5 and all(.conclusion=="success")) and
+            ([.jobs[] | select(.name=="release") | .steps[] | select(.conclusion=="failure") | .name] == ["Verify anonymous published assets and final trust"])'
+          gh api "$repo/actions/artifacts/18434165789/zip" >"$RUNNER_TEMP/first.zip"
+          echo "5ed8dc73840f6a2925ecbb91450d79f58eaee1aa7860e957968fe95b63beb6ad  $RUNNER_TEMP/first.zip" | sha256sum --check
+          unzip -q "$RUNNER_TEMP/first.zip" 'artifacts/release/*' -d "$RUNNER_TEMP/original"
+          d="$RUNNER_TEMP/original/artifacts/release"
+          test "$(find "$d" -type f | wc -l)" -eq 9
+          gh api "$repo/releases/507045597" >"$RUNNER_TEMP/staged.json"
+          jq -e '.prerelease and (.draft|not) and .tag_name=="saturn-v0.2.27" and (.assets|length)==9' "$RUNNER_TEMP/staged.json"
+          (cd "$d"
+            echo '82c3cf803ce76ffd99685279c4e2be77a3e8f033cdb991d201c79b32838c8f62  saturn-ed25519.pem' | sha256sum -c
+            echo 'a37124f564ac7e141b1254cb373bf91fadd04f26337083d00a3e99424bd447de  saturn.pem' | sha256sum -c
+            for f in *; do
+              test "sha256:$(sha256sum "$f"|cut -d' ' -f1)" = "$(jq -r --arg f "$f" '.assets[]|select(.name==$f)|.digest' "$RUNNER_TEMP/staged.json")"
+            done
+            jq -e --arg rev "$RELEASE_SOURCE" '.payload.version=="0.2.27" and .payload.sourceRevision==$rev and .payload.databaseSchemaGeneration==133 and .payload.images.app=="ghcr.io/psewdon1m-exocortex/saturn/saturn-app@sha256:51d661f57d894bfb941113ff4e3139b8b1862612b2b8f94b822338476d20ccb7" and .payload.images.web=="ghcr.io/psewdon1m-exocortex/saturn/saturn-web@sha256:b37ac119de756d04acd546818a32337cee9a6779a6bdcc0e3dc1624412dd0eb6"' release-manifest.json
+          )
+          node --input-type=module - "$d" <<'JS'
+          import fs from 'node:fs';
+          import {verifyRsaManifest} from './scripts/verify-published-release.mjs';
+          const read=n=>fs.readFileSync(process.argv[2]+'/'+n);
+          verifyRsaManifest(read('saturn-release.json'),read('saturn-release.json.sig.json'),read('saturn.pem'));
+          JS
+          sh -n "$d/bootstrap.sh"
+      - name: Test the exact candidate image digests
+        shell: bash
+        env:
+          RELEASE_VERSION: ${{ steps.identity.outputs.version }}
+          VAULT_STAGE13_APP_IMAGE: ${{ steps.identity.outputs.image_root }}/saturn-app@sha256:51d661f57d894bfb941113ff4e3139b8b1862612b2b8f94b822338476d20ccb7
+          VAULT_STAGE13_WEB_IMAGE: ${{ steps.identity.outputs.image_root }}/saturn-web@sha256:b37ac119de756d04acd546818a32337cee9a6779a6bdcc0e3dc1624412dd0eb6
+          VAULT_STAGE13_SOURCE_REVISION: 4c92ddae642c889113c4e82042a6d3be148f2b51
+        run: |
+          # Validate the checked-out tag. The run ID and attempt are the current run.
+          export GITHUB_SHA="$(git rev-parse HEAD)" GITHUB_REF_NAME="$RELEASE_TAG"
+          test "$GITHUB_SHA" = "$RELEASE_SOURCE"
+          docker pull "$VAULT_STAGE13_APP_IMAGE"
+          docker pull "$VAULT_STAGE13_WEB_IMAGE"
+          python3 scripts/known-problems-gate.py \
+            --record stage13 \
+            --command bash -lc 'VAULT_STAGE13_PREBUILT=true pnpm verify:stage:13 && node scripts/ci-workspace-release-qualification.mjs artifacts/verification/stage-13-production-hardening.json ".release/qualification/package8-${RELEASE_VERSION}.json" artifacts/verification/release-qualification.json'
+      - name: Qualify every pre-signing Part 12 check
+        run: GITHUB_REF_NAME="$RELEASE_TAG" python3 scripts/known-problems-gate.py --phase pre-signing
+      - name: Verify anonymous published assets and final trust
+        env:
+          RELEASE_VERSION: ${{ steps.identity.outputs.version }}
+        run: |
+          set -euo pipefail
+          export GITHUB_SHA="$(git rev-parse HEAD)" GITHUB_REF_NAME="$RELEASE_TAG"
+          test "$GITHUB_SHA" = "$RELEASE_SOURCE"
+          mkdir -p artifacts/release
+          cp -a "$RUNNER_TEMP/original/artifacts/release/." artifacts/release/
+          node scripts/release-bundle.mjs verify artifacts/release/release-manifest.json artifacts/release/saturn-ed25519.pem artifacts/release/saturn-0.2.27.zip artifacts/release/saturn-0.2.27.sbom.json
+          for attempt in $(seq 1 62); do
+            if python3 scripts/known-problems-gate.py --record published-assets --command node scripts/verify-published-release.mjs artifacts/release; then break; fi
+            grep -Eq 'Anonymous release request failed with (403|429|5[0-9][0-9])' .release-evidence/published-assets.log || exit 1
+            if test "$attempt" = 62; then exit 1; fi
+            sleep 60
+          done
+          python3 scripts/known-problems-gate.py --phase final
+          cp known-problems-report.json artifacts/release/known-problems-report.json
+      - name: Attach final qualification evidence
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release upload "$RELEASE_TAG" artifacts/release/known-problems-report.json
+      - name: Promote tested digests to immutable version tags
+        shell: bash
+        run: |
+          app_version_digest="$(docker buildx imagetools inspect "${{ steps.identity.outputs.image_root }}/saturn-app:${{ steps.identity.outputs.version }}" --format '{{.Manifest.Digest}}' 2>/dev/null || true)"
+          if [ -n "$app_version_digest" ]; then
+            test "$app_version_digest" = "sha256:51d661f57d894bfb941113ff4e3139b8b1862612b2b8f94b822338476d20ccb7"
+          else
+            docker buildx imagetools create --tag "${{ steps.identity.outputs.image_root }}/saturn-app:${{ steps.identity.outputs.version }}" "${{ steps.identity.outputs.image_root }}/saturn-app@sha256:51d661f57d894bfb941113ff4e3139b8b1862612b2b8f94b822338476d20ccb7"
+          fi
+          web_version_digest="$(docker buildx imagetools inspect "${{ steps.identity.outputs.image_root }}/saturn-web:${{ steps.identity.outputs.version }}" --format '{{.Manifest.Digest}}' 2>/dev/null || true)"
+          if [ -n "$web_version_digest" ]; then
+            test "$web_version_digest" = "sha256:b37ac119de756d04acd546818a32337cee9a6779a6bdcc0e3dc1624412dd0eb6"
+          else
+            docker buildx imagetools create --tag "${{ steps.identity.outputs.image_root }}/saturn-web:${{ steps.identity.outputs.version }}" "${{ steps.identity.outputs.image_root }}/saturn-web@sha256:b37ac119de756d04acd546818a32337cee9a6779a6bdcc0e3dc1624412dd0eb6"
+          fi
+      - name: Enable final service-qualified discovery
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" = "$RELEASE_SOURCE"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/$RELEASE_TAG" --jq .sha)" = "$RELEASE_SOURCE"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name)" = saturn-v0.2.26
+          gh release edit "$RELEASE_TAG" --prerelease=false --latest=true
+      - name: Preserve release evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: saturn-exact-027-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            artifacts/release/
+            artifacts/verification/stage-13-production-hardening.json
+            .release-evidence/
+            known-problems-report.json
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 30
