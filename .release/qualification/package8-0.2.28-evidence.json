@@ -1,7 +1,7 @@
 {
   "schema": "saturn.reviewed-qualification-evidence.v1",
-  "at": "2027-01-02T06:30:28.133Z",
-  "scope": "Saturn 0.2.28. New journal index tested with migration, rollback and reapplication in a disposable PostgreSQL fixture. Existing conditional evidence stays separate from ordinary test counts.",
+  "at": "2027-01-02T07:12:26.718Z",
+  "scope": "Saturn 0.2.28. New journal index tested with migration, rollback and reapplication in a disposable PostgreSQL fixture. Existing conditional evidence stays separate from ordinary test counts. Stage 13 on 4b3d8b6405cf8c45677db0a49c74b17630882c09 executed the new assertion and reported it passed. Only the 103 original conditional cases need separate dispositions.",
   "ordinaryReference": {
     "source": "04590eb46432b8eb5357ca215c776e74db1e25e2",
     "workflow": 48016534753,
@@ -5137,60 +5137,6 @@
       ],
       "sourceRevision": "8fee358cb0cf043d873df707c30e9de598cbc966",
       "scope": "Actual isolated PostgreSQL run of the exact snapshot assertion. The ordinary invocation remains pending."
-    },
-    "d8db91c2410bab68ae702a1eb7e70073b111925cb0ca49a7d9da9f31beb3ac01": {
-      "caseId": "d8db91c2410bab68ae702a1eb7e70073b111925cb0ca49a7d9da9f31beb3ac01",
-      "currentTestSha256": "76de795d6c8c8963df45c9306e8be0d7649b51d6b4cb4467b5feb4601bf9c07d",
-      "kind": "CURRENT_SCOPED_ASSERTION",
-      "actualExit": 0,
-      "caseStatus": "passed",
-      "joined": true,
-      "currentInvocationPass": false,
-      "originalReportSha256": "60683aef991b86435d38299a24e3d6ea1c336b73a1c4be3a8a6b0a1b1f380a86",
-      "executedSourceInputs": [
-        {
-          "path": "apps/api/src/cleanup-index.integration.test.ts",
-          "sha256": "76de795d6c8c8963df45c9306e8be0d7649b51d6b4cb4467b5feb4601bf9c07d"
-        },
-        {
-          "path": "apps/api/src/stage3-chat-a.fixture.ts",
-          "sha256": "c3322876f9aae9481f4c6158585611b3a2566862d10ae646fb397d0b1b6f6883"
-        },
-        {
-          "path": "apps/api/src/verified-job-resume.integration.test.ts",
-          "sha256": "520664429dd1319617184d12d2049666701c8f7d0bb1c7f441f3f206a492cff5"
-        },
-        {
-          "path": "apps/api/vitest.config.ts",
-          "sha256": "beae34b24d2cd848f588bdb181ae0c5200e52a978aa1e7680fcb45e91e92470e"
-        },
-        {
-          "path": "packages/database/migrations/0133_verified_job_resume.down.sql",
-          "sha256": "f18db3f4531a9c6ae034158bd0fd4d964b5cb66a3d25d97983a638a0bb69f80d"
-        },
-        {
-          "path": "packages/database/migrations/0133_verified_job_resume.up.sql",
-          "sha256": "7ef7e474450cc2be031aa72f9edd42a47d1e82472f2211ec55d77b70885f8fd2"
-        },
-        {
-          "path": "packages/database/migrations/0134_operation_journal_cleanup_index.down.sql",
-          "sha256": "c5ad1a2fe6e546ed7207278d28d202438611d0bb9978b4ffec2073accd2c8f4b"
-        },
-        {
-          "path": "packages/database/migrations/0134_operation_journal_cleanup_index.up.sql",
-          "sha256": "4c9c95ce82d3e0258b8dada84e2766cf8c6e0fc0b5cc0d36dae25ad4be1613bd"
-        },
-        {
-          "path": "packages/database/src/index.ts",
-          "sha256": "3d5b740840d455b896b550501cd2a2a064030d86d0ce0b2b6589728fa4371fbd"
-        },
-        {
-          "path": "packages/file-core/src/postgres-file.repository.ts",
-          "sha256": "0dabe54236a4ffa475571945620954e40b0b982715e17d28aa31bcf2c15f361f"
-        }
-      ],
-      "sourceRevision": "58b176ab39a0570b95640ee6801cdaa27b423e03",
-      "scope": "Actual isolated PostgreSQL run of the exact index assertion. The ordinary invocation remains pending."
     }
   },
   "limitations": [

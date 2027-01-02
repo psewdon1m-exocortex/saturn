@@ -1,10 +1,10 @@
 {
   "schema": "saturn.release-qualification.v2",
-  "at": "2027-01-02T06:30:28.133Z",
+  "at": "2027-01-02T07:12:26.718Z",
   "version": "0.2.28",
   "runtimeBaseline": "f17f7ef31e9a8a4aa4402b76fbc2c16764aa5340",
   "ordinaryCasesAtReview": 2232,
-  "pendingAtReview": 104,
+  "pendingAtReview": 103,
   "sourceFiles": [
     {
       "path": ".dockerignore",
@@ -10451,8 +10451,8 @@
   ],
   "evidence": {
     "path": ".release/qualification/package8-0.2.28-evidence.json",
-    "bytes": 305401,
-    "sha256": "bcb8064c20167770b231a6ff814dd70b383ab7bc32c1d437a162605c4bae4c07"
+    "bytes": 303025,
+    "sha256": "b4f6a522095067b5f6740b93314f4239d9cf5d48cbd8f64588bfaed2ac6215bf"
   },
   "cases": [
     {
@@ -12894,20 +12894,6 @@
         "status": "REVIEWED",
         "families": [
           "guarded-io-027"
-        ]
-      }
-    },
-    {
-      "id": "d8db91c2410bab68ae702a1eb7e70073b111925cb0ca49a7d9da9f31beb3ac01",
-      "file": "apps/api/src/cleanup-index.integration.test.ts",
-      "name": "cleanup index skips healthy journals and retains pending, locked and recovery decisions after rollback",
-      "occurrence": 0,
-      "sourceSha256": "76de795d6c8c8963df45c9306e8be0d7649b51d6b4cb4467b5feb4601bf9c07d",
-      "disposition": "CURRENT_SCOPED_ASSERTION",
-      "impactReview": {
-        "status": "REVIEWED",
-        "families": [
-          "journal-cleanup-028"
         ]
       }
     }
