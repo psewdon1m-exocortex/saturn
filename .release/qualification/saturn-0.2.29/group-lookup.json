@@ -1,0 +1,80 @@
+{
+  "numTotalTestSuites": 1,
+  "numPassedTestSuites": 1,
+  "numFailedTestSuites": 0,
+  "numPendingTestSuites": 0,
+  "numTotalTests": 4,
+  "numPassedTests": 4,
+  "numFailedTests": 0,
+  "numPendingTests": 0,
+  "numTodoTests": 0,
+  "snapshot": {
+    "added": 0,
+    "failure": false,
+    "filesAdded": 0,
+    "filesRemoved": 0,
+    "filesRemovedList": [],
+    "filesUnmatched": 0,
+    "filesUpdated": 0,
+    "matched": 0,
+    "total": 0,
+    "unchecked": 0,
+    "uncheckedKeysByFile": [],
+    "unmatched": 0,
+    "updated": 0,
+    "didUpdate": false
+  },
+  "startTime": 1798886168293,
+  "success": true,
+  "testResults": [
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [],
+          "fullName": "restores the exact function and privileges and rejects a live backend",
+          "status": "passed",
+          "title": "restores the exact function and privileges and rejects a live backend",
+          "duration": 1921.7194,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "rejects an unrelated or malformed first operation without creating a physical task",
+          "status": "passed",
+          "title": "rejects an unrelated or malformed first operation without creating a physical task",
+          "duration": 1963.7525,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "publishes and verifies 4 job members exactly once",
+          "status": "passed",
+          "title": "publishes and verifies 4 job members exactly once",
+          "duration": 2108.8643,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "publishes and verifies 16 job members exactly once",
+          "status": "passed",
+          "title": "publishes and verifies 16 job members exactly once",
+          "duration": 2168.2517,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1798886169116,
+      "endTime": 1798886177279.2517,
+      "status": "passed",
+      "message": "",
+      "name": "apps/api/src/backend-group-lookup.integration.test.ts"
+    }
+  ]
+}
