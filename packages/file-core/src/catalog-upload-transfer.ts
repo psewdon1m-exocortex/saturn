@@ -7,7 +7,7 @@ import {detectContentType} from "./content-type.js";
 import {CatalogUploadError,type CatalogUploadDatabaseCoordinator,type PreparedCatalogUpload,type CatalogUploadTransfer} from "./catalog-upload-database.js";
 import type {CatalogRootAdmission} from "./catalog-root-admission.js";
 export type CatalogStorageVerify = (prepared: PreparedCatalogUpload, path: string, sizeBytes: string, sha256: string, contentVersionId: string) => Promise<void>;
-interface ReadyPublication {prepared:PreparedCatalogUpload;proof:CatalogFolderAuthority;mime:string;window:number;transfer?:CatalogUploadTransfer;resolve:(p:PreparedCatalogUpload)=>void;reject:(e:unknown)=>void}
+interface ReadyPublication {prepared:PreparedCatalogUpload;proof:CatalogFolderAuthority;mime:string;window:number;job:boolean;transfer?:CatalogUploadTransfer;resolve:(p:PreparedCatalogUpload)=>void;reject:(e:unknown)=>void}
 
 async function digest(stream:Readable,maximumBytes:string):Promise<{sha256:string;sizeBytes:string;prefix:Buffer}>{
   const hash=createHash("sha256"),prefix=Buffer.alloc(512);let size=0n,prefixBytes=0;
@@ -20,6 +20,9 @@ async function digest(stream:Readable,maximumBytes:string):Promise<{sha256:strin
 export class CatalogUploadTransferExecutor {
   #active=0;readonly #uploads=new Set<string>();
   #jobActive=0;readonly #materializerWaiting:(()=>void)[]=[];
+  // Includes admitted writers waiting for a slot, never members awaiting
+  // publication. Bounded by the existing execution admission limit.
+  readonly #materializing=new Set<PreparedCatalogUpload>();
   readonly #freshProgress=new WeakSet<PreparedCatalogUpload>();
   #ready:ReadyPublication[]=[];
   #readyTimers=new Map<ReadyPublication,ReturnType<typeof setTimeout>>();
@@ -72,6 +75,7 @@ export class CatalogUploadTransferExecutor {
     if(BigInt(prepared.input.intent.sizeBytes)>BigInt(this.maximumBytes))throw new CatalogUploadError('upload_too_large');
     this.#jobActive++;this.#uploads.add(prepared.status.session.uploadId);let transferred=false;
     const release=()=>{this.#jobActive--;this.#uploads.delete(prepared.status.session.uploadId);};
+    this.#materializing.add(prepared);
     await this.#acquireMaterializer();
     try{
       this.database.assertExecutionJobMember(prepared,proof);
@@ -89,14 +93,14 @@ export class CatalogUploadTransferExecutor {
       }
       this.database.assertExecutionJobMember(prepared,proof);
       const publication=this.admission&&prepared.execution.before===null&&await this.database.supportsPublicationGroups()
-        ?this.#enqueuePublication(prepared,proof,mime,transfer,await this.database.jobPublicationWidth(prepared)):this.#admit(prepared,()=>this.#publish(prepared,proof,mime,transfer));
+        ?this.#enqueuePublication(prepared,proof,mime,transfer,await this.database.jobPublicationWidth(prepared),true):this.#admit(prepared,()=>this.#publish(prepared,proof,mime,transfer));
       const completion=publication.catch((error:unknown)=>{this.database.blockExecutionJob(prepared);throw error;}).finally(release);
       // The HTTP/coordinator caller still receives the rejected promise and
       // must join it. Observe it here while the parser is buffering later parts.
       void completion.catch(()=>undefined);transferred=true;
       return Object.freeze({completion});
     }catch(error){this.database.blockExecutionJob(prepared);throw error;}
-    finally{this.#releaseMaterializer();if(!transferred)release();}
+    finally{this.#materializing.delete(prepared);this.#releaseMaterializer();if(!transferred)release();}
   }
   append(prepared:PreparedCatalogUpload,proof:CatalogFolderAuthority,offset:string,bytes:Buffer):Promise<PreparedCatalogUpload>{
     if(!Buffer.isBuffer(bytes)||bytes.length<1||bytes.length>8*1024*1024)throw new CatalogUploadError("invalid_input");
@@ -191,27 +195,43 @@ export class CatalogUploadTransferExecutor {
       return this.#admit(current,()=>this.#publish(current,proof,mime,transfer));
     });
   }
-  #enqueuePublication(prepared:PreparedCatalogUpload,proof:CatalogFolderAuthority,mime:string,transfer?:CatalogUploadTransfer,window=4):Promise<PreparedCatalogUpload>{
+  #enqueuePublication(prepared:PreparedCatalogUpload,proof:CatalogFolderAuthority,mime:string,transfer?:CatalogUploadTransfer,window=4,job=false):Promise<PreparedCatalogUpload>{
     return new Promise((resolve,reject)=>{
-      const entry:ReadyPublication={prepared,proof,mime,window,...(transfer?{transfer}:{}),resolve,reject};
+      const entry:ReadyPublication={prepared,proof,mime,window,job,...(transfer?{transfer}:{}),resolve,reject};
       const first=this.#ready.find(e=>this.#samePublicationGroup(e,entry))??entry;
       this.#ready.push(entry);
-      const last=window>4&&this.database.lastVerifiedMember(prepared);
+      const last=job&&this.database.lastVerifiedMember(prepared);
       if(last||this.#ready.filter(e=>this.#samePublicationGroup(first,e)).length>=window)this.#flushPublications(first);
       else {
         // A progressing immutable job has a known finite membership. Its idle
         // tail deadline starts again when another verified original arrives.
         // Completing another job must never flush this incomplete group.
-        if(window>4){clearTimeout(this.#readyTimers.get(first));this.#readyTimers.delete(first);}
-        if(!this.#readyTimers.has(first))this.#readyTimers.set(first,setTimeout(()=>this.#flushPublications(first),window>4?250:50));
+        if(job){clearTimeout(this.#readyTimers.get(first));this.#readyTimers.delete(first);}
+        if(!this.#readyTimers.has(first))this.#armTail(first,window>4?250:50);
       }
     });
+  }
+  #armTail(first:ReadyPublication,quietMs:number):void{
+    const timer=setTimeout(()=>{
+      if(this.#readyTimers.get(first)!==timer)return;
+      // An idle *verified* queue need not mean that a job has stalled.
+      // Wait only for writers already admitted to this same job. One grace
+      // interval per verified arrival caps the idle tail at two seconds.
+      if(first.job&&[...this.#materializing].some(p=>p.execution.before===null
+          &&this.database.sameExecutionJob(first.prepared,p))){
+        const end=setTimeout(()=>{
+          if(this.#readyTimers.get(first)===end)this.#flushPublications(first);
+        },2000-quietMs);
+        this.#readyTimers.set(first,end);
+      }else this.#flushPublications(first);
+    },quietMs);
+    this.#readyTimers.set(first,timer);
   }
   #samePublicationGroup(first:ReadyPublication,next:ReadyPublication):boolean{
     return next.window===first.window&&next.proof===first.proof&&next.prepared.input.intent.rootId===first.prepared.input.intent.rootId
       &&(first.prepared.execution.before===null)===(next.prepared.execution.before===null)
       &&(first.prepared.execution.before===null||first.prepared.input.intent.parentId===next.prepared.input.intent.parentId)
-      &&(first.window<=4||this.database.sameExecutionJob(first.prepared,next.prepared));
+      &&first.job===next.job&&(!first.job||this.database.sameExecutionJob(first.prepared,next.prepared));
   }
   async #canGroup(prepared:PreparedCatalogUpload):Promise<boolean>{
     if(!await this.database.supportsPublicationGroups())return false;
