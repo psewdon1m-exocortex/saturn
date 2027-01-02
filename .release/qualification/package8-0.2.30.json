@@ -1,9 +1,9 @@
 {
   "schema": "saturn.release-qualification.v2",
-  "at": "2027-01-02T13:13:39.951Z",
+  "at": "2027-01-02T14:22:31.584Z",
   "version": "0.2.30",
   "runtimeBaseline": "f17f7ef31e9a8a4aa4402b76fbc2c16764aa5340",
-  "ordinaryCasesAtReview": 2241,
+  "ordinaryCasesAtReview": 2244,
   "pendingAtReview": 103,
   "sourceFiles": [
     {
@@ -412,6 +412,11 @@
       "sha256": "394433bade302cf00db960bdaf14195643a07b8abcfe1cd2245c8a28c14e3e1f"
     },
     {
+      "path": ".release/qualification/saturn-0.2.30/active-job-delivery.json",
+      "bytes": 51795,
+      "sha256": "cd165f7a9c843631492888d5d087c41e5190be8bbc67d4a451f2cde3e5f7b497"
+    },
+    {
       "path": ".release/qualification/saturn-0.2.30/qualified-groups.json",
       "bytes": 2848,
       "sha256": "36e5fce253264fa631e52359ff0b137a315ae28b7820c2e47779b6e71a0d7742"
@@ -560,6 +565,11 @@
       "path": "apps/api/src/acceptance-a-job-boundaries.integration.test.ts",
       "bytes": 4177,
       "sha256": "aa36129275c5b02b886acafbc8ec4ead6f09329f50de023df2a779390bcab6ee"
+    },
+    {
+      "path": "apps/api/src/active-job-tail.integration.test.ts",
+      "bytes": 3287,
+      "sha256": "a728388d127803234b38543f7657dacd5dda8f9176a64082eb3d3fde664d3c09"
     },
     {
       "path": "apps/api/src/activity.controller.ts",
@@ -5223,8 +5233,8 @@
     },
     {
       "path": "packages/file-core/src/catalog-upload-transfer.ts",
-      "bytes": 30907,
-      "sha256": "c4e42f122f33ffba912088fa6c8433015e4a1f22a09af6d4361aa34dbe6ef85a"
+      "bytes": 31963,
+      "sha256": "9c594ff3f13afd3c25ad85bbcac5c01a8fe2f2c77506bac62747d9b54bc3717e"
     },
     {
       "path": "packages/file-core/src/content-type.test.ts",
@@ -9346,7 +9356,7 @@
     {
       "path": "packages/file-core/src/catalog-upload-transfer.ts",
       "baselineSha256": "80e55631cc5a6a72ccddb4ba62c0e39faaf86b3354738a663bc0cca5faebe7d9",
-      "currentSha256": "c4e42f122f33ffba912088fa6c8433015e4a1f22a09af6d4361aa34dbe6ef85a"
+      "currentSha256": "9c594ff3f13afd3c25ad85bbcac5c01a8fe2f2c77506bac62747d9b54bc3717e"
     },
     {
       "path": "packages/file-core/src/content-type.ts",
@@ -10421,14 +10431,14 @@
       "currentSha256": "5c32c2dd346ed717936bbc55ba220da20c84502e8bdfadda109e6fee83c46f6f",
       "review": "The first transport error is logged before abort without exposing paths, arbitrary messages or credentials. Tests verify disconnection, deduplication and redaction.",
       "proofs": [
-        "guarded-io-027"
+        "active-job-delivery-030"
       ]
     },
     {
       "path": "packages/storage/src/sftp-storage.adapter.ts",
       "review": "Retain exclusive writes and fsync. After an independent reopen, join at most two disjoint 128 KiB reads and a separate EOF probe. A failed, truncated, overlong or unclosed verification cannot produce a publication receipt.",
       "proofs": [
-        "guarded-io-027"
+        "active-job-delivery-030"
       ],
       "baselineSha256": "94391f9cb0bc16e2650e3e81eace37944d443ad729d56ee5bfb77122fc52763c",
       "currentSha256": "6708dd0f64983a13fad6575927bac646ce3c0deaa67572c1bb93043075557ad8"
@@ -10439,7 +10449,7 @@
       "currentSha256": "f18db3f4531a9c6ae034158bd0fd4d964b5cb66a3d25d97983a638a0bb69f80d",
       "review": "Rollback restores the saved function only when applied recovery evidence does not require the verified job semantics.",
       "proofs": [
-        "guarded-io-027"
+        "active-job-delivery-030"
       ]
     },
     {
@@ -10448,26 +10458,26 @@
       "currentSha256": "7ef7e474450cc2be031aa72f9edd42a47d1e82472f2211ec55d77b70885f8fd2",
       "review": "Only accept an immutable Windows job with every peer published, exact verified receipt and no single or grouped rename receipt. Preserve the operator and physical checks.",
       "proofs": [
-        "guarded-io-027"
+        "active-job-delivery-030"
       ]
     },
     {
       "path": "packages/file-core/src/catalog-upload-database.ts",
       "review": "Count distinct verified upload identities within one execution admission. This hint never authorizes publication or recovery and cannot promote a blocked job.",
       "proofs": [
-        "guarded-io-027"
+        "active-job-delivery-030"
       ],
       "baselineSha256": "61030d9b8af25543d245941e3217dcd93a3f4e1ac3655d72892a53c3c392725c",
       "currentSha256": "595c147ba4a3c3911b0fe7d932c20707abaf8022d28275f9b5921789c846a89b"
     },
     {
       "path": "packages/file-core/src/catalog-upload-transfer.ts",
-      "review": "Allow the last verified subset of a previously split job to flush immediately. Keep the same publication grouping, SQL claim, sequential physical effects and replay boundaries.",
+      "review": "Keep queued or active materializers of a single immutable job together. Limit waiting for a stalled writer to two seconds of idle time. Do not combine short jobs with other jobs or independent writes. Preserve the existing IO limits and per-original verification.",
       "proofs": [
-        "guarded-io-027"
+        "active-job-delivery-030"
       ],
       "baselineSha256": "80e55631cc5a6a72ccddb4ba62c0e39faaf86b3354738a663bc0cca5faebe7d9",
-      "currentSha256": "c4e42f122f33ffba912088fa6c8433015e4a1f22a09af6d4361aa34dbe6ef85a"
+      "currentSha256": "9c594ff3f13afd3c25ad85bbcac5c01a8fe2f2c77506bac62747d9b54bc3717e"
     },
     {
       "path": "packages/recovery/src/unstarted-upload-resume.ts",
@@ -10475,14 +10485,14 @@
       "currentSha256": "d74fbd4e0288975bffbd8d23dd7b9339a4f4f46c7e6a95b95a2a41bf472fe804",
       "review": "Re-read and hash the unrenamed temporary object for a verified write and reject any accepted single or group rename before original claim continuation.",
       "proofs": [
-        "guarded-io-027"
+        "active-job-delivery-030"
       ]
     },
     {
       "path": "packages/storage/src/durable-backend-executor.ts",
       "review": "Only supply the size hint for an already closed and statted private upload at most 256 KiB. Keep owner checks, exact length, hash, prefix, confirmed close and ambiguity handling.",
       "proofs": [
-        "guarded-io-027"
+        "active-job-delivery-030"
       ],
       "baselineSha256": "d8fcc9ee411b9beb276375535c0f427af1fc5a9c66b3f141642f9cd2ccbd7230",
       "currentSha256": "c44a9fc21b083784fd655997f91825fad9ecb7e097bd547c94bb7f41e65cb9a1"
@@ -10491,7 +10501,7 @@
       "path": "packages/storage/src/runtime-storage.manager.ts",
       "review": "Refresh the guarded storage profile before delegating a bounded exclusive write. An unsupported backend continues through its ordinary exclusive write. Failures never trigger a second write.",
       "proofs": [
-        "guarded-io-027"
+        "active-job-delivery-030"
       ],
       "baselineSha256": "7de7e7308b56141a775cac0b715a7c1aaba0a64427eb7f16fb810bcea2d74546",
       "currentSha256": "09b02080b851427b57de92a34f89ea7fd29ab3cc89b612765ad6b9a0676bbcac"
@@ -10500,7 +10510,7 @@
       "path": "packages/storage/src/types.ts",
       "review": "The optional verificationSize applies only to independent bounded readback. Range reads, ordinary streams and non-SFTP hash validation keep their existing contracts.",
       "proofs": [
-        "guarded-io-027"
+        "active-job-delivery-030"
       ],
       "baselineSha256": "e3e024ed6c1b9210d5ebd308d0f0a2cca858675b11c400fa9478d8245911390e",
       "currentSha256": "3cbfa173aefbb70a03b7f4d16342890caaa5c6d8b95596f5f6c3d709d880c696"
@@ -10509,7 +10519,7 @@
       "path": "packages/sync/src/sync-snapshot-stage.ts",
       "review": "Increase the read-only frontier to 128 parents and weight persisted continuations. Keep 500 descriptions per transaction, one extra child for each cursor, the complete overlay and the original proof checks.",
       "proofs": [
-        "guarded-io-027"
+        "active-job-delivery-030"
       ],
       "baselineSha256": "e01e777ceba692d25374b1f95c63cfe824b08842276d549bd4891cdd5c53d9de",
       "currentSha256": "1a6444b5e17166f000ea189c6a592664d67b6060431a16453523f39871395e41"
@@ -10571,8 +10581,8 @@
   ],
   "evidence": {
     "path": ".release/qualification/package8-0.2.30-evidence.json",
-    "bytes": 313791,
-    "sha256": "8c642f5e45e7c61cfae8f053725610202f641d401cf8b81162233cd9c140d63e"
+    "bytes": 329671,
+    "sha256": "3afcae1ded613b530318bb53704ce6f8a48dd21dd123ca7107a24eb71ab27516"
   },
   "cases": [
     {

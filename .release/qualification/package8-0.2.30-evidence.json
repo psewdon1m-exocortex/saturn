@@ -1,7 +1,7 @@
 {
   "schema": "saturn.reviewed-qualification-evidence.v1",
-  "at": "2027-01-02T13:13:39.951Z",
-  "scope": "Saturn 0.2.30. Five new assertions passed on isolated PostgreSQL 18.1. Stage 13 must run all five. The 103 unrelated conditional cases keep their separate dispositions.",
+  "at": "2027-01-02T14:22:31.584Z",
+  "scope": "Saturn 0.2.30. Five new assertions passed on isolated PostgreSQL 18.1. Stage 13 must run all five. The 103 unrelated conditional cases keep their separate dispositions. Three additional tests for delayed and stalled writers are mandatory in the ordinary run. Separate scopes do not replace that run.",
   "ordinaryReference": {
     "source": "04590eb46432b8eb5357ca215c776e74db1e25e2",
     "workflow": 48016534753,
@@ -628,7 +628,7 @@
     },
     {
       "id": "verified-job-026",
-      "review": "Scope covers verified job recovery, migration reversal and retention, singleton publication and bounded disjoint checks. No changes to the conditional assertion identities, device authorization, writer roles, or deployment hooks.",
+      "review": "Scope covers verified job recovery, migration reversal and retention, singleton publication and bounded disjoint checks. No changes to the conditional assertion identities, device authorization, writer roles, or deployment hooks. Rechecked with the active materializer tail policy in 0.2.30.",
       "sourceFiles": [
         {
           "path": "packages/database/migrations/0133_verified_job_resume.down.sql",
@@ -644,7 +644,7 @@
         },
         {
           "path": "packages/file-core/src/catalog-upload-transfer.ts",
-          "sha256": "c4e42f122f33ffba912088fa6c8433015e4a1f22a09af6d4361aa34dbe6ef85a"
+          "sha256": "9c594ff3f13afd3c25ad85bbcac5c01a8fe2f2c77506bac62747d9b54bc3717e"
         },
         {
           "path": "packages/recovery/src/unstarted-upload-resume.ts",
@@ -686,7 +686,7 @@
     },
     {
       "id": "guarded-io-027",
-      "review": "Re-executed guarded storage, SQL job and snapshot suites on the current code. No change to migration or role hashes, backend ownership, device identity, journal anchors, cursor expiry or promotion permissions.",
+      "review": "Re-executed guarded storage, SQL job and snapshot suites on the current code. No change to migration or role hashes, backend ownership, device identity, journal anchors, cursor expiry or promotion permissions. Rechecked with the active materializer tail policy in 0.2.30.",
       "sourceFiles": [
         {
           "path": "apps/api/src/scale-snapshot.integration.test.ts",
@@ -746,7 +746,7 @@
         },
         {
           "path": "packages/file-core/src/catalog-upload-transfer.ts",
-          "sha256": "c4e42f122f33ffba912088fa6c8433015e4a1f22a09af6d4361aa34dbe6ef85a"
+          "sha256": "9c594ff3f13afd3c25ad85bbcac5c01a8fe2f2c77506bac62747d9b54bc3717e"
         },
         {
           "path": "packages/recovery/src/unstarted-upload-resume.ts",
@@ -965,6 +965,192 @@
         {
           "path": "packages/file-core/src/postgres-file.repository.ts",
           "sha256": "0dabe54236a4ffa475571945620954e40b0b982715e17d28aa31bcf2c15f361f"
+        }
+      ]
+    },
+    {
+      "id": "active-job-delivery-030",
+      "review": "Keep queued or active materializers of a single immutable job together. Limit waiting for a stalled writer to two seconds of idle time. Do not combine short jobs with other jobs or independent writes. Preserve the existing IO limits and per-original verification.",
+      "sourceFiles": [
+        {
+          "path": "apps/api/src/active-job-tail.integration.test.ts",
+          "sha256": "a728388d127803234b38543f7657dacd5dda8f9176a64082eb3d3fde664d3c09"
+        },
+        {
+          "path": "apps/api/src/qualified-group-indexes.integration.test.ts",
+          "sha256": "ba4130ce7588c9a9a14bb5bbe226bdfc7b0e938ce6babfee1b72d995f285722a"
+        },
+        {
+          "path": "apps/api/src/scale-snapshot.integration.test.ts",
+          "sha256": "c03b2248accc53f37efac67da2a1e68988d714970eaef63fef13d66e16607227"
+        },
+        {
+          "path": "apps/api/src/small-file-backend-publication-group.integration.test.ts",
+          "sha256": "0ed4acd5453f65d93fea6220ede9bea2c0e87dfb4af3a5bfde5ebc075005edae"
+        },
+        {
+          "path": "apps/api/src/small-file-job-pipeline.integration.test.ts",
+          "sha256": "745ef12da6eb88edfec2c3c11ef3545ada3e3abe1f8d02c3cfc5f2a6ecd185f6"
+        },
+        {
+          "path": "apps/api/src/small-file-job-publication-set.integration.test.ts",
+          "sha256": "9287c74a33af195683d7707cd546d754c0b5b25610e445eeada2fdbf86b3cef1"
+        },
+        {
+          "path": "apps/api/src/stage3-chat-a.fixture.ts",
+          "sha256": "c3322876f9aae9481f4c6158585611b3a2566862d10ae646fb397d0b1b6f6883"
+        },
+        {
+          "path": "apps/api/src/sync-snapshot-stage.integration.test.ts",
+          "sha256": "e85af19615096cf70cd561fccaa80aca51d16cf206a47308020596c2553edb94"
+        },
+        {
+          "path": "apps/api/src/test-values.fixture.ts",
+          "sha256": "2bb8e361f6806d9a907ddfd1ff0a0e19f80137280065fd2d6007363e373ef833"
+        },
+        {
+          "path": "apps/api/src/unstarted-upload-resume.integration.test.ts",
+          "sha256": "27596fb9fcf95a9f5dd532574a5bf7738205a04beb9f9d056b8d88ac4cedca07"
+        },
+        {
+          "path": "apps/api/src/verified-job-resume.integration.test.ts",
+          "sha256": "520664429dd1319617184d12d2049666701c8f7d0bb1c7f441f3f206a492cff5"
+        },
+        {
+          "path": "apps/api/vitest.config.ts",
+          "sha256": "beae34b24d2cd848f588bdb181ae0c5200e52a978aa1e7680fcb45e91e92470e"
+        },
+        {
+          "path": "packages/config/src/storage-config.ts",
+          "sha256": "d78496d1cd78e9a54a1511437d5692f959b100da1c828902c8784155dcac32d5"
+        },
+        {
+          "path": "packages/database/migrations/0096_job_publication_set.up.sql",
+          "sha256": "a90653a01b5fe69b502be96be4ce74e7e5e94153df68406349eade338cce8300"
+        },
+        {
+          "path": "packages/database/migrations/0120_backend_owner_readiness.up.sql",
+          "sha256": "dcdba5f158003f5029ecbaa2ec0fadf16657c7c98fdf5ee2352f9c7d8b7f56d6"
+        },
+        {
+          "path": "packages/database/migrations/0133_verified_job_resume.down.sql",
+          "sha256": "f18db3f4531a9c6ae034158bd0fd4d964b5cb66a3d25d97983a638a0bb69f80d"
+        },
+        {
+          "path": "packages/database/migrations/0133_verified_job_resume.up.sql",
+          "sha256": "7ef7e474450cc2be031aa72f9edd42a47d1e82472f2211ec55d77b70885f8fd2"
+        },
+        {
+          "path": "packages/database/migrations/0135_backend_group_lookup.down.sql",
+          "sha256": "7b36fcf595ec917f4a3f36bee2270753cad938f07e8a3a009db0f050825f015c"
+        },
+        {
+          "path": "packages/database/migrations/0135_backend_group_lookup.up.sql",
+          "sha256": "2a01c7cfca4aac8bd19f79ead134f986dae29c07a5005301a2ea2e5bbe27e6c6"
+        },
+        {
+          "path": "packages/database/migrations/0136_qualified_group_indexes.down.sql",
+          "sha256": "fac74c15bda50b911e147380f583a460439b52c06273634428a7b66c996c0e1f"
+        },
+        {
+          "path": "packages/database/migrations/0136_qualified_group_indexes.up.sql",
+          "sha256": "1928ac0059db4cbecb6857d1b6567b1fad2b09c9554f41990b2195bbd18c213f"
+        },
+        {
+          "path": "packages/database/src/catalog-role-qualification.ts",
+          "sha256": "0044d1de1c947f7e823b579d2cfe9b49f89cf5d2358c5b712ccf9c919b3d8add"
+        },
+        {
+          "path": "packages/database/src/index.ts",
+          "sha256": "3d5b740840d455b896b550501cd2a2a064030d86d0ce0b2b6589728fa4371fbd"
+        },
+        {
+          "path": "packages/database/src/migrate.ts",
+          "sha256": "586b1b5a766bf80c1016d5ccbb38d952c27af2bf84853546c226c4e3a052432b"
+        },
+        {
+          "path": "packages/file-core/src/catalog-upload-database.ts",
+          "sha256": "595c147ba4a3c3911b0fe7d932c20707abaf8022d28275f9b5921789c846a89b"
+        },
+        {
+          "path": "packages/file-core/src/catalog-upload-transfer.ts",
+          "sha256": "9c594ff3f13afd3c25ad85bbcac5c01a8fe2f2c77506bac62747d9b54bc3717e"
+        },
+        {
+          "path": "packages/file-core/src/postgres-file.repository.ts",
+          "sha256": "0dabe54236a4ffa475571945620954e40b0b982715e17d28aa31bcf2c15f361f"
+        },
+        {
+          "path": "packages/recovery/src/unstarted-upload-resume.ts",
+          "sha256": "d74fbd4e0288975bffbd8d23dd7b9339a4f4f46c7e6a95b95a2a41bf472fe804"
+        },
+        {
+          "path": "packages/storage/package.json",
+          "sha256": "09677f6fa39bdac314ed38f1ceddbf5876b9eb3df64783be0fa1a77d396688ac"
+        },
+        {
+          "path": "packages/storage/src/backend-payload-store.ts",
+          "sha256": "2daca7a9c2ee0dfcd26321a563739914c2213b2de2b3f509d8460aa5c9755af3"
+        },
+        {
+          "path": "packages/storage/src/durable-backend-executor.ts",
+          "sha256": "c44a9fc21b083784fd655997f91825fad9ecb7e097bd547c94bb7f41e65cb9a1"
+        },
+        {
+          "path": "packages/storage/src/paths.ts",
+          "sha256": "8eb5260d6b701dbbb848bf6c1c7c6d325abda21535e17964e2b087cd7833a345"
+        },
+        {
+          "path": "packages/storage/src/runtime-storage-guard.test.ts",
+          "sha256": "96a346ba046b2db67d8adfbb2a37d5803bdc7b5ecfee2e82dd16d216279d6f8a"
+        },
+        {
+          "path": "packages/storage/src/runtime-storage.manager.ts",
+          "sha256": "09b02080b851427b57de92a34f89ea7fd29ab3cc89b612765ad6b9a0676bbcac"
+        },
+        {
+          "path": "packages/storage/src/sftp-pool.test.ts",
+          "sha256": "0577b5c9dea901b7836356c4c2e4f2f3a93036eab88b3befc6f88e03dfca5119"
+        },
+        {
+          "path": "packages/storage/src/sftp-pool.ts",
+          "sha256": "5c32c2dd346ed717936bbc55ba220da20c84502e8bdfadda109e6fee83c46f6f"
+        },
+        {
+          "path": "packages/storage/src/sftp-read-progress-n01.test.ts",
+          "sha256": "5cdfd500ff0d2b6ac7b2dfa70c17150c14476c48b8eb43a79e48b82682d2bf4a"
+        },
+        {
+          "path": "packages/storage/src/sftp-small-create.test.ts",
+          "sha256": "1243e1c36f8d7e77cf173bdf98a787c358f71e9a8b4aa2a49076ce7577b18ea6"
+        },
+        {
+          "path": "packages/storage/src/sftp-status-reuse.test.ts",
+          "sha256": "3453b7f156c17416bfbf4326604dfdbb2e92108557182ea1c1b05a266e631024"
+        },
+        {
+          "path": "packages/storage/src/sftp-storage.adapter.test.ts",
+          "sha256": "443a6495f31120a36a17daf3515d4a0496df3ce4575e323bbe0db751238d4c29"
+        },
+        {
+          "path": "packages/storage/src/sftp-storage.adapter.ts",
+          "sha256": "6708dd0f64983a13fad6575927bac646ce3c0deaa67572c1bb93043075557ad8"
+        },
+        {
+          "path": "packages/storage/src/storage-read-closure.ts",
+          "sha256": "fc2f81a943f84bf6f1819d04838ae6de67ffdf06eb90c1809a6a4b309a2feec1"
+        },
+        {
+          "path": "packages/storage/src/types.ts",
+          "sha256": "3cbfa173aefbb70a03b7f4d16342890caaa5c6d8b95596f5f6c3d709d880c696"
+        },
+        {
+          "path": "packages/sync/src/sync-snapshot-stage.ts",
+          "sha256": "1a6444b5e17166f000ea189c6a592664d67b6060431a16453523f39871395e41"
+        },
+        {
+          "path": "pnpm-lock.yaml",
+          "sha256": "ca55c1167258b5acdff17ddaf3650a6aacdafa159b2a94cd4710eeb46b6f57a1"
         }
       ]
     }
@@ -2406,13 +2592,21 @@
     },
     {
       "schema": "saturn.runtime-scope-execution.v1",
-      "id": "guarded-io-027",
-      "sourceRevision": "8fee358cb0cf043d873df707c30e9de598cbc966",
-      "startedAt": "2027-01-01T21:08:20.368Z",
-      "finishedAt": "2027-01-01T21:09:47.031Z",
+      "id": "active-job-delivery-030",
+      "sourceRevision": "8c222fa957d2b6fdaf83ca281c0021abecc4335f",
+      "startedAt": "2027-01-02T14:20:38.065Z",
+      "finishedAt": "2027-01-02T14:22:26.548Z",
       "actualExit": 0,
       "joined": true,
       "executedSourceInputs": [
+        {
+          "path": "apps/api/src/active-job-tail.integration.test.ts",
+          "sha256": "a728388d127803234b38543f7657dacd5dda8f9176a64082eb3d3fde664d3c09"
+        },
+        {
+          "path": "apps/api/src/qualified-group-indexes.integration.test.ts",
+          "sha256": "ba4130ce7588c9a9a14bb5bbe226bdfc7b0e938ce6babfee1b72d995f285722a"
+        },
         {
           "path": "apps/api/src/scale-snapshot.integration.test.ts",
           "sha256": "c03b2248accc53f37efac67da2a1e68988d714970eaef63fef13d66e16607227"
@@ -2458,6 +2652,14 @@
           "sha256": "d78496d1cd78e9a54a1511437d5692f959b100da1c828902c8784155dcac32d5"
         },
         {
+          "path": "packages/database/migrations/0096_job_publication_set.up.sql",
+          "sha256": "a90653a01b5fe69b502be96be4ce74e7e5e94153df68406349eade338cce8300"
+        },
+        {
+          "path": "packages/database/migrations/0120_backend_owner_readiness.up.sql",
+          "sha256": "dcdba5f158003f5029ecbaa2ec0fadf16657c7c98fdf5ee2352f9c7d8b7f56d6"
+        },
+        {
           "path": "packages/database/migrations/0133_verified_job_resume.down.sql",
           "sha256": "f18db3f4531a9c6ae034158bd0fd4d964b5cb66a3d25d97983a638a0bb69f80d"
         },
@@ -2466,12 +2668,44 @@
           "sha256": "7ef7e474450cc2be031aa72f9edd42a47d1e82472f2211ec55d77b70885f8fd2"
         },
         {
+          "path": "packages/database/migrations/0135_backend_group_lookup.down.sql",
+          "sha256": "7b36fcf595ec917f4a3f36bee2270753cad938f07e8a3a009db0f050825f015c"
+        },
+        {
+          "path": "packages/database/migrations/0135_backend_group_lookup.up.sql",
+          "sha256": "2a01c7cfca4aac8bd19f79ead134f986dae29c07a5005301a2ea2e5bbe27e6c6"
+        },
+        {
+          "path": "packages/database/migrations/0136_qualified_group_indexes.down.sql",
+          "sha256": "fac74c15bda50b911e147380f583a460439b52c06273634428a7b66c996c0e1f"
+        },
+        {
+          "path": "packages/database/migrations/0136_qualified_group_indexes.up.sql",
+          "sha256": "1928ac0059db4cbecb6857d1b6567b1fad2b09c9554f41990b2195bbd18c213f"
+        },
+        {
+          "path": "packages/database/src/catalog-role-qualification.ts",
+          "sha256": "0044d1de1c947f7e823b579d2cfe9b49f89cf5d2358c5b712ccf9c919b3d8add"
+        },
+        {
+          "path": "packages/database/src/index.ts",
+          "sha256": "3d5b740840d455b896b550501cd2a2a064030d86d0ce0b2b6589728fa4371fbd"
+        },
+        {
+          "path": "packages/database/src/migrate.ts",
+          "sha256": "586b1b5a766bf80c1016d5ccbb38d952c27af2bf84853546c226c4e3a052432b"
+        },
+        {
           "path": "packages/file-core/src/catalog-upload-database.ts",
           "sha256": "595c147ba4a3c3911b0fe7d932c20707abaf8022d28275f9b5921789c846a89b"
         },
         {
           "path": "packages/file-core/src/catalog-upload-transfer.ts",
-          "sha256": "c4e42f122f33ffba912088fa6c8433015e4a1f22a09af6d4361aa34dbe6ef85a"
+          "sha256": "9c594ff3f13afd3c25ad85bbcac5c01a8fe2f2c77506bac62747d9b54bc3717e"
+        },
+        {
+          "path": "packages/file-core/src/postgres-file.repository.ts",
+          "sha256": "0dabe54236a4ffa475571945620954e40b0b982715e17d28aa31bcf2c15f361f"
         },
         {
           "path": "packages/recovery/src/unstarted-upload-resume.ts",
@@ -2548,9 +2782,17 @@
       ],
       "reports": [
         {
-          "path": ".release/qualification/saturn-0.2.27/guarded-io.json",
-          "sha256": "b86476e5078e68bf5e412a47ad7e198b9642d03fb18a0f3f9efdf5247218a78c",
+          "path": ".release/qualification/saturn-0.2.30/active-job-delivery.json",
+          "sha256": "cd165f7a9c843631492888d5d087c41e5190be8bbc67d4a451f2cde3e5f7b497",
           "assertions": [
+            "waits for an admitted writer in a job of 4",
+            "waits for an admitted writer in a job of 16",
+            "bounds a stalled tail in a job of 3",
+            "upgrades the existing deployment to the latest schema without re-enrolling either role",
+            "preserves the pre-upgrade runtime and writer policy through both migrations and rollback",
+            "uses a size index before membership validation on large group histories",
+            "qualified backend publishes and verifies 4 job members exactly once",
+            "qualified backend publishes and verifies 16 job members exactly once",
             "a checkpoint drains at most 128 empty parents and resumes the remainder; the count supports over one million entries",
             "keeps exact group membership and fences every path before a single immutable completion",
             "recovers lost submit and completion acknowledgements with one durable task and exact raw results",
@@ -2653,7 +2895,7 @@
           ]
         }
       ],
-      "scope": "Isolated PostgreSQL 18.1, snapshot, backend recovery and storage checks with explicit source aliases from apps/api/vitest.config.ts. 99 passed. Only absolute test paths normalized. No production access."
+      "scope": "PostgreSQL 18.1 on isolated local fixtures, API source resolution. Re-ran all 99 earlier guarded IO assertions and the five migration and publication assertions with three new slow and stalled writer checks. 107 passed. Only absolute paths normalized."
     },
     {
       "schema": "saturn.runtime-scope-execution.v1",
@@ -4954,8 +5196,16 @@
       "caseStatus": "passed",
       "joined": true,
       "currentInvocationPass": false,
-      "originalReportSha256": "b86476e5078e68bf5e412a47ad7e198b9642d03fb18a0f3f9efdf5247218a78c",
+      "originalReportSha256": "cd165f7a9c843631492888d5d087c41e5190be8bbc67d4a451f2cde3e5f7b497",
       "executedSourceInputs": [
+        {
+          "path": "apps/api/src/active-job-tail.integration.test.ts",
+          "sha256": "a728388d127803234b38543f7657dacd5dda8f9176a64082eb3d3fde664d3c09"
+        },
+        {
+          "path": "apps/api/src/qualified-group-indexes.integration.test.ts",
+          "sha256": "ba4130ce7588c9a9a14bb5bbe226bdfc7b0e938ce6babfee1b72d995f285722a"
+        },
         {
           "path": "apps/api/src/scale-snapshot.integration.test.ts",
           "sha256": "c03b2248accc53f37efac67da2a1e68988d714970eaef63fef13d66e16607227"
@@ -5001,6 +5251,14 @@
           "sha256": "d78496d1cd78e9a54a1511437d5692f959b100da1c828902c8784155dcac32d5"
         },
         {
+          "path": "packages/database/migrations/0096_job_publication_set.up.sql",
+          "sha256": "a90653a01b5fe69b502be96be4ce74e7e5e94153df68406349eade338cce8300"
+        },
+        {
+          "path": "packages/database/migrations/0120_backend_owner_readiness.up.sql",
+          "sha256": "dcdba5f158003f5029ecbaa2ec0fadf16657c7c98fdf5ee2352f9c7d8b7f56d6"
+        },
+        {
           "path": "packages/database/migrations/0133_verified_job_resume.down.sql",
           "sha256": "f18db3f4531a9c6ae034158bd0fd4d964b5cb66a3d25d97983a638a0bb69f80d"
         },
@@ -5009,12 +5267,44 @@
           "sha256": "7ef7e474450cc2be031aa72f9edd42a47d1e82472f2211ec55d77b70885f8fd2"
         },
         {
+          "path": "packages/database/migrations/0135_backend_group_lookup.down.sql",
+          "sha256": "7b36fcf595ec917f4a3f36bee2270753cad938f07e8a3a009db0f050825f015c"
+        },
+        {
+          "path": "packages/database/migrations/0135_backend_group_lookup.up.sql",
+          "sha256": "2a01c7cfca4aac8bd19f79ead134f986dae29c07a5005301a2ea2e5bbe27e6c6"
+        },
+        {
+          "path": "packages/database/migrations/0136_qualified_group_indexes.down.sql",
+          "sha256": "fac74c15bda50b911e147380f583a460439b52c06273634428a7b66c996c0e1f"
+        },
+        {
+          "path": "packages/database/migrations/0136_qualified_group_indexes.up.sql",
+          "sha256": "1928ac0059db4cbecb6857d1b6567b1fad2b09c9554f41990b2195bbd18c213f"
+        },
+        {
+          "path": "packages/database/src/catalog-role-qualification.ts",
+          "sha256": "0044d1de1c947f7e823b579d2cfe9b49f89cf5d2358c5b712ccf9c919b3d8add"
+        },
+        {
+          "path": "packages/database/src/index.ts",
+          "sha256": "3d5b740840d455b896b550501cd2a2a064030d86d0ce0b2b6589728fa4371fbd"
+        },
+        {
+          "path": "packages/database/src/migrate.ts",
+          "sha256": "586b1b5a766bf80c1016d5ccbb38d952c27af2bf84853546c226c4e3a052432b"
+        },
+        {
           "path": "packages/file-core/src/catalog-upload-database.ts",
           "sha256": "595c147ba4a3c3911b0fe7d932c20707abaf8022d28275f9b5921789c846a89b"
         },
         {
           "path": "packages/file-core/src/catalog-upload-transfer.ts",
-          "sha256": "c4e42f122f33ffba912088fa6c8433015e4a1f22a09af6d4361aa34dbe6ef85a"
+          "sha256": "9c594ff3f13afd3c25ad85bbcac5c01a8fe2f2c77506bac62747d9b54bc3717e"
+        },
+        {
+          "path": "packages/file-core/src/postgres-file.repository.ts",
+          "sha256": "0dabe54236a4ffa475571945620954e40b0b982715e17d28aa31bcf2c15f361f"
         },
         {
           "path": "packages/recovery/src/unstarted-upload-resume.ts",
@@ -5089,8 +5379,8 @@
           "sha256": "ca55c1167258b5acdff17ddaf3650a6aacdafa159b2a94cd4710eeb46b6f57a1"
         }
       ],
-      "sourceRevision": "8fee358cb0cf043d873df707c30e9de598cbc966",
-      "scope": "Actual isolated PostgreSQL run of the exact snapshot assertion. The ordinary invocation remains pending."
+      "sourceRevision": "8c222fa957d2b6fdaf83ca281c0021abecc4335f",
+      "scope": "Re-executed actual snapshot assertion on isolated PostgreSQL 18.1. No ordinary pass claimed."
     },
     "6cbbb2c36b82132963ce8cc191335992031fe3cd2dbaeb4a39cd62627aa96902": {
       "caseId": "6cbbb2c36b82132963ce8cc191335992031fe3cd2dbaeb4a39cd62627aa96902",
@@ -5237,8 +5527,16 @@
       "caseStatus": "passed",
       "joined": true,
       "currentInvocationPass": false,
-      "originalReportSha256": "b86476e5078e68bf5e412a47ad7e198b9642d03fb18a0f3f9efdf5247218a78c",
+      "originalReportSha256": "cd165f7a9c843631492888d5d087c41e5190be8bbc67d4a451f2cde3e5f7b497",
       "executedSourceInputs": [
+        {
+          "path": "apps/api/src/active-job-tail.integration.test.ts",
+          "sha256": "a728388d127803234b38543f7657dacd5dda8f9176a64082eb3d3fde664d3c09"
+        },
+        {
+          "path": "apps/api/src/qualified-group-indexes.integration.test.ts",
+          "sha256": "ba4130ce7588c9a9a14bb5bbe226bdfc7b0e938ce6babfee1b72d995f285722a"
+        },
         {
           "path": "apps/api/src/scale-snapshot.integration.test.ts",
           "sha256": "c03b2248accc53f37efac67da2a1e68988d714970eaef63fef13d66e16607227"
@@ -5284,6 +5582,14 @@
           "sha256": "d78496d1cd78e9a54a1511437d5692f959b100da1c828902c8784155dcac32d5"
         },
         {
+          "path": "packages/database/migrations/0096_job_publication_set.up.sql",
+          "sha256": "a90653a01b5fe69b502be96be4ce74e7e5e94153df68406349eade338cce8300"
+        },
+        {
+          "path": "packages/database/migrations/0120_backend_owner_readiness.up.sql",
+          "sha256": "dcdba5f158003f5029ecbaa2ec0fadf16657c7c98fdf5ee2352f9c7d8b7f56d6"
+        },
+        {
           "path": "packages/database/migrations/0133_verified_job_resume.down.sql",
           "sha256": "f18db3f4531a9c6ae034158bd0fd4d964b5cb66a3d25d97983a638a0bb69f80d"
         },
@@ -5292,12 +5598,44 @@
           "sha256": "7ef7e474450cc2be031aa72f9edd42a47d1e82472f2211ec55d77b70885f8fd2"
         },
         {
+          "path": "packages/database/migrations/0135_backend_group_lookup.down.sql",
+          "sha256": "7b36fcf595ec917f4a3f36bee2270753cad938f07e8a3a009db0f050825f015c"
+        },
+        {
+          "path": "packages/database/migrations/0135_backend_group_lookup.up.sql",
+          "sha256": "2a01c7cfca4aac8bd19f79ead134f986dae29c07a5005301a2ea2e5bbe27e6c6"
+        },
+        {
+          "path": "packages/database/migrations/0136_qualified_group_indexes.down.sql",
+          "sha256": "fac74c15bda50b911e147380f583a460439b52c06273634428a7b66c996c0e1f"
+        },
+        {
+          "path": "packages/database/migrations/0136_qualified_group_indexes.up.sql",
+          "sha256": "1928ac0059db4cbecb6857d1b6567b1fad2b09c9554f41990b2195bbd18c213f"
+        },
+        {
+          "path": "packages/database/src/catalog-role-qualification.ts",
+          "sha256": "0044d1de1c947f7e823b579d2cfe9b49f89cf5d2358c5b712ccf9c919b3d8add"
+        },
+        {
+          "path": "packages/database/src/index.ts",
+          "sha256": "3d5b740840d455b896b550501cd2a2a064030d86d0ce0b2b6589728fa4371fbd"
+        },
+        {
+          "path": "packages/database/src/migrate.ts",
+          "sha256": "586b1b5a766bf80c1016d5ccbb38d952c27af2bf84853546c226c4e3a052432b"
+        },
+        {
           "path": "packages/file-core/src/catalog-upload-database.ts",
           "sha256": "595c147ba4a3c3911b0fe7d932c20707abaf8022d28275f9b5921789c846a89b"
         },
         {
           "path": "packages/file-core/src/catalog-upload-transfer.ts",
-          "sha256": "c4e42f122f33ffba912088fa6c8433015e4a1f22a09af6d4361aa34dbe6ef85a"
+          "sha256": "9c594ff3f13afd3c25ad85bbcac5c01a8fe2f2c77506bac62747d9b54bc3717e"
+        },
+        {
+          "path": "packages/file-core/src/postgres-file.repository.ts",
+          "sha256": "0dabe54236a4ffa475571945620954e40b0b982715e17d28aa31bcf2c15f361f"
         },
         {
           "path": "packages/recovery/src/unstarted-upload-resume.ts",
@@ -5372,8 +5710,8 @@
           "sha256": "ca55c1167258b5acdff17ddaf3650a6aacdafa159b2a94cd4710eeb46b6f57a1"
         }
       ],
-      "sourceRevision": "8fee358cb0cf043d873df707c30e9de598cbc966",
-      "scope": "Actual isolated PostgreSQL run of the exact snapshot assertion. The ordinary invocation remains pending."
+      "sourceRevision": "8c222fa957d2b6fdaf83ca281c0021abecc4335f",
+      "scope": "Re-executed actual snapshot assertion on isolated PostgreSQL 18.1. No ordinary pass claimed."
     }
   },
   "limitations": [
